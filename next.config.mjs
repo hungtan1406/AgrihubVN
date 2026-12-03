@@ -24,7 +24,7 @@ const nextConfig = {
         hostname: '127.0.0.1',
       },
 
-      // 2. Môi trường Staging / Tunnel
+      // 2. Môi trường Staging / Tunnel / Hosting tạm
       {
         protocol: 'https',
         hostname: '*.pantheonsite.io',
@@ -32,6 +32,10 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: '*.trycloudflare.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'agrihubvn-cms.duckdns.org',
       },
 
       // 3. Tên miền Production

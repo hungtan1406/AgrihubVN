@@ -32,9 +32,7 @@ export default async function HomePage({ params }: PageProps) {
   ]);
 
   const featured = allProducts.filter((p) => p.isFeatured);
-  // Giới hạn hiển thị trên trang chủ từ 6 đến 8 sản phẩm nổi bật (mặc định tối đa 8)
   const featuredProducts = (featured.length > 0 ? featured : allProducts).slice(0, 8);
-  const totalProducts = allProducts.length;
 
   return (
     <HomePageContent
@@ -43,7 +41,7 @@ export default async function HomePage({ params }: PageProps) {
       featuredNews={featuredNews}
       featuredEvents={featuredEvents}
       featuredProducts={featuredProducts}
-      totalProducts={totalProducts}
+      allProducts={allProducts}
     />
   );
 }

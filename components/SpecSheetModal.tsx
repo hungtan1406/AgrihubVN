@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useId } from 'react';
 import { Locale, getFormTranslations } from '@/lib/i18n';
 import Button from './Button';
 
@@ -26,13 +25,27 @@ export default function SpecSheetModal({
     name: '',
     company: '',
     email: '',
-    website: '', // honeypot
+    website: '',
   });
   const [loading, setLoading] = useState(false);
   const [downloadReady, setDownloadReady] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const baseId = useId();
 
   const t = getFormTranslations(lang);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) {
+    return null;
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +53,6 @@ export default function SpecSheetModal({
     setErrorMsg(null);
 
     try {
-      // 1. Dispatch lead to quote API
       await fetch('/api/quote', {
         method: 'POST',
         headers: {
@@ -62,14 +74,10 @@ export default function SpecSheetModal({
       });
 
       setDownloadReady(true);
-
-      // 2. Open or download the PDF if available
       if (pdfUrl) {
         window.open(pdfUrl, '_blank', 'noopener,noreferrer');
       }
-    } catch (err: unknown) {
-      console.error('Spec download lead capture error:', err);
-      // Even if API logging fails, let the buyer access the PDF
+    } catch {
       if (pdfUrl) {
         window.open(pdfUrl, '_blank', 'noopener,noreferrer');
       }
@@ -80,184 +88,130 @@ export default function SpecSheetModal({
   };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <m.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-950/60 backdrop-blur-xs"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-950/45 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={`${baseId}-title`}
+    >
+      <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
+
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-card border border-surface-border p-6 sm:p-8 z-10">
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-4 right-4 w-9 h-9 flex items-center justify-center text-neutral-500 hover:text-primary-850 rounded-lg hover:bg-surface-tint transition-colors"
+          aria-label="Close"
         >
-          {/* Backdrop click to dismiss */}
-          <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
 
-          <m.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-cream-200 p-6 sm:p-8 overflow-hidden z-10"
-            role="dialog"
-            aria-modal="true"
-          >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={onClose}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-2 rounded-full hover:bg-cream-100 transition-colors cursor-pointer"
-              aria-label="Close"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+        {downloadReady ? (
+          <div className="text-center py-3 space-y-4">
+            <div className="w-12 h-12 bg-primary-50 text-primary-leaf rounded-xl flex items-center justify-center mx-auto border border-primary-100">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-            </button>
+            </div>
+            <div>
+              <h3 id={`${baseId}-title`} className="text-lg font-bold text-primary-850">
+                {t.successTitle}
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-600 mt-2 max-w-md mx-auto leading-relaxed">
+                {t.successDesc}
+              </p>
+            </div>
+            <div className="pt-2">
+              <Button onClick={onClose} variant="pill" size="md">
+                {lang === 'vi' ? 'Đóng' : lang === 'zh' ? '关闭' : 'Close'}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <h3 id={`${baseId}-title`} className="text-base sm:text-lg font-bold text-primary-850 pr-8 mb-1">
+              {t.specModalTitle}
+            </h3>
+            <span className="text-xs text-primary-leaf font-semibold block mb-3">
+              {productName}
+            </span>
+            <p className="text-xs sm:text-sm text-neutral-600 mb-5 leading-relaxed">
+              {t.specModalSubtitle}
+            </p>
 
-            {downloadReady ? (
-              /* Success / Ready State */
-              <div className="text-center py-4 space-y-4">
-                <div className="w-14 h-14 bg-primary-50 text-primary-leaf rounded-2xl flex items-center justify-center mx-auto shadow-2xs border border-primary-200/60">
-                  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-primary-850">
-                    {lang === 'vi'
-                      ? 'Tài liệu Kỹ thuật đã sẵn sàng!'
-                      : lang === 'zh'
-                      ? '技术规格书已就绪！'
-                      : 'Technical Datasheet Ready!'}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-sm mx-auto">
-                    {lang === 'vi'
-                      ? `Hệ thống đã ghi nhận yêu cầu cho sản phẩm ${productName}. File TDS đã được mở trong tab mới.`
-                      : lang === 'zh'
-                      ? `已为您开启 ${productName} 的官方技术规格书。`
-                      : `Your request for ${productName} has been processed. The TDS file has been opened.`}
-                  </p>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-                  {pdfUrl && (
-                    <a
-                      href={pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-primary-leaf hover:bg-primary-leafHover text-white shadow-md transition-all cursor-pointer"
-                    >
-                      {lang === 'vi' ? 'Mở lại file PDF' : lang === 'zh' ? '重新打开 PDF' : 'Open PDF Again'}
-                    </a>
-                  )}
-                  <Button onClick={onClose} variant="pill" size="md">
-                    {lang === 'vi' ? 'Đóng cửa sổ' : lang === 'zh' ? '关闭窗口' : 'Close Window'}
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              /* Form State */
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="w-10 h-10 rounded-xl bg-accent-mango/20 text-accent-mango flex items-center justify-center shrink-0">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                  </span>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-primary-850 leading-snug">
-                      {t.specModalTitle}
-                    </h3>
-                    <span className="text-xs text-primary-leaf font-semibold block truncate max-w-xs">
-                      {productName}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs text-slate-600 mb-5 leading-relaxed">
-                  {t.specModalSubtitle}
-                </p>
-
-                {errorMsg && (
-                  <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl">
-                    {errorMsg}
-                  </div>
-                )}
-
-                <form onSubmit={handleSubmit} className="space-y-3.5">
-                  {/* Honeypot anti-spam */}
-                  <input
-                    type="text"
-                    name="website"
-                    value={formData.website}
-                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                    className="hidden"
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      {t.emailLabel}
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="procurement@company.com"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-cream-300 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf bg-cream-50/50"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      {t.companyLabel}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      placeholder="ABC Food Industries Ltd."
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-cream-300 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf bg-cream-50/50"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      {t.nameLabel}
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="John Doe"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-cream-300 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf bg-cream-50/50"
-                    />
-                  </div>
-
-                  <div className="pt-2">
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="md"
-                      fullWidth
-                      disabled={loading}
-                      className="font-bold shadow-md hover:shadow-lg"
-                    >
-                      <span>
-                        {loading
-                          ? (lang === 'vi' ? 'Đang chuẩn bị file...' : lang === 'zh' ? '正在准备文件...' : 'Preparing file...')
-                          : t.specModalDownloadBtn}
-                      </span>
-                    </Button>
-                  </div>
-                </form>
+            {errorMsg && (
+              <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg">
+                {errorMsg}
               </div>
             )}
-          </m.div>
-        </m.div>
-      )}
-    </AnimatePresence>
+
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <input
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
+              <div>
+                <label htmlFor={`${baseId}-email`} className="block text-xs font-bold text-primary-850 mb-1">
+                  {t.emailLabel}
+                </label>
+                <input
+                  id={`${baseId}-email`}
+                  type="email"
+                  required
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder={t.emailPlaceholder}
+                  className="w-full min-h-[42px] px-3.5 py-2 text-sm rounded-lg border border-surface-border text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf bg-white"
+                />
+              </div>
+
+              <div>
+                <label htmlFor={`${baseId}-company`} className="block text-xs font-bold text-primary-850 mb-1">
+                  {t.companyLabel}
+                </label>
+                <input
+                  id={`${baseId}-company`}
+                  type="text"
+                  required
+                  value={formData.company}
+                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  placeholder={t.companyPlaceholder}
+                  className="w-full min-h-[42px] px-3.5 py-2 text-sm rounded-lg border border-surface-border text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf bg-white"
+                />
+              </div>
+
+              <div>
+                <label htmlFor={`${baseId}-name`} className="block text-xs font-bold text-primary-850 mb-1">
+                  {t.nameLabel.replace(' *', '')}
+                </label>
+                <input
+                  id={`${baseId}-name`}
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder={t.namePlaceholder}
+                  className="w-full min-h-[42px] px-3.5 py-2 text-sm rounded-lg border border-surface-border text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf bg-white"
+                />
+              </div>
+
+              <div className="pt-2">
+                <Button type="submit" variant="amber" size="md" fullWidth disabled={loading}>
+                  <span>{t.specModalDownloadBtn}</span>
+                </Button>
+              </div>
+            </form>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

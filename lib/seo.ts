@@ -1,7 +1,9 @@
 import { Metadata } from 'next';
-import { Locale } from './i18n';
+import { Locale } from './i18n/types';
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://agrihub.vn';
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://agrihub.vn'
+).replace(/\/+$/, '');
 
 interface SeoParams {
   lang: Locale;
@@ -20,36 +22,40 @@ const localeMap: Record<Locale, string> = {
   zh: 'zh_CN',
 };
 
+const brandByLang: Record<Locale, string> = {
+  vi: 'Agrihub Việt Nam',
+  en: 'Agrihub Vietnam',
+  zh: 'Agrihub 越南',
+};
+
 const defaultKeywordsByLang: Record<Locale, string[]> = {
   vi: [
     'nguyên liệu nông sản chế biến',
     'bột trái cây xuất khẩu',
     'trái cây sấy thăng hoa',
+    'trái cây cấp đông IQF',
     'nước cốt chanh dây',
-    'bột thanh long đỏ',
+    'bột ổi sấy phun',
     'gia công OEM nông sản',
     'Agrihub Việt Nam',
-    'xuất khẩu nông sản B2B',
   ],
   en: [
     'fruit powder supplier Vietnam',
     'freeze-dried fruit exporter',
+    'IQF frozen mango Vietnam',
     'passion fruit puree B2B',
-    'dragon fruit powder bulk',
+    'guava powder bulk',
     'OEM fruit ingredients',
-    'Vietnamese food ingredients',
     'Agrihub Vietnam',
-    'industrial food manufacturing ingredients',
   ],
   zh: [
     '越南果粉供应商',
     '冻干果干出口商',
-    '百香果原汁批发',
-    '红心火龙果粉',
+    'IQF速冻水果批发',
+    '无籽百香果原浆',
+    '番石榴粉原料',
     '农产品OEM代工',
-    '工业级食品原料',
     'Agrihub 越南',
-    '大宗农产品出口',
   ],
 };
 
@@ -60,20 +66,28 @@ export function buildPageMetadata({
   title,
   description,
   keywords,
-  ogImage = '/images/logo-clean.png',
+  ogImage = '/images/og-default.jpg',
   type = 'website',
 }: SeoParams): Metadata {
-  const rawPath = pathname || path || '';
-  const cleanPath = rawPath ? (rawPath.startsWith('/') ? rawPath : `/${rawPath}`) : '';
+  const rawPath = pathname ?? path ?? '';
+  const cleanPath = rawPath
+    ? rawPath.startsWith('/')
+      ? rawPath
+      : `/${rawPath}`
+    : '';
   const currentUrl = `${SITE_URL}/${lang}${cleanPath}`;
-  const resolvedKeywords = keywords || defaultKeywordsByLang[lang] || defaultKeywordsByLang.vi;
-  const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+  const resolvedKeywords =
+    keywords || defaultKeywordsByLang[lang] || defaultKeywordsByLang.vi;
+  const resolvedOgImage = ogImage.startsWith('http')
+    ? ogImage
+    : `${SITE_URL}${ogImage}`;
+  const brandName = brandByLang[lang] || brandByLang.vi;
+  const socialTitle = title.includes('Agrihub')
+    ? title
+    : `${title} | ${brandName}`;
 
   return {
-    title: {
-      default: title,
-      template: `%s | ${lang === 'vi' ? 'Agrihub Việt Nam' : lang === 'zh' ? 'Agrihub 越南' : 'Agrihub Vietnam'}`,
-    },
+    title,
     description,
     keywords: resolvedKeywords,
     metadataBase: new URL(SITE_URL),
@@ -82,30 +96,32 @@ export function buildPageMetadata({
       languages: {
         vi: `${SITE_URL}/vi${cleanPath}`,
         en: `${SITE_URL}/en${cleanPath}`,
-        zh: `${SITE_URL}/zh${cleanPath}`,
+        'zh-CN': `${SITE_URL}/zh${cleanPath}`,
         'x-default': `${SITE_URL}/vi${cleanPath}`,
       },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url: currentUrl,
-      siteName: lang === 'vi' ? 'Agrihub Việt Nam' : lang === 'zh' ? 'Agrihub 越南' : 'Agrihub Vietnam',
+      siteName: brandName,
       locale: localeMap[lang] || 'vi_VN',
-      alternateLocale: Object.values(localeMap).filter((l) => l !== localeMap[lang]),
+      alternateLocale: Object.values(localeMap).filter(
+        (l) => l !== localeMap[lang],
+      ),
       images: [
         {
           url: resolvedOgImage,
-          width: 749,
-          height: 550,
-          alt: title,
+          width: 1200,
+          height: 630,
+          alt: socialTitle,
         },
       ],
       type,
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: socialTitle,
       description,
       images: [resolvedOgImage],
     },

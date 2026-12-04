@@ -1603,6 +1603,148 @@ export interface NewsEvent {
   externalUrl?: string; // acf.external_url
 }
 
+function normalizeForTextCompare(input: string): string {
+  return (input || '')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+/**
+ * Chuẩn hóa tiêu đề bài viết tin tức/sự kiện:
+ * - Giải mã HTML entities & khoảng trắng không ngắt (\u00A0)
+ * - Loại bỏ hậu tố SEO trùng lặp như "| Agrihub", "| Agrihub Việt Nam"
+ * - Chuẩn hóa khoảng trắng thừa trước dấu câu (ví dụ: "giá rẻ ?" -> "giá rẻ?")
+ */
+export function normalizeNewsTitle(rawHtmlTitle: string): string {
+  if (!rawHtmlTitle) return '';
+  return cleanHtmlEntities(rawHtmlTitle)
+    .replace(/[\u00A0\s]+/g, ' ')
+    .replace(/\s+([?!:;,.])/g, '$1')
+    .replace(
+      /\s*[|–—-]\s*agrihub(?:\s+(?:việt\s*nam|vietnam|vn))?\s*$/i,
+      '',
+    )
+    .trim();
+}
+
+/**
+ * Trích xuất đoạn tóm tắt (excerpt) sạch cho thẻ bài viết B2B:
+ * - Loại bỏ tình trạng WordPress tự ghép tiêu đề phụ ("1. Tổng quan...") hoặc lặp lại nguyên tiêu đề bài viết ở đầu excerpt
+ * - Đảm bảo ngắt câu tự nhiên giữa các đoạn văn và giới hạn độ dài gọn gàng
+ */
+export function extractCleanNewsExcerpt(
+  rawExcerptHtml: string,
+  rawContentHtml: string,
+  cleanTitle: string,
+  maxLength: number = 210,
+): string {
+  const decodedExcerpt = cleanHtmlEntities(
+    (rawExcerptHtml || '').replace(
+      /<\/(?:p|div|h[1-6]|li|blockquote)>|<br\s*\/?>/gi,
+      ' ',
+    ),
+  )
+    .replace(/\[\s*(?:…|\.\.\.|&hellip;)\s*\]/gi, '…')
+    .replace(/[\u00A0\s]+/g, ' ')
+    .replace(/\s+([?!:;,.])/g, '$1')
+    .trim();
+
+  const titleNorm = normalizeForTextCompare(cleanTitle);
+  const excerptNorm = normalizeForTextCompare(decodedExcerpt);
+  const titlePrefix = titleNorm.slice(0, Math.min(titleNorm.length, 28));
+
+  const isAutoOrPollutedExcerpt =
+    !decodedExcerpt ||
+    /\[\s*(?:&hellip;|…|\.\.\.)\s*\]/i.test(rawExcerptHtml || '') ||
+    /^\d+[\.\)]\s+/.test(decodedExcerpt) ||
+    (titlePrefix.length >= 12 && excerptNorm.startsWith(titlePrefix));
+
+  if (isAutoOrPollutedExcerpt && rawContentHtml) {
+    const bodyOnlyHtml = rawContentHtml.replace(
+      /<(?:figure|script|style|table|blockquote|ul|ol|h[1-6])\b[^>]*>[\s\S]*?<\/(?:figure|script|style|table|blockquote|ul|ol|h[1-6])>/gi,
+      ' ',
+    );
+
+    const paragraphRegex = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+    const collected: string[] = [];
+    let totalLen = 0;
+    let match: RegExpExecArray | null;
+
+    while ((match = paragraphRegex.exec(bodyOnlyHtml)) !== null) {
+      const inner = match[1].replace(/<br\s*\/?>/gi, ' ').trim();
+      if (!inner) continue;
+
+      const textWithoutBold = cleanHtmlEntities(
+        inner.replace(/<(?:strong|b)\b[^>]*>[\s\S]*?<\/(?:strong|b)>/gi, ''),
+      )
+        .replace(/[\u00A0\s]+/g, '')
+        .trim();
+
+      const pText = cleanHtmlEntities(inner)
+        .replace(/[\u00A0\s]+/g, ' ')
+        .replace(/\s+([?!:;,.])/g, '$1')
+        .trim();
+
+      if (!pText || pText.length < 20) continue;
+
+      // Bỏ qua các đoạn văn thực chất là tiêu đề in đậm toàn bộ (ví dụ: <p><strong>1. Tổng quan...</strong></p>)
+      if (textWithoutBold.length === 0 && pText.length < 180) {
+        continue;
+      }
+
+      // Bỏ qua tiêu đề đánh số ngắn
+      if (/^\d+[\.\)]\s+/.test(pText) && pText.length < 100) {
+        continue;
+      }
+
+      // Bỏ qua đoạn chỉ lặp lại tiêu đề bài viết
+      const pNorm = normalizeForTextCompare(pText);
+      if (
+        titlePrefix.length >= 12 &&
+        pNorm.startsWith(titlePrefix) &&
+        pNorm.length <= titleNorm.length + 25
+      ) {
+        continue;
+      }
+
+      collected.push(pText);
+      totalLen += pText.length;
+      if (totalLen >= maxLength) break;
+    }
+
+    if (collected.length > 0) {
+      const joined = collected.reduce((acc, curr) => {
+        if (!acc) return curr;
+        const hasEndingPunct = /[.!?…:;]$/.test(acc);
+        return `${acc}${hasEndingPunct ? '' : '.'} ${curr}`;
+      }, '');
+
+      if (joined.length <= maxLength) {
+        return joined;
+      }
+      const sliced = joined.slice(0, maxLength);
+      const lastSpace = sliced.lastIndexOf(' ');
+      const cut = lastSpace > maxLength * 0.6 ? sliced.slice(0, lastSpace) : sliced;
+      return `${cut.replace(/[,;:\s–—-]+$/, '')}…`;
+    }
+  }
+
+  // Fallback: làm sạch trực tiếp trên excerpt có sẵn
+  let cleaned = decodedExcerpt;
+  if (cleanTitle && cleaned.toLowerCase().startsWith(cleanTitle.toLowerCase())) {
+    cleaned = cleaned.slice(cleanTitle.length).replace(/^[\s–—\-:|.?!]+/, '').trim();
+  }
+  if (cleaned.length > maxLength) {
+    const sliced = cleaned.slice(0, maxLength);
+    const lastSpace = sliced.lastIndexOf(' ');
+    const cut = lastSpace > maxLength * 0.6 ? sliced.slice(0, lastSpace) : sliced;
+    return `${cut.replace(/[,;:\s–—-]+$/, '')}…`;
+  }
+  return cleaned;
+}
+
 function mapWordPressPostToNewsEvent(
   post: WordPressPost,
   lang: string,
@@ -1721,7 +1863,7 @@ function mapWordPressPostToNewsEvent(
       eventTerm ||
       (lang === 'en' ? 'Events' : lang === 'zh' ? '活动' : 'Sự kiện');
   } else {
-    const newsTerm = categoryNames.find((n) => {
+    const rawNewsTerm = categoryNames.find((n) => {
       const lower = n.toLowerCase();
       return (
         (lower.includes('tin') && !lower.includes('nổi bật')) ||
@@ -1732,24 +1874,48 @@ function mapWordPressPostToNewsEvent(
         lower.includes('公告')
       );
     });
-    displayCategory =
-      newsTerm ||
+    const candidateTerm =
+      rawNewsTerm ||
       (categoryNames.length > 0 &&
       !categoryNames[0].toLowerCase().includes('nổi bật')
         ? categoryNames[0]
-        : lang === 'en'
-          ? 'News'
-          : lang === 'zh'
-            ? '新闻'
-            : 'Tin tức');
+        : '');
+
+    const candLower = candidateTerm.toLowerCase();
+    if (lang === 'en') {
+      if (candLower.includes('thông báo') || candLower.includes('announcement')) {
+        displayCategory = 'Announcement';
+      } else if (!candidateTerm || hasVietnameseChars(candidateTerm)) {
+        displayCategory = 'News';
+      } else {
+        displayCategory = candidateTerm;
+      }
+    } else if (lang === 'zh') {
+      if (candLower.includes('thông báo') || candLower.includes('公告')) {
+        displayCategory = '公告';
+      } else if (!candidateTerm || hasVietnameseChars(candidateTerm)) {
+        displayCategory = '新闻';
+      } else {
+        displayCategory = candidateTerm;
+      }
+    } else {
+      displayCategory = candidateTerm || 'Tin tức';
+    }
   }
+
+  const cleanTitle = normalizeNewsTitle(post.title?.rendered ?? '');
+  const cleanExcerpt = extractCleanNewsExcerpt(
+    post.excerpt?.rendered ?? '',
+    post.content?.rendered ?? '',
+    cleanTitle,
+  );
 
   return {
     id: post.id,
     slug: post.slug,
     lang,
-    title: cleanHtmlEntities(post.title?.rendered ?? ''),
-    excerpt: cleanHtmlEntities(post.excerpt?.rendered ?? ''),
+    title: cleanTitle,
+    excerpt: cleanExcerpt,
     content: rewriteLocalAssetUrlsInHtml(post.content?.rendered) ?? '',
     date: (post.date as string) ?? '',
     image,
@@ -1844,6 +2010,20 @@ export const FALLBACK_NEWS_VI: NewsEvent[] = [
     eventDate: '17/02/2026 – 21/02/2026',
     eventLocation: 'Dubai World Trade Centre (DWTC), UAE',
   },
+  {
+    id: 1006,
+    slug: 'chuan-hoa-ho-so-coa-va-kiem-soat-chat-luong-lo-hang-b2b',
+    lang: 'vi',
+    title: 'Chuẩn hóa hồ sơ kiểm nghiệm COA và truy xuất nguồn gốc từng lô hàng B2B',
+    excerpt:
+      'Mỗi lô nguyên liệu bột trái cây, trái cây sấy và nước cốt xuất xưởng từ Agrihub đều đính kèm hồ sơ COA kiểm soát chỉ tiêu hóa lý, vi sinh và an toàn thực phẩm theo chuẩn ISO 22000 và HACCP.',
+    content:
+      '<p>Nhằm đáp ứng quy trình thẩm định nhà cung cấp khắt khe của các nhà máy thực phẩm – đồ uống và đối tác nhập khẩu, <strong>Agrihub Vietnam</strong> áp dụng quy trình kiểm soát chất lượng đồng bộ trên từng lô sản xuất.</p><h2>Minh bạch hồ sơ kỹ thuật</h2><p>Toàn bộ lô hàng đều đi kèm Chứng nhận Phân tích (COA), Bảng thông số kỹ thuật (TDS) và chứng từ xuất khẩu theo yêu cầu thị trường đích, giúp bộ phận QA/QC và R&D của đối tác rút ngắn thời gian nghiệm thu nguyên liệu đầu vào.</p>',
+    date: '2025-08-12T00:00:00',
+    image: null,
+    category: 'Tin tức',
+    tags: ['chất lượng', 'coa', 'iso 22000', 'haccp', 'nổi bật'],
+  },
 ];
 
 export const FALLBACK_NEWS_EN: NewsEvent[] = [
@@ -1924,6 +2104,20 @@ export const FALLBACK_NEWS_EN: NewsEvent[] = [
     eventDate: 'Feb 17–21, 2026',
     eventLocation: 'Dubai World Trade Centre (DWTC), UAE',
   },
+  {
+    id: 1006,
+    slug: 'standardizing-batch-coa-and-b2b-quality-traceability',
+    lang: 'en',
+    title: 'Standardizing Batch-Level COA Verification and Traceability for F&B Buyers',
+    excerpt:
+      'Every commercial shipment of Agrihub fruit powders, freeze-dried fruits, and purees includes batch-specific COA documentation covering physicochemical and food safety parameters under ISO 22000 and HACCP.',
+    content:
+      '<p>To streamline supplier qualification for industrial F&B processors and global importers, <strong>Agrihub Vietnam</strong> maintains strict batch-level quality verification across all processed fruit ingredient lines.</p><h2>Complete Technical Documentation</h2><p>Each commercial batch is accompanied by a Certificate of Analysis (COA), Technical Data Sheet (TDS), and export compliance dossiers tailored to destination market regulations.</p>',
+    date: '2025-08-12T00:00:00',
+    image: null,
+    category: 'News',
+    tags: ['quality', 'coa', 'iso 22000', 'haccp', 'featured'],
+  },
 ];
 
 export const FALLBACK_NEWS_ZH: NewsEvent[] = [
@@ -2002,6 +2196,20 @@ export const FALLBACK_NEWS_ZH: NewsEvent[] = [
     tags: ['展会', 'gulfood', '清真', '出口', '精选'],
     eventDate: '2026年2月17日-21日',
     eventLocation: '阿联酋迪拜世界贸易中心（DWTC）',
+  },
+  {
+    id: 1006,
+    slug: 'biaozhunhua-pici-coa-yu-b2b-zhiliang-suyuan',
+    lang: 'zh',
+    title: '完善逐批次COA检测报告与B2B原料全程溯源体系',
+    excerpt:
+      'Agrihub出厂的每一批次果粉、冻干果干及原果浆均随附逐批COA分析证书，严格覆盖理化、微生物及食品安全指标，符合ISO 22000与HACCP标准。',
+    content:
+      '<p>为配合食品饮料制造工厂及国际进口商严格的供应商准入审核，<strong>Agrihub Vietnam</strong>在全线深加工原料生产中执行标准化的逐批次质检流程。</p><h2>完备的技术合规文件</h2><p>每批商业货物均提供完整的分析证书（COA）、技术规格书（TDS）及出口通关单证，助力合作方品控与研发团队高效完成来料验收。</p>',
+    date: '2025-08-12T00:00:00',
+    image: null,
+    category: '新闻',
+    tags: ['品质', 'coa', 'iso 22000', 'haccp', '精选'],
   },
 ];
 

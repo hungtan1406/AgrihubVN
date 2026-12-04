@@ -8,6 +8,7 @@ export interface SectionTitleProps {
   light?: boolean;
   className?: string;
   as?: 'h1' | 'h2' | 'h3';
+  action?: React.ReactNode;
 }
 
 export default function SectionTitle({
@@ -18,32 +19,35 @@ export default function SectionTitle({
   light = false,
   className = '',
   as: HeadingTag = 'h2',
+  action,
 }: SectionTitleProps) {
-  const isCenter = align === 'center';
+  const isCenter = align === 'center' && !action;
 
-  return (
-    <div
-      className={`mb-6 sm:mb-8 ${isCenter ? 'text-center mx-auto max-w-3xl' : 'max-w-2xl'} ${className}`}
-    >
+  const textBlock = (
+    <div className={isCenter ? 'text-center mx-auto max-w-3xl' : 'max-w-2xl'}>
       {badge && (
         <div
-          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full mb-3.5 text-xs font-semibold ${
+          className={`mb-2.5 text-xs font-semibold tracking-wide ${
+            isCenter
+              ? 'inline-flex items-center justify-center gap-2'
+              : 'inline-flex items-center border-l-2 pl-2.5'
+          } ${
             light
-              ? 'bg-white/10 text-cream-100 border border-white/20'
-              : 'bg-primary-50 text-primary-850 border border-primary-100'
+              ? 'text-accent-goldLight border-accent-mango'
+              : 'text-primary-leaf border-primary-leaf'
           }`}
         >
-          <span
-            className={`w-1.5 h-1.5 rounded-full ${
-              light ? 'bg-accent-gold' : 'bg-primary-leaf'
-            }`}
-            aria-hidden="true"
-          />
+          {isCenter && (
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-primary-leaf shrink-0"
+              aria-hidden="true"
+            />
+          )}
           <span>{badge}</span>
         </div>
       )}
       <HeadingTag
-        className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-balance leading-tight ${
+        className={`text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-balance leading-[1.2] ${
           light ? 'text-white' : 'text-primary-850'
         }`}
       >
@@ -51,8 +55,8 @@ export default function SectionTitle({
       </HeadingTag>
       {subtitle && (
         <p
-          className={`mt-3 text-base sm:text-lg leading-relaxed ${
-            light ? 'text-cream-200/80' : 'text-slate-600'
+          className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
+            light ? 'text-primary-50/90' : 'text-neutral-600'
           }`}
         >
           {subtitle}
@@ -60,4 +64,17 @@ export default function SectionTitle({
       )}
     </div>
   );
+
+  if (action) {
+    return (
+      <div
+        className={`mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-surface-border ${className}`}
+      >
+        {textBlock}
+        <div className="shrink-0 self-start md:self-auto">{action}</div>
+      </div>
+    );
+  }
+
+  return <div className={`mb-7 sm:mb-9 ${className}`}>{textBlock}</div>;
 }

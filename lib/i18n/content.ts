@@ -848,23 +848,150 @@ export function getFormTranslations(lang: Locale) {
   };
 }
 
+export function getSampleModalTranslations(lang: Locale) {
+  if (lang === 'en') {
+    return {
+      badge: 'R&D Lab Sample Dispatch',
+      title: 'Request R&D Ingredient Samples',
+      subtitle:
+        'Select one or multiple ingredients for formulation testing. Our B2B commercial desk will confirm and coordinate dispatch within 24 business hours.',
+      selectedLabel: 'Selected Ingredients for Sampling',
+      selectedFormLabel: 'Selected Ingredients',
+      addProductBtn: '+ Add another ingredient',
+      selectProductBtn: '+ Select ingredient from catalog',
+      closePickerBtn: 'Done',
+      searchProductPlaceholder: 'Search ingredient name or category...',
+      noMoreProducts: 'No matching ingredients found or all items already added.',
+      removeProductAria: 'Remove ingredient',
+      sampleWeightLabel: 'Desired Sample Volume (per item)',
+      weight100g: '100g (Lab Sensory & Analysis)',
+      weight500g: '500g (Benchtop Formulation)',
+      weight1kg: '1kg - 2kg (Pilot Production Trial)',
+      weightCustom: 'Custom Volume (specify in notes)',
+      notesLabel: 'Application Notes / Delivery Address (Optional)',
+      notesPlaceholder:
+        'e.g. Testing for RTD fruit tea formulation, delivery address, or international courier account (DHL/FedEx)...',
+      submitSampleBtn: 'Submit Sample Request',
+      submittingText: 'Submitting Inquiry...',
+      closeBtn: 'Close',
+      fullQuotePrompt: 'Need bulk pricing (Pallets / FCL) or OEM customization?',
+      fullQuoteLink: 'Switch to full B2B quotation form',
+      sampleSpecsToggle:
+        'R&D Sample Dispatch Details (Sample Size, Express Courier)',
+      b2bSpecsToggle:
+        'B2B Procurement Specifications (Volume, Packaging, Incoterms)',
+      courierLabel: 'International Courier Account (DHL / FedEx / UPS)',
+      courierPlaceholder: 'e.g. DHL #961234567 / FedEx #123456',
+      courierHint:
+        'Providing your courier account enables prioritized 24h international dispatch.',
+      selectVolumePlaceholder: '-- Select Volume --',
+      selectPackagingPlaceholder: '-- Select Packaging --',
+      selectIncotermPlaceholder: '-- Select Incoterm --',
+    };
+  }
+
+  if (lang === 'zh') {
+    return {
+      badge: '研发实验室打样申请',
+      title: '申请工业原料测试样品',
+      subtitle:
+        '可选择一款或多款原料用于配方研发测试，B2B 商务团队将在 24 个工作小时内确认并安排寄样。',
+      selectedLabel: '已选申请打样原料',
+      selectedFormLabel: '已选咨询原料',
+      addProductBtn: '+ 添加其他原料样品',
+      selectProductBtn: '+ 从目录选择具体原料',
+      closePickerBtn: '完成选择',
+      searchProductPlaceholder: '搜索原料名称或工艺类别...',
+      noMoreProducts: '未找到匹配的原料或已全部添加。',
+      removeProductAria: '移除该原料',
+      sampleWeightLabel: '所需样品规格（每款）',
+      weight100g: '100g（实验室理化与感官测试）',
+      weight500g: '500g（配方研发打样中试）',
+      weight1kg: '1kg - 2kg（产线小批量试车）',
+      weightCustom: '其他规格（请在下方备注说明）',
+      notesLabel: '研发应用说明 / 收样地址或快递账号（选填）',
+      notesPlaceholder:
+        '例如：用于瓶装果茶研发测试，填写收样地址或国际快递 DHL/FedEx 到付账号...',
+      submitSampleBtn: '提交样品申请',
+      submittingText: '正在提交...',
+      closeBtn: '关闭窗口',
+      fullQuotePrompt: '需要大宗采购报价（托盘/整柜）或 OEM 代工定制？',
+      fullQuoteLink: '前往完整 B2B 询价表单',
+      sampleSpecsToggle: '研发打样与寄样规格（样品重量、国际快递）',
+      b2bSpecsToggle: 'B2B 工业采购规格（采购量、包装、贸易条款）',
+      courierLabel: '国际快递到付账号 (DHL / FedEx / UPS)',
+      courierPlaceholder: '例如：DHL #961234567 / FedEx #123456',
+      courierHint: '提供国际快递账号可优先安排 24 小时极速航空发样。',
+      selectVolumePlaceholder: '-- 选择预计采购量 --',
+      selectPackagingPlaceholder: '-- 选择包装方式 --',
+      selectIncotermPlaceholder: '-- 选择贸易条款 --',
+    };
+  }
+
+  return {
+    badge: 'Mẫu thử phòng Lab / R&D',
+    title: 'Đăng ký nhận mẫu thử nguyên liệu',
+    subtitle:
+      'Chọn một hoặc nhiều nguyên liệu cần thử nghiệm công thức. Chuyên viên B2B sẽ xác nhận và sắp xếp gửi mẫu trong vòng 24 giờ làm việc.',
+    selectedLabel: 'Nguyên liệu đăng ký nhận mẫu',
+    selectedFormLabel: 'Nguyên liệu đang chọn',
+    addProductBtn: '+ Thêm mẫu sản phẩm khác',
+    selectProductBtn: '+ Chọn cụ thể nguyên liệu từ danh mục',
+    closePickerBtn: 'Xong',
+    searchProductPlaceholder: 'Tìm nhanh tên nguyên liệu hoặc dạng chế biến...',
+    noMoreProducts: 'Không tìm thấy nguyên liệu phù hợp hoặc đã chọn đủ.',
+    removeProductAria: 'Bỏ chọn nguyên liệu',
+    sampleWeightLabel: 'Khối lượng mẫu mong muốn (mỗi loại)',
+    weight100g: '100g (Kiểm nghiệm Lab & Đánh giá cảm quan)',
+    weight500g: '500g (Nghiên cứu công thức mẻ nhỏ)',
+    weight1kg: '1kg - 2kg (Chạy thử nghiệm dây chuyền Pilot)',
+    weightCustom: 'Khối lượng khác (ghi rõ bên dưới)',
+    notesLabel: 'Ghi chú ứng dụng / Địa chỉ nhận mẫu (Tùy chọn)',
+    notesPlaceholder:
+      'Ví dụ: Thử nghiệm cho dòng trà trái cây đóng chai, địa chỉ nhận mẫu hoặc mã chuyển phát quốc tế (DHL/FedEx)...',
+    submitSampleBtn: 'Gửi yêu cầu nhận mẫu thử',
+    submittingText: 'Đang gửi thông tin...',
+    closeBtn: 'Đóng',
+    fullQuotePrompt: 'Cần báo giá số lượng lớn (Pallet / Container) hoặc gia công OEM?',
+    fullQuoteLink: 'Chuyển sang biểu mẫu báo giá chi tiết',
+    sampleSpecsToggle: 'Quy cách mẫu thử nghiệm R&D (Khối lượng, Chuyển phát)',
+    b2bSpecsToggle: 'Thông số đơn hàng B2B (Sản lượng, Bao bì, Incoterms)',
+    courierLabel: 'Mã tài khoản vận chuyển quốc tế (DHL / FedEx / UPS)',
+    courierPlaceholder: 'Ví dụ: DHL #961234567 / FedEx #123456',
+    courierHint:
+      'Cung cấp mã tài khoản chuyển phát nhanh giúp ưu tiên gửi mẫu quốc tế trong 24h.',
+    selectVolumePlaceholder: '-- Chọn sản lượng --',
+    selectPackagingPlaceholder: '-- Chọn bao bì --',
+    selectIncotermPlaceholder: '-- Chọn điều kiện --',
+  };
+}
+
 export function getHomePageUi(lang: Locale) {
   if (lang === 'en') {
     return {
       heroTagline: 'From Vietnamese Farms\nTo Global Markets',
       heroSlider: {
-        controlsLabel: 'Hero background slides',
+        controlsLabel: 'Hero ingredient line slides',
         slideLabel: 'Slide',
         slides: [
           {
+            code: '01',
+            label: 'Fruit Extract Powders',
+            spec: '80–100 Mesh • Clean-Label',
             src: '/images/banners/Banner1.webp',
             alt: 'Agrihub Vietnam - Pineapple Powder and Red Dragon Fruit Powder',
           },
           {
+            code: '02',
+            label: 'Purees & Concentrates',
+            spec: 'Standardized °Brix • Aseptic',
             src: '/images/banners/Banner2.webp',
             alt: 'Agrihub Vietnam - Pink Guava Juice Concentrate and Passion Fruit Concentrate',
           },
           {
+            code: '03',
+            label: 'Botanical Powders & OEM',
+            spec: 'Moisture ≤ 5.0% • Batch COA',
             src: '/images/banners/Banner3.webp',
             alt: 'Agrihub Vietnam - Green Banana Powder and Garlic Powder',
           },
@@ -877,12 +1004,13 @@ export function getHomePageUi(lang: Locale) {
       },
       about: {
         tag: 'Vietnamese Tropical Fruits',
+        imageAlt: 'Agrihub Vietnam - Tropical Fruit Processing & Export',
         natural: '100% Natural',
         fruitList:
           'Mango, Red Dragon Fruit, Passion Fruit, Banana, Jackfruit...',
         qualityStat: 'Lab Verified Quality',
         originStat: 'Traceable Origin',
-        title: 'ABOUT US',
+        title: 'About Agrihub Vietnam',
         desc: 'Backed by over a decade of industry leadership, Agrihub supplies standardized, export-certified tropical fruit powders, freeze-dried fruits, and purees to food and beverage manufacturers worldwide. We partner directly with certified GAP cooperatives across Vietnam, applying modern drying and aseptic technologies to ensure steady batch-to-batch quality and complete compliance with international trade standards.',
         quoteBtn: 'Request Quote & Free Samples',
         moreBtn: 'Explore Agrihub Profile',
@@ -1071,18 +1199,27 @@ export function getHomePageUi(lang: Locale) {
     return {
       heroTagline: '源自越南农场\n服务全球市场',
       heroSlider: {
-        controlsLabel: '首页背景轮播控制',
+        controlsLabel: '核心原料系列轮播控制',
         slideLabel: '幻灯片',
         slides: [
           {
+            code: '01',
+            label: '出口级热带果粉',
+            spec: '80–100 目细度 • 清洁标签',
             src: '/images/banners/Banner1.webp',
             alt: 'Agrihub 越南 - 菠萝粉与红心火龙果粉原料',
           },
           {
+            code: '02',
+            label: '浓缩原汁与果浆',
+            spec: '标准化 °Brix • 无菌灌装',
             src: '/images/banners/Banner2.webp',
             alt: 'Agrihub 越南 - 红心番石榴浓缩汁与百香果浓缩汁',
           },
           {
+            code: '03',
+            label: '农产粉与 OEM 代工',
+            spec: '含水率 ≤ 5.0% • 逐批 COA',
             src: '/images/banners/Banner3.webp',
             alt: 'Agrihub 越南 - 青香蕉粉与大蒜粉加工原料',
           },
@@ -1095,11 +1232,12 @@ export function getHomePageUi(lang: Locale) {
       },
       about: {
         tag: '越南核心热带水果',
+        imageAlt: 'Agrihub 越南 - 热带农产品深加工与全球出口',
         natural: '100% 天然纯正',
         fruitList: '芒果、红心火龙果、百香果、香蕉、菠萝蜜...',
         qualityStat: '实验室质检合格',
         originStat: '全程可追溯',
-        title: '关于我们',
+        title: '关于 Agrihub 越南',
         desc: '凭借十余年深耕热带农产品深加工领域的丰富经验，Agrihub 常年为全球食品与饮料工业制造客户提供高规格、符合国际标准的优质果粉、冻干果脆及高浓度果浆原汁。我们与越南湄公河三角洲及西原高原等核心水果产区的 GAP 认证示范基地深度绑定，融合先进冷冻干燥与无菌灌装工艺，确保批次理化指标稳定均一，全面满足国际严苛出口标准。',
         quoteBtn: '获取报价与样品',
         moreBtn: '了解更多企业背景',
@@ -1280,18 +1418,27 @@ export function getHomePageUi(lang: Locale) {
   return {
     heroTagline: 'Từ Nông Trại Việt Nam\nĐến Thị Trường Thế Giới',
     heroSlider: {
-      controlsLabel: 'Điều khiển ảnh nền trang chủ',
-      slideLabel: 'Ảnh nền',
+      controlsLabel: 'Điều khiển dòng nguyên liệu chủ lực',
+      slideLabel: 'Dòng nguyên liệu',
       slides: [
         {
+          code: '01',
+          label: 'Bột trái cây xuất khẩu',
+          spec: '80–100 Mesh • Clean-Label',
           src: '/images/banners/Banner1.webp',
           alt: 'Agrihub Việt Nam - Bột dứa và bột thanh long đỏ xuất khẩu',
         },
         {
+          code: '02',
+          label: 'Nước cốt & Puree cô đặc',
+          spec: 'Chuẩn hóa °Brix • Aseptic',
           src: '/images/banners/Banner2.webp',
           alt: 'Agrihub Việt Nam - Nước cốt ổi hồng và chanh dây cô đặc',
         },
         {
+          code: '03',
+          label: 'Bột nông sản & OEM/ODM',
+          spec: 'Độ ẩm ≤ 5.0% • COA từng lô',
           src: '/images/banners/Banner3.webp',
           alt: 'Agrihub Việt Nam - Bột chuối xanh và bột tỏi công nghiệp',
         },
@@ -1303,12 +1450,14 @@ export function getHomePageUi(lang: Locale) {
       markets: 'Thị trường toàn cầu',
     },
     about: {
-      tag: 'Vietnamese Tropical Fruits',
+      tag: 'Trái Cây Nhiệt Đới Việt Nam',
+      imageAlt:
+        'Agrihub Việt Nam - Chế biến và xuất khẩu nguyên liệu nông sản nhiệt đới',
       natural: 'Tự Nhiên',
       fruitList: 'Xoài cát, Thanh long đỏ, Chanh dây, Chuối, Mít...',
       qualityStat: 'Chất lượng kiểm định',
       originStat: 'Truy xuất nguồn gốc',
-      title: 'VỀ CHÚNG TÔI',
+      title: 'Về Agrihub Việt Nam',
       desc: 'Hơn 10 năm kinh nghiệm chuyên cung cấp các giải pháp nguyên liệu nông sản chất lượng cao, chúng tôi không ngừng phát triển mạng lưới đối tác toàn cầu và thúc đẩy văn hóa cải tiến liên tục trong mọi hoạt động. Sở hữu đội ngũ chuyên gia giàu kinh nghiệm, chúng tôi tự tin mang đến giải pháp kết nối toàn diện – mang đến cho Quý khách hàng các sản phẩm chất lượng cao, chuỗi cung ứng tối ưu cùng cơ hội mở rộng thị trường quốc tế nhanh chóng và hiệu quả.',
       quoteBtn: 'Xin báo giá & Nhận mẫu thử',
       moreBtn: 'Xem thêm về Agrihub',
@@ -1592,6 +1741,17 @@ export function getAboutUsContent(lang: Locale) {
       networkSubtitle:
         'Backed by robust processing capacity and time-tested credibility, AGRIHUB is proud to serve as a strategic supplier to leading enterprises across key markets including the US, Australia, France, South Korea, and various nations across Europe and Asia.',
       partners: PARTNER_LOGOS,
+      globalFootprint: {
+        marketsLabel: 'Active Export Destinations',
+        markets: ['United Arab Emirates (UAE)', 'Bulgaria', 'China', 'Cambodia'],
+        showsLabel: 'International Trade Exhibitions',
+        shows: [
+          'Saudi Food Show',
+          'WorldFood Moscow',
+          'Vietnam Foodexpo',
+          'Food Africa 2025',
+        ],
+      },
       // Section: Why Choose Us
       whyChooseBadge: 'Value Proposition',
       whyChooseTitle: 'Why Choose AGRIHUB?',
@@ -1599,22 +1759,26 @@ export function getAboutUsContent(lang: Locale) {
         'Partnering with AGRIHUB, clients secure optimal agricultural ingredient solutions across quality, cost efficiency, and on-time delivery, reinforced by dedicated technical advisory from our seasoned industry specialists.',
       whyChoosePillars: [
         {
-          icon: '🥇',
+          iconKey: 'quality' as const,
+          metric: 'BRC · ISO · HACCP',
           title: 'Uncompromised Quality',
           desc: 'Strict QA/QC protocols compliant with BRC, HACCP, and ISO standards. 100% natural, backed by transparent COAs and batch-by-batch microbiological testing.',
         },
         {
-          icon: '💰',
+          iconKey: 'value' as const,
+          metric: 'Direct Source',
           title: 'Competitive Value',
           desc: 'Direct-from-source pricing leveraging partner GAP cooperatives and modern processing facilities, eliminating redundant commercial intermediaries.',
         },
         {
-          icon: '⏱️',
+          iconKey: 'delivery' as const,
+          metric: '12 Months / Yr',
           title: 'On-Time Reliability',
           desc: 'Substantial strategic warehouse buffers ensuring steady container-scale supply year-round, backed by streamlined international export customs clearance.',
         },
         {
-          icon: '🧑‍🔬',
+          iconKey: 'advisory' as const,
+          metric: 'Custom R&D',
           title: 'Dedicated Technical Advisory',
           desc: 'Experienced food scientists and export engineers working closely with your team to customize technical parameters (moisture, mesh, brix) to fit your manufacturing line.',
         },
@@ -1659,6 +1823,17 @@ export function getAboutUsContent(lang: Locale) {
       networkSubtitle:
         '凭借雄厚的供应实力与历经考验的商业信誉，AGRIHUB 荣幸成为美国、澳大利亚、法国、韩国以及欧亚多个重点市场众多知名企业的战略合作伙伴。',
       partners: PARTNER_LOGOS,
+      globalFootprint: {
+        marketsLabel: '已建立出口履约市场',
+        markets: ['阿联酋 (UAE)', '保加利亚', '中国', '柬埔寨'],
+        showsLabel: '常年参展国际食品博览会',
+        shows: [
+          'Saudi Food Show',
+          'WorldFood Moscow',
+          'Vietnam Foodexpo',
+          'Food Africa 2025',
+        ],
+      },
       // Section: Why Choose Us
       whyChooseBadge: '核心优势',
       whyChooseTitle: '为什么选择 AGRIHUB？',
@@ -1666,22 +1841,26 @@ export function getAboutUsContent(lang: Locale) {
         '携手 AGRIHUB，贵方不仅能获得在品质、价格与交付周期上最具优势的深加工原料解决方案，更能得到我们资深专家团队全方位的技术咨询与研发支持。',
       whyChoosePillars: [
         {
-          icon: '🥇',
+          iconKey: 'quality' as const,
+          metric: 'BRC · ISO · HACCP',
           title: '严苛卓越品质',
           desc: '遵循 BRC、HACCP 及 ISO 国际权威标准。100% 天然无添加，每批次出运货物均附带第三方权威检测报告（COA）。',
         },
         {
-          icon: '💰',
+          iconKey: 'value' as const,
+          metric: '源头直供',
           title: '最具竞争力的源头价格',
           desc: '直连 GAP 合作果园与现代化精深加工工厂，杜绝多层商业中间环节，为大宗采购客户提供第一手出厂阶梯报价。',
         },
         {
-          icon: '⏱️',
+          iconKey: 'delivery' as const,
+          metric: '全年常备产能',
           title: '交付周期稳定可靠',
           desc: '中心仓常年安全现货储备，保障旺季集装箱规模大单持续稳定供应，全套国际海关与植检手续高效通关。',
         },
         {
-          icon: '🧑‍🔬',
+          iconKey: 'advisory' as const,
+          metric: '定制化 R&D',
           title: '专家团队深度伴随',
           desc: '资深食品科学工程师与外贸专家一对一深度支持，依据客户工厂产线设备与配方需求，灵活定制专属水分、细度及糖度指标。',
         },
@@ -1728,6 +1907,17 @@ export function getAboutUsContent(lang: Locale) {
     networkSubtitle:
       'Nhờ năng lực cung ứng vững chắc và uy tín đã được khẳng định qua thời gian, AGRIHUB tự hào là đối tác chiến lược của nhiều doanh nghiệp lớn tại các thị trường trọng điểm như Mỹ, Úc, Pháp, Hàn Quốc, cùng nhiều quốc gia thuộc khu vực Châu Âu và Châu Á.',
     partners: PARTNER_LOGOS,
+    globalFootprint: {
+      marketsLabel: 'Thị trường xuất khẩu đã giao thương',
+      markets: ['UAE (Trung Đông)', 'Bulgaria (Đông Âu)', 'Trung Quốc', 'Campuchia'],
+      showsLabel: 'Triển lãm quốc tế đã tham dự',
+      shows: [
+        'Saudi Food Show',
+        'WorldFood Moscow',
+        'Vietnam Foodexpo',
+        'Food Africa 2025',
+      ],
+    },
     // Section: Why Choose Us
     whyChooseBadge: 'Giá Trị Khác Biệt',
     whyChooseTitle: 'Tại Sao Chọn AGRIHUB?',
@@ -1735,22 +1925,26 @@ export function getAboutUsContent(lang: Locale) {
       'Đến với AGRIHUB, Quý đối tác không chỉ tìm thấy giải pháp nguyên liệu tối ưu về chất lượng - giá thành - tiến độ, mà còn nhận được sự đồng hành của chúng tôi theo đúng yêu cầu của khách hàng.',
     whyChoosePillars: [
       {
-        icon: '🥇',
+        iconKey: 'quality' as const,
+        metric: 'BRC · ISO · HACCP',
         title: 'Chất Lượng Tối Ưu',
         desc: 'Quy trình kiểm soát nghiêm ngặt theo chuẩn BRC, HACCP, ISO. Tự nhiên, minh bạch COA và kiểm nghiệm vi sinh trên từng lô hàng xuất khẩu.',
       },
       {
-        icon: '💰',
+        iconKey: 'value' as const,
+        metric: 'Trực Tiếp Nhà Máy',
         title: 'Giá Thành Cạnh Tranh',
         desc: 'Lợi thế cung ứng trực tiếp từ nông trại liên kết và nhà máy chế biến quy mô lớn, cắt giảm tối đa các khâu trung gian thương mại.',
       },
       {
-        icon: '⏱️',
+        iconKey: 'delivery' as const,
+        metric: '12 Tháng / Năm',
         title: 'Tiến Độ Đảm Bảo',
         desc: 'Hệ thống kho đệm sẵn sàng đáp ứng đơn hàng quy mô container, năng lực cung ứng ổn định quanh năm và thủ tục hải quan xuất khẩu nhanh chóng.',
       },
       {
-        icon: '🧑‍🔬',
+        iconKey: 'advisory' as const,
+        metric: 'Tùy Chỉnh R&D',
         title: 'Tư Vấn Chuyên Sâu',
         desc: 'Đội ngũ chuyên gia kỹ thuật và R&D đồng hành tư vấn, hỗ trợ nghiên cứu tùy chỉnh thông số kỹ thuật (độ ẩm, độ mịn, độ ngọt) theo đúng dây chuyền của đối tác.',
       },
@@ -1770,22 +1964,22 @@ export function getDistributionPartnersContent(lang: Locale) {
       badge: 'Distribution Partnership',
       benefits: [
         {
-          icon: '🏷️',
+          iconKey: 'value' as const,
           title: 'Direct Factory Wholesale Pricing',
           desc: 'Tiered wholesale discounts linked to volume, cutting out unnecessary commercial intermediaries.',
         },
         {
-          icon: '📦',
+          iconKey: 'delivery' as const,
           title: 'Year-Round Inventory Reliability',
           desc: 'Substantial strategic buffer stock in central warehouses, preventing supply chain disruptions during peak seasons.',
         },
         {
-          icon: '📑',
+          iconKey: 'quality' as const,
           title: 'Comprehensive Compliance & COA',
           desc: 'Full product quality declarations and microbiological COA dossiers to support distributors bidding for major accounts.',
         },
         {
-          icon: '🎁',
+          iconKey: 'advisory' as const,
           title: 'Free Sample Kits & Technical Support',
           desc: 'Supplying comprehensive sample kits, Technical Data Sheets (TDS), and application formulation consulting.',
         },
@@ -1806,22 +2000,22 @@ export function getDistributionPartnersContent(lang: Locale) {
       badge: '分销与渠道合作',
       benefits: [
         {
-          icon: '🏷️',
+          iconKey: 'value' as const,
           title: '工厂直发批发底价',
           desc: '阶梯式大宗采购折扣机制，去除一切冗余贸易中间商，让利渠道伙伴。',
         },
         {
-          icon: '📦',
+          iconKey: 'delivery' as const,
           title: '全年现货稳定供应',
           desc: '中心大型恒温库储备充足源头现货，彻底规避旺季断货与原料价格剧烈波动风险。',
         },
         {
-          icon: '📑',
+          iconKey: 'quality' as const,
           title: '全套资质与检测报告 (COA)',
           desc: '提供全套合规质检报告、企业标准资质文件，全力协助代理商入驻终端大型工业客户。',
         },
         {
-          icon: '🎁',
+          iconKey: 'advisory' as const,
           title: '免费样品包与技术支持',
           desc: '提供专属样品套盒（Sample Kit）、多语种技术规格书（TDS）及资深食品工程师应用指导。',
         },
@@ -1841,22 +2035,22 @@ export function getDistributionPartnersContent(lang: Locale) {
     badge: 'Hợp Tác Phân Phối',
     benefits: [
       {
-        icon: '🏷️',
+        iconKey: 'value' as const,
         title: 'Bảng giá sỉ trực tiếp từ nhà máy',
         desc: 'Mức chiết khấu hấp dẫn theo bậc thang doanh số, không qua trung gian thương mại.',
       },
       {
-        icon: '📦',
+        iconKey: 'delivery' as const,
         title: 'Nguồn hàng ổn định quanh năm',
         desc: 'Dự trữ nguyên liệu và thành phẩm lớn tại kho, đảm bảo không đứt gãy nguồn cung vào mùa cao điểm.',
       },
       {
-        icon: '📑',
+        iconKey: 'quality' as const,
         title: 'Hồ sơ pháp lý & COA đầy đủ',
         desc: 'Cung cấp toàn bộ giấy tờ công bố chất lượng, kiểm nghiệm vi sinh hỗ trợ đại lý chào bán cho khách hàng lớn.',
       },
       {
-        icon: '🎁',
+        iconKey: 'advisory' as const,
         title: 'Hỗ trợ mẫu thử & Tài liệu marketing',
         desc: 'Cung cấp bộ kit mẫu thử (sample kit), tài liệu kỹ thuật (TDS) và tư vấn kỹ thuật ứng dụng.',
       },
@@ -2387,16 +2581,16 @@ export function getProductDetailPageTranslations(lang: Locale) {
       defaultPackaging: 'PE bag, Carton box, 20kg drum',
       defaultApplication: 'Main applications in food & beverage manufacturing',
       defaultMoq: 'Flexible',
-      badgeCleanLabel: '🌱 100% Natural Clean-label',
-      badgeStandardized: '🏭 Industrial Standard Quality',
-      badgeBulkSupply: '📦 OEM & Bulk Supply Available',
+      badgeCleanLabel: '100% Natural Clean-label',
+      badgeStandardized: 'Industrial Standard Quality',
+      badgeBulkSupply: 'OEM & Bulk Supply Available',
       rdNoticeTitle: 'R&D Customization Commitment:',
       rdNoticeDesc:
         'Agrihub can customize and standardize technical parameters (moisture, mesh size, blending ratios) and packaging tailored specifically to your factory processing lines.',
       btnQuoteText: 'Request Quotation',
       btnSampleText: 'Request Free Sample Kit',
       btnQuoteSample: 'Request Quotation & Lab Sample Kit',
-      btnDownloadPdf: '📄 Download Spec & TDS (PDF)',
+      btnDownloadPdf: 'Download Spec & TDS (PDF)',
       btnBackCatalog: 'Back to Ingredients Catalog',
       specDetailTitle: 'Ingredient Specification:',
       placeholderImageText: '[IMAGE COMING SOON]',
@@ -2428,16 +2622,16 @@ export function getProductDetailPageTranslations(lang: Locale) {
       defaultPackaging: 'PE袋，瓦楞纸箱，20kg桶装',
       defaultApplication: '主要应用于食品与饮料生产制造',
       defaultMoq: '灵活起订',
-      badgeCleanLabel: '🌱 100% 纯天然清洁标签',
-      badgeStandardized: '🏭 符合工业化标准体系',
-      badgeBulkSupply: '📦 支持 OEM 定制与大宗供货',
+      badgeCleanLabel: '100% 纯天然清洁标签',
+      badgeStandardized: '符合工业化标准体系',
+      badgeBulkSupply: '支持 OEM 定制与大宗供货',
       rdNoticeTitle: '研发定制承诺：',
       rdNoticeDesc:
         'Agrihub 可根据客户工厂生产线的个性化技术需求，灵活调整各项技术指标（水分、目数细度、调配比例）及工业包装规格。',
       btnQuoteText: '索取大宗报价',
       btnSampleText: '免费索取研发样品',
       btnQuoteSample: '索取大宗报价与研发样品',
-      btnDownloadPdf: '📄 下载技术规格书 (PDF)',
+      btnDownloadPdf: '下载技术规格书 (PDF)',
       btnBackCatalog: '返回原料列表',
       specDetailTitle: '原料技术详情：',
       placeholderImageText: '[实物图片待更新]',
@@ -2468,16 +2662,16 @@ export function getProductDetailPageTranslations(lang: Locale) {
     defaultPackaging: 'Túi PE, Thùng Carton, phuy 20kg',
     defaultApplication: 'Ứng dụng chính trong sản xuất thực phẩm & đồ uống',
     defaultMoq: 'Linh hoạt',
-    badgeCleanLabel: '🌱 Tự nhiên',
-    badgeStandardized: '🏭 Chuẩn hóa chất lượng công nghiệp',
-    badgeBulkSupply: '📦 Hỗ trợ OEM & Đóng gói số lượng lớn',
+    badgeCleanLabel: 'Tự nhiên',
+    badgeStandardized: 'Chuẩn hóa chất lượng công nghiệp',
+    badgeBulkSupply: 'Hỗ trợ OEM & Đóng gói số lượng lớn',
     rdNoticeTitle: 'Cam kết tùy biến theo R&D:',
     rdNoticeDesc:
       'Agrihub có thể điều chỉnh chuẩn hóa các chỉ số kỹ thuật (độ ẩm, độ mịn, tỷ lệ phối trộn) và quy cách đóng gói vô trùng theo yêu cầu chuyên biệt cho từng dây chuyền sản xuất của đối tác.',
     btnQuoteText: 'Yêu cầu báo giá',
     btnSampleText: 'Nhận mẫu thử miễn phí',
     btnQuoteSample: 'Yêu cầu báo giá & Nhận mẫu thử',
-    btnDownloadPdf: '📄 Tải thông số kỹ thuật (TDS)',
+    btnDownloadPdf: 'Tải thông số kỹ thuật (TDS)',
     btnBackCatalog: 'Quay lại Danh mục nguyên liệu',
     specDetailTitle: 'Chi tiết nguyên liệu:',
     placeholderImageText: '[ẢNH THẬT SẼ CẬP NHẬT]',
@@ -2494,7 +2688,7 @@ export function getProductsPageTranslations(lang: Locale) {
       shelfLifeLabel: 'Shelf Life',
       viewTds: 'View Spec & TDS',
       sampleBtn: 'Request Sample',
-      cmsTitle: '⚡ Content Management System (WordPress CMS)',
+      cmsTitle: 'Content Management System (WordPress CMS)',
       cmsDesc:
         'Product catalog dynamically synchronized from the WordPress API. Live updates in WordPress Admin are reflected directly here.',
     };
@@ -2509,7 +2703,7 @@ export function getProductsPageTranslations(lang: Locale) {
       shelfLifeLabel: '保质期限',
       viewTds: '查看规格书 & TDS',
       sampleBtn: '索取样品',
-      cmsTitle: '⚡ 内容管理系统 (WordPress CMS)',
+      cmsTitle: '内容管理系统 (WordPress CMS)',
       cmsDesc:
         '产品目录通过 WordPress API 动态同步展示。后台各项更新将实时在此反映。',
     };
@@ -2523,8 +2717,169 @@ export function getProductsPageTranslations(lang: Locale) {
     shelfLifeLabel: 'Hạn dùng',
     viewTds: 'Xem Spec & TDS',
     sampleBtn: 'Xin mẫu thử',
-    cmsTitle: '⚡ Hệ thống Quản trị Nội dung (WordPress CMS)',
+    cmsTitle: 'Hệ thống Quản trị Nội dung (WordPress CMS)',
     cmsDesc:
       'Danh mục sản phẩm được đồng bộ tự động từ WordPress API. Mọi cập nhật trong WordPress Admin sẽ hiển thị trực tiếp tại đây.',
+  };
+}
+
+export interface ProductDetailUiLabels {
+  stagePrefix: string;
+  processComplianceNote: string;
+  processConfidentialNote: string;
+  techNoticeLabel: string;
+  techNoticeBody: string;
+  specColParameter: string;
+  specColStandard: string;
+  specColVerification: string;
+  packagingVerifyNote: string;
+  shelfLifeVerifyNote: string;
+  storageVerifyNote: string;
+  specDossierNote: string;
+  certLinkLabel: string;
+  faqQuestionBadge: string;
+  faqAnswerPrefix: string;
+  specimenFallback: string;
+}
+
+export function getProductDetailUiLabels(lang: Locale): ProductDetailUiLabels {
+  if (lang === 'en') {
+    return {
+      stagePrefix: 'Stage',
+      processComplianceNote:
+        'Closed-loop manufacturing compliant with HACCP & ISO 22000',
+      processConfidentialNote:
+        'Detailed operating parameters provided under technical agreement',
+      techNoticeLabel: 'Technical Note:',
+      techNoticeBody:
+        'Actual performance should be validated within your target formulation. AGRIHUB dispatches R&D trial samples to verify stability and sensory profile prior to commercial scale-up.',
+      specColParameter: 'Specification Item',
+      specColStandard: 'Standard & Protocol',
+      specColVerification: 'Batch Control',
+      packagingVerifyNote: 'Industrial B2B barrier packaging',
+      shelfLifeVerifyNote: 'Verified per batch COA dossier',
+      storageVerifyNote: 'Controlled warehouse environment',
+      specDossierNote: 'SPEC & TDS dossier issued per inquiry',
+      certLinkLabel:
+        'Quality Management Certifications (ISO 22000 · HACCP · FSSC 22000)',
+      faqQuestionBadge: 'Q',
+      faqAnswerPrefix: 'Answer:',
+      specimenFallback: 'Batch Reference Specimen',
+    };
+  }
+
+  if (lang === 'zh') {
+    return {
+      stagePrefix: '工序',
+      processComplianceNote:
+        '全封闭生产流程严格遵循 HACCP 与 ISO 22000 国际标准',
+      processConfidentialNote: '详细工艺运行参数按技术协议提供',
+      techNoticeLabel: '技术说明：',
+      techNoticeBody:
+        '实际应用效果需结合贵司具体产品配方评估。AGRIHUB 提供研发测试样品，以便在大规模量产前验证理化稳定性与感官表现。',
+      specColParameter: '规格项目',
+      specColStandard: '执行标准与说明',
+      specColVerification: '批次管控',
+      packagingVerifyNote: 'B2B 工业级防潮阻隔包装',
+      shelfLifeVerifyNote: '依每批次质检报告 (COA) 核定',
+      storageVerifyNote: '仓储温湿度严格受控',
+      specDossierNote: '按需提供完整 SPEC 与 TDS 技术档案',
+      certLinkLabel: '质量安全管理认证体系 (ISO 22000 · HACCP · FSSC 22000)',
+      faqQuestionBadge: '问',
+      faqAnswerPrefix: '解答：',
+      specimenFallback: '批次成品标准样',
+    };
+  }
+
+  return {
+    stagePrefix: 'Công đoạn',
+    processComplianceNote:
+      'Quy trình sản xuất khép kín tuân thủ HACCP & ISO 22000',
+    processConfidentialNote:
+      'Thông số vận hành chi tiết được cung cấp theo thỏa thuận kỹ thuật',
+    techNoticeLabel: 'Lưu ý kỹ thuật:',
+    techNoticeBody:
+      'Ứng dụng cần được đánh giá trên công thức thực tế của từng sản phẩm. AGRIHUB cung cấp mẫu thử R&D để khách hàng kiểm nghiệm độ ổn định và cảm quan trước khi sản xuất hàng loạt.',
+    specColParameter: 'Hạng mục quy cách',
+    specColStandard: 'Tiêu chuẩn áp dụng',
+    specColVerification: 'Đối chiếu lô hàng',
+    packagingVerifyNote: 'Tiêu chuẩn bao bì công nghiệp B2B',
+    shelfLifeVerifyNote: 'Theo hồ sơ COA từng lô sản xuất',
+    storageVerifyNote: 'Kiểm soát nhiệt độ & độ ẩm kho',
+    specDossierNote: 'Hồ sơ SPEC & TDS cấp theo thỏa thuận',
+    certLinkLabel:
+      'Hệ thống chứng nhận chất lượng (ISO 22000 · HACCP · FSSC 22000)',
+    faqQuestionBadge: 'Hỏi',
+    faqAnswerPrefix: 'Trả lời:',
+    specimenFallback: 'Ảnh mẫu theo lô sản xuất',
+  };
+}
+
+export function getHomeQuoteHighlights(lang: Locale) {
+  if (lang === 'en') {
+    return {
+      slaLabel: '24h Commercial & Technical SLA',
+      items: [
+        {
+          metric: '24h',
+          title: 'Quotation & TDS Dossier',
+          desc: 'Direct factory tiered pricing and Technical Data Sheets dispatched within 24 business hours.',
+        },
+        {
+          metric: '100g – 2kg',
+          title: 'R&D Lab Sample Dispatch',
+          desc: 'Benchtop and pilot-run samples shipped globally via DHL/FedEx accompanied by batch COA.',
+        },
+        {
+          metric: 'Incoterms 2020',
+          title: 'FOB · CIF · EXW Fulfillment',
+          desc: 'Complete export documentation including Certificate of Origin, Phytosanitary, Halal, and ISO dossiers.',
+        },
+      ],
+    };
+  }
+
+  if (lang === 'zh') {
+    return {
+      slaLabel: '24 小时商务与技术响应',
+      items: [
+        {
+          metric: '24h',
+          title: '出厂阶梯报价与 TDS',
+          desc: '商务与食品工程团队在 24 个工作小时内回复源头报价单及完整技术规格书（TDS）。',
+        },
+        {
+          metric: '100g – 2kg',
+          title: '研发小试与中试寄样',
+          desc: '支持实验室测评与产线试车规格寄样，随附第三方权威批次检测报告（COA），国际快递极速直达。',
+        },
+        {
+          metric: 'Incoterms 2020',
+          title: 'FOB · CIF · EXW 国际履约',
+          desc: '出具全套原产地证（CO）、植物检疫证书、清真（Halal）及 ISO 出口清关单证。',
+        },
+      ],
+    };
+  }
+
+  return {
+    slaLabel: 'Cam kết phản hồi thương mại & kỹ thuật',
+    items: [
+      {
+        metric: '24h',
+        title: 'Báo giá nhà máy & Hồ sơ TDS',
+        desc: 'Chuyên viên thương mại phản hồi bảng giá theo sản lượng và thông số TDS trong 24 giờ làm việc.',
+      },
+      {
+        metric: '100g – 2kg',
+        title: 'Gửi mẫu thử phòng Lab & Pilot',
+        desc: 'Cung cấp mẫu thử đánh giá cảm quan, phối liệu R&D đi kèm phiếu kiểm nghiệm COA từng lô.',
+      },
+      {
+        metric: 'Incoterms 2020',
+        title: 'Giao thương FOB · CIF · EXW',
+        desc: 'Đầy đủ bộ chứng từ hải quan xuất khẩu: C/O, Kiểm dịch thực vật (Phytosanitary), Halal, ISO 22000.',
+      },
+    ],
   };
 }

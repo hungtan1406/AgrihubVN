@@ -3,9 +3,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
 import { Locale, getDictionary, isValidLocale, defaultLocale, Dictionary } from '@/lib/i18n';
+import { buildPageMetadata } from '@/lib/seo';
 import Container from '@/components/Container';
 import Button from '@/components/Button';
 import SectionTitle from '@/components/SectionTitle';
+import { ArrowUpRightIcon, TradeFairIcon } from '@/components/icons/B2bIcons';
 import { getNewsEvents, NewsEvent } from '@/lib/wordpress';
 
 interface PageProps {
@@ -13,81 +15,40 @@ interface PageProps {
   searchParams?: Promise<{ category?: string }>;
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
   const { lang } = await params;
   const currentLang: Locale = isValidLocale(lang) ? lang : defaultLocale;
   const dict = await getDictionary(currentLang);
-  const base = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://agrihub.vn';
 
-  return {
+  return buildPageMetadata({
+    lang: currentLang,
+    pathname: '/news',
     title: dict.news.metaTitle,
     description: dict.news.metaDescription,
-    alternates: {
-      canonical: `${base}/${currentLang}/news`,
-      languages: {
-        vi: `${base}/vi/news`,
-        en: `${base}/en/news`,
-        'zh-CN': `${base}/zh/news`,
-      },
-    },
-    openGraph: {
-      title: dict.news.metaTitle,
-      description: dict.news.metaDescription,
-      url: `${base}/${currentLang}/news`,
-      siteName: 'Agrihub Vietnam',
-      locale:
-        currentLang === 'zh' ? 'zh_CN' : currentLang === 'en' ? 'en_US' : 'vi_VN',
-      type: 'website',
-    },
-  };
+  });
 }
-
-// ── Helper: determine category badge color ─────────────────────────────────
-
-function getCategoryBadgeClass(category: string): string {
-  const lower = (category || '').toLowerCase();
-  if (
-    lower.includes('nổi bật') ||
-    lower.includes('noi-bat') ||
-    lower.includes('featured') ||
-    lower.includes('精选')
-  ) {
-    return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
-  }
-  if (
-    lower.includes('kiện') ||
-    lower.includes('event') ||
-    lower.includes('活动')
-  ) {
-    return 'bg-accent-mango/20 text-accent-gold border border-accent-gold/30';
-  }
-  if (
-    lower.includes('báo') ||
-    lower.includes('announcement') ||
-    lower.includes('公告')
-  ) {
-    return 'bg-cream-200 text-cream-600 border border-cream-300';
-  }
-  return 'bg-primary-100 text-primary-700 border border-primary-200';
-}
-
-// ── Helper: format date per locale ────────────────────────────────────────
 
 function formatDate(dateStr: string, lang: string): string {
   if (!dateStr) return '';
   try {
-    const localeMap: Record<string, string> = { vi: 'vi-VN', en: 'en-US', zh: 'zh-CN' };
+    const localeMap: Record<string, string> = {
+      vi: 'vi-VN',
+      en: 'en-US',
+      zh: 'zh-CN',
+    };
     return new Date(dateStr).toLocaleDateString(localeMap[lang] ?? 'vi-VN', {
       year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric',
     });
   } catch {
     return dateStr;
   }
 }
-
-// ── Helper: determine active category filter from URL param ───────────────
 
 function matchesFilter(post: NewsEvent, categoryParam?: string): boolean {
   if (!categoryParam) return true;
@@ -101,17 +62,13 @@ function matchesFilter(post: NewsEvent, categoryParam?: string): boolean {
       return (
         post.isFeatured === true ||
         lower.includes('nổi bật') ||
-        lower.includes('noi-bat') ||
-        lower.includes('noi bat') ||
         lower.includes('featured') ||
         lower.includes('精选') ||
-        lower.includes('推荐') ||
         slugs.some((s) => s.includes('noi-bat') || s.includes('featured')) ||
         names.some((n) => n.includes('nổi bật') || n.includes('featured')) ||
         tags.some(
           (t) =>
             t.includes('nổi bật') ||
-            t.includes('noi-bat') ||
             t.includes('featured') ||
             t.includes('精选'),
         )
@@ -122,7 +79,7 @@ function matchesFilter(post: NewsEvent, categoryParam?: string): boolean {
         (lower.includes('tin') ||
           lower.includes('news') ||
           lower.includes('新闻') ||
-          slugs.some((s) => s === 'tin-tuc' || s.includes('tin-tuc') || s.includes('news')) ||
+          slugs.some((s) => s.includes('tin-tuc') || s.includes('news')) ||
           names.some((n) => n.includes('tin') || n.includes('news')))
       );
     case 'events':
@@ -131,11 +88,10 @@ function matchesFilter(post: NewsEvent, categoryParam?: string): boolean {
         lower.includes('kiện') ||
         lower.includes('event') ||
         lower.includes('活动') ||
+        lower.includes('展会') ||
         Boolean(post.eventDate) ||
         slugs.some(
           (s) =>
-            s === 'su-kien' ||
-            s === 'noi-bat-su-kien' ||
             s.includes('su-kien') ||
             s.includes('event') ||
             s.includes('trien-lam'),
@@ -143,7 +99,6 @@ function matchesFilter(post: NewsEvent, categoryParam?: string): boolean {
         names.some(
           (n) =>
             n.includes('sự kiện') ||
-            n.includes('su kien') ||
             n.includes('event') ||
             n.includes('triển lãm'),
         ) ||
@@ -152,10 +107,7 @@ function matchesFilter(post: NewsEvent, categoryParam?: string): boolean {
             t.includes('kiện') ||
             t.includes('event') ||
             t.includes('triển lãm') ||
-            t.includes('hội chợ') ||
-            t.includes('foodexpo') ||
-            t.includes('thaifex') ||
-            t.includes('gulfood') ||
+            t.includes('trade show') ||
             t.includes('展会'),
         )
       );
@@ -172,77 +124,80 @@ function matchesFilter(post: NewsEvent, categoryParam?: string): boolean {
   }
 }
 
-// ── News Card (Server Component) ──────────────────────────────────────────
-
-function NewsCard({ post, lang, dict }: { post: NewsEvent; lang: string; dict: Dictionary }) {
-  const badgeClass = getCategoryBadgeClass(post.category);
+function NewsCard({
+  post,
+  lang,
+  dict,
+}: {
+  post: NewsEvent;
+  lang: string;
+  dict: Dictionary;
+}) {
   const formattedDate = formatDate(post.date, lang);
+  const isEventCard = Boolean(post.isEvent || post.eventDate);
+  const cleanReadMore = (dict.news.readMore || 'Đọc thêm').replace(/\s*→$/, '');
 
   return (
     <Link
       href={`/${lang}/news/${post.slug}`}
-      className="group block bg-white border border-cream-200 rounded-2xl overflow-hidden shadow-soft hover:-translate-y-1 transition-transform duration-200 flex flex-col"
+      className="group bg-white border border-surface-border rounded-xl overflow-hidden hover:border-primary-leaf/60 transition-colors flex flex-col h-full"
     >
-      {/* Image / Placeholder */}
-      <div className="aspect-video relative overflow-hidden bg-primary-100 flex items-center justify-center shrink-0">
-        {post.image ? (
+      {post.image && (
+        <div className="aspect-[16/10] relative overflow-hidden bg-surface-tint border-b border-surface-border shrink-0">
           <Image
             src={post.image}
             alt={post.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
           />
-        ) : (
-          <span className="text-4xl select-none">📰</span>
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* Content */}
-      <div className="p-5 flex flex-col flex-1">
-        {/* Category + Date row */}
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${badgeClass}`}>
-            {post.category}
-          </span>
-          <span className="text-xs text-gray-400 shrink-0">{formattedDate}</span>
+      <div className="p-6 flex flex-col flex-1 justify-between">
+        <div>
+          <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-surface-border/80 text-xs">
+            <span className="font-semibold text-primary-leaf">
+              {post.category}
+            </span>
+            <span className="text-neutral-500 tabular-nums shrink-0">
+              {formattedDate}
+            </span>
+          </div>
+
+          {isEventCard && (post.eventDate || post.eventLocation) && (
+            <div className="text-xs text-primary-850 mb-3 px-3 py-2 rounded-lg bg-surface-tint border border-surface-border space-y-0.5">
+              {post.eventDate && (
+                <div className="flex items-center gap-1.5 font-bold tabular-nums">
+                  <TradeFairIcon className="w-3.5 h-3.5 text-primary-leaf shrink-0" />
+                  <span>{post.eventDate}</span>
+                </div>
+              )}
+              {post.eventLocation && (
+                <div className="text-neutral-600 pl-5">{post.eventLocation}</div>
+              )}
+            </div>
+          )}
+
+          <h2 className="font-bold text-primary-850 text-base sm:text-lg leading-snug line-clamp-2 mb-2.5 group-hover:text-primary-leaf transition-colors">
+            {post.title}
+          </h2>
+
+          {post.excerpt && (
+            <p className="text-xs sm:text-sm text-neutral-600 line-clamp-3 mb-5 leading-relaxed">
+              {post.excerpt}
+            </p>
+          )}
         </div>
 
-        {/* Event date / location badge */}
-        {post.eventDate && (
-          <p className="text-xs text-primary-700 mb-2 flex items-center gap-1">
-            <span>📅</span>
-            <span>{post.eventDate}</span>
-            {post.eventLocation && (
-              <>
-                <span className="mx-1 text-gray-300">|</span>
-                <span>📍</span>
-                <span>{post.eventLocation}</span>
-              </>
-            )}
-          </p>
-        )}
-
-        {/* Title */}
-        <h3 className="font-semibold text-gray-900 text-base leading-snug line-clamp-2 mb-2 group-hover:text-primary-700 transition-colors">
-          {post.title}
-        </h3>
-
-        {/* Excerpt */}
-        {post.excerpt && (
-          <p className="text-sm text-gray-600 line-clamp-3 mt-1 flex-1">{post.excerpt}</p>
-        )}
-
-        {/* Read more */}
-        <span className="inline-flex items-center gap-1 text-primary-600 font-medium text-sm mt-3 transition-colors">
-          {dict.news.readMore}
+        <span className="pt-3 border-t border-surface-border/70 inline-flex items-center gap-1 text-xs font-semibold text-primary-leaf group-hover:text-primary-850 transition-colors mt-auto">
+          <span>{cleanReadMore}</span>
+          <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
     </Link>
   );
 }
-
-// ── Page ──────────────────────────────────────────────────────────────────
 
 export default async function NewsPage({ params, searchParams }: PageProps) {
   const { lang } = await params;
@@ -254,7 +209,9 @@ export default async function NewsPage({ params, searchParams }: PageProps) {
   ]);
 
   const activeCategoryParam = resolvedSearchParams.category;
-  const filteredPosts = allPosts.filter((post) => matchesFilter(post, activeCategoryParam));
+  const filteredPosts = allPosts.filter((post) =>
+    matchesFilter(post, activeCategoryParam),
+  );
 
   const filterPills = [
     { label: dict.news.filterAll, value: undefined },
@@ -265,17 +222,23 @@ export default async function NewsPage({ params, searchParams }: PageProps) {
   ];
 
   return (
-    <div className="pt-8 sm:pt-12">
+    <div className="pt-10 sm:pt-14 bg-white">
       <Container>
         <SectionTitle
           as="h1"
-          badge={currentLang === 'vi' ? 'Bản tin Agrihub' : currentLang === 'zh' ? 'Agrihub 资讯' : 'Agrihub News'}
+          badge={
+            currentLang === 'vi'
+              ? 'Bản tin & Triển lãm'
+              : currentLang === 'zh'
+                ? '新闻与展会'
+                : 'Press & Trade Shows'
+          }
           title={dict.news.pageTitle}
           subtitle={dict.news.pageSubtitle}
         />
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2 mt-4 sm:mt-6 mb-6 sm:mb-8">
+        {/* Category Filter Bar */}
+        <div className="flex flex-wrap gap-2 pb-6 mb-8 border-b border-surface-border">
           {filterPills.map((pill) => {
             const isActive =
               pill.value === undefined
@@ -289,10 +252,10 @@ export default async function NewsPage({ params, searchParams }: PageProps) {
               <Link
                 key={pill.label}
                 href={href}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors border ${
+                className={`min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors border ${
                   isActive
-                    ? 'bg-primary-600 text-white border-primary-600'
-                    : 'bg-cream-100 text-gray-700 border-cream-300 hover:bg-primary-50 hover:border-primary-200'
+                    ? 'bg-primary-leaf text-white border-primary-leaf'
+                    : 'bg-white text-neutral-700 border-surface-border hover:bg-surface-tint hover:text-primary-850'
                 }`}
               >
                 {pill.label}
@@ -301,27 +264,45 @@ export default async function NewsPage({ params, searchParams }: PageProps) {
           })}
         </div>
 
-        {/* News Grid */}
         {filteredPosts.length === 0 ? (
-          <p className="text-center text-gray-500 py-16">{dict.news.noPostsFound}</p>
+          <p className="text-center text-neutral-600 py-14 bg-surface-tint rounded-xl border border-surface-border">
+            {dict.news.noPostsFound}
+          </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPosts.map((post) => (
-              <NewsCard key={post.slug} post={post} lang={currentLang} dict={dict} />
+              <NewsCard
+                key={post.slug}
+                post={post}
+                lang={currentLang}
+                dict={dict}
+              />
             ))}
           </div>
         )}
       </Container>
 
-      {/* CTA Strip */}
-      <div className="mt-10 sm:mt-14 bg-primary-800 py-10 sm:py-12">
+      {/* Closing B2B Inquiry Strip */}
+      <div className="mt-14 bg-surface-tint border-t border-surface-border py-12">
         <Container>
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-white mb-2">{dict.news.ctaTitle}</h2>
-            <p className="text-cream-200 mb-6">{dict.news.ctaSubtitle}</p>
-            <Button href={`/${currentLang}/contact`} variant="amber" size="md">
-              {dict.news.ctaButton}
-            </Button>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <h2 className="text-xl sm:text-2xl font-bold text-primary-850 mb-1.5">
+                {dict.news.ctaTitle}
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600">
+                {dict.news.ctaSubtitle}
+              </p>
+            </div>
+            <div className="shrink-0">
+              <Button
+                href={`/${currentLang}/contact`}
+                variant="amber"
+                size="md"
+              >
+                {dict.news.ctaButton}
+              </Button>
+            </div>
           </div>
         </Container>
       </div>

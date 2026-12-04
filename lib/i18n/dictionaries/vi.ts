@@ -30,6 +30,9 @@ export const vi: Dictionary = {
     events: 'Sự kiện & Triển lãm',
     qualityCertifications: 'Chất lượng & Chứng nhận',
     globalPresence: 'Xuất khẩu & Sự kiện',
+    toggleMenuLabel: 'Mở hoặc đóng menu điều hướng',
+    primaryNavLabel: 'Điều hướng chính',
+    mobileNavLabel: 'Điều hướng trên điện thoại',
   },
   footer: {
     companyDescription:
@@ -114,6 +117,15 @@ export const vi: Dictionary = {
       targetAudience:
         'Nhà máy F&B trong và ngoài nước (Cà phê, socola, bánh kẹo, đồ uống) & Nhà nhập khẩu',
       primaryCta: 'Yêu cầu Báo giá & Mẫu thử phòng Lab',
+      searchPlaceholder: 'Tìm tên nguyên liệu, thông số, ứng dụng...',
+      clearSearch: 'Xóa từ khóa tìm kiếm',
+      emptyNotice: 'Không tìm thấy nguyên liệu phù hợp với bộ lọc hiện tại.',
+      resetFilters: 'Xem lại toàn bộ danh mục',
+      showingRange: 'Hiển thị {start}–{end} trong tổng số {total} nguyên liệu',
+      paginationNavLabel: 'Phân trang danh mục sản phẩm',
+      prevPage: 'Trước',
+      nextPage: 'Tiếp',
+      pageLabel: 'Trang {page}',
     },
     productDetail: {
       title: 'Thông số Kỹ thuật & Bảng Phân tích (TDS / Spec)',

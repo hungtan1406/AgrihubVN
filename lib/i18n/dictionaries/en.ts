@@ -30,6 +30,9 @@ export const en: Dictionary = {
     events: 'Events & Expos',
     qualityCertifications: 'Quality & Certificates',
     globalPresence: 'Global Reach & Events',
+    toggleMenuLabel: 'Toggle navigation menu',
+    primaryNavLabel: 'Primary navigation',
+    mobileNavLabel: 'Mobile navigation',
   },
   footer: {
     companyDescription:
@@ -115,6 +118,15 @@ export const en: Dictionary = {
       targetAudience:
         'F&B Manufacturers (Coffee, Chocolate, Bakery, Confectionery, Beverages) & Global Importers',
       primaryCta: 'Request Quote & Free Lab Sample',
+      searchPlaceholder: 'Search ingredient, spec, or application...',
+      clearSearch: 'Clear search',
+      emptyNotice: 'No matching ingredients found for your filter.',
+      resetFilters: 'Reset Filters',
+      showingRange: 'Showing {start}–{end} of {total} ingredients',
+      paginationNavLabel: 'Products catalog pagination',
+      prevPage: 'Previous',
+      nextPage: 'Next',
+      pageLabel: 'Page {page}',
     },
     productDetail: {
       title: 'Technical Data Sheet & Specifications (TDS / Spec)',

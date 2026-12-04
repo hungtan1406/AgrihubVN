@@ -30,6 +30,9 @@ export interface Dictionary {
     events?: string;
     qualityCertifications: string;
     globalPresence: string;
+    toggleMenuLabel: string;
+    primaryNavLabel: string;
+    mobileNavLabel: string;
   };
   footer: {
     companyDescription: string;
@@ -98,6 +101,15 @@ export interface Dictionary {
       subtitle: string;
       targetAudience: string;
       primaryCta: string;
+      searchPlaceholder: string;
+      clearSearch: string;
+      emptyNotice: string;
+      resetFilters: string;
+      showingRange: string;
+      paginationNavLabel: string;
+      prevPage: string;
+      nextPage: string;
+      pageLabel: string;
     };
     productDetail: {
       title: string;

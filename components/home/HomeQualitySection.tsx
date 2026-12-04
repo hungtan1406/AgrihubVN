@@ -2,8 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import Container from '@/components/Container';
 import SectionTitle from '@/components/SectionTitle';
-import FadeIn from '@/components/animations/FadeIn';
-import StaggerContainer, { StaggerItem } from '@/components/animations/StaggerContainer';
+import { CheckBadgeIcon } from '@/components/icons/B2bIcons';
 import { Dictionary, getHomePageUi } from '@/lib/i18n';
 
 interface HomeQualitySectionProps {
@@ -11,61 +10,100 @@ interface HomeQualitySectionProps {
   ui: ReturnType<typeof getHomePageUi>;
 }
 
-export default function HomeQualitySection({ dict, ui }: HomeQualitySectionProps) {
+export default function HomeQualitySection({
+  dict,
+  ui,
+}: HomeQualitySectionProps) {
   return (
     <section
       id="chat-luong"
-      className="bg-white py-10 sm:py-14 border-y border-cream-200/80 scroll-mt-24"
+      className="bg-white py-14 sm:py-16 lg:py-20 border-b border-surface-border scroll-mt-24"
     >
       <Container>
-        <FadeIn direction="up">
-          <SectionTitle
-            badge={dict.pages.home.qualityBadge}
-            title={dict.pages.home.qualityTitle}
-            subtitle={dict.pages.home.qualitySubtitle}
-          />
-        </FadeIn>
+        <SectionTitle
+          badge={dict.pages.home.qualityBadge}
+          title={dict.pages.home.qualityTitle}
+          subtitle={dict.pages.home.qualitySubtitle}
+        />
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-2">
-          {ui.quality.cards.map((c) => (
-            <StaggerItem key={c.code} className="h-full">
-              <div className="h-full bg-cream-50/70 hover:bg-white p-6 sm:p-7 rounded-2xl border border-cream-200 shadow-2xs hover:border-primary-leaf hover:shadow-soft transition-all flex flex-col justify-between group hover:-translate-y-1 transition-transform duration-200">
-                <div className="flex flex-col items-center text-center">
-                  {/* Header badge & standard code */}
-                  <div className="w-full flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold text-primary-leaf bg-white px-3 py-1 rounded-full border border-cream-300 shadow-2xs">
-                      {c.code}
-                    </span>
-                    <span className="text-[10px] text-accent-gold font-bold tracking-wider uppercase bg-cream-100 px-2.5 py-0.5 rounded-full border border-cream-200">
-                      {c.badge}
-                    </span>
-                  </div>
+        {/* Unified 3-Column Institutional Accreditation Grid */}
+        <div className="border border-surface-border rounded-xl bg-white divide-y md:divide-y-0 md:divide-x divide-surface-border grid grid-cols-1 md:grid-cols-3 overflow-hidden">
+          {ui.quality.cards.map((c) => {
+            const isFssc = c.code.toUpperCase().includes('FSSC');
 
-                  {/* Logo Showcase container */}
-                  <div className="w-full py-2 flex items-center justify-center">
-                    <div className="relative w-full max-w-[260px] h-28 sm:h-32 flex items-center justify-center p-3 rounded-2xl bg-white border border-cream-200/80 shadow-2xs group-hover:border-primary-leaf/40 group-hover:shadow-xs transition-all">
+            return (
+              <div
+                key={c.code}
+                className="p-6 sm:p-8 flex flex-col items-start justify-between h-full"
+              >
+                <div className="w-full">
+                  <div className="flex items-center justify-between gap-3 mb-6">
+                    <div className="w-20 h-20 rounded-xl bg-white border border-surface-border flex items-center justify-center overflow-hidden shrink-0">
                       <Image
                         src={c.logo}
                         alt={`${c.code} - ${c.title}`}
-                        width={260}
-                        height={130}
-                        className="max-h-full max-w-full object-contain filter group-hover:scale-105 transition-transform duration-300"
+                        width={80}
+                        height={80}
+                        className={`w-full h-full object-contain mix-blend-multiply ${
+                          isFssc ? 'scale-[1.28] p-0' : 'p-2'
+                        }`}
                       />
                     </div>
+
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-tint border border-surface-border text-[11px] font-semibold text-primary-850">
+                      <CheckBadgeIcon className="w-3.5 h-3.5 text-primary-leaf shrink-0" />
+                      <span>{c.badge}</span>
+                    </span>
                   </div>
 
-                  {/* Standard title & concise description */}
-                  <h3 className="font-bold text-sm sm:text-base text-primary-850 mt-4 mb-1.5">
+                  <div className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-1.5">
+                    {c.code}
+                  </div>
+                  <h3 className="font-semibold text-sm sm:text-[15px] text-neutral-800 leading-snug mb-2">
                     {c.title}
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed max-w-xs">
-                    {c.desc}
-                  </p>
                 </div>
+
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  {c.desc}
+                </p>
               </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+            );
+          })}
+        </div>
+
+        {/* Mandatory Batch COA Verification Strip */}
+        <div className="mt-6 bg-surface-tint border border-surface-border rounded-xl p-5 sm:p-7">
+          <div className="text-xs sm:text-sm font-bold text-primary-850 mb-4 pb-3 border-b border-surface-border">
+            {ui.quality.coaTitle}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm">
+            <div>
+              <strong className="block text-primary-850 font-semibold mb-1">
+                {ui.quality.coaPhysical}
+              </strong>
+              <p className="text-neutral-600 leading-relaxed">
+                {ui.quality.coaPhysicalDesc}
+              </p>
+            </div>
+            <div>
+              <strong className="block text-primary-850 font-semibold mb-1">
+                {ui.quality.coaMicro}
+              </strong>
+              <p className="text-neutral-600 leading-relaxed">
+                {ui.quality.coaMicroDesc}
+              </p>
+            </div>
+            <div>
+              <strong className="block text-primary-850 font-semibold mb-1">
+                {ui.quality.coaResidue}
+              </strong>
+              <p className="text-neutral-600 leading-relaxed">
+                {ui.quality.coaResidueDesc}
+              </p>
+            </div>
+          </div>
+        </div>
       </Container>
     </section>
   );

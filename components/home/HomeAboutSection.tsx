@@ -2,7 +2,6 @@ import React from 'react';
 import Image from 'next/image';
 import Container from '@/components/Container';
 import Button from '@/components/Button';
-import FadeIn from '@/components/animations/FadeIn';
 import { Locale, getHomePageUi } from '@/lib/i18n';
 
 interface HomeAboutSectionProps {
@@ -10,55 +9,78 @@ interface HomeAboutSectionProps {
   ui: ReturnType<typeof getHomePageUi>;
 }
 
-export default function HomeAboutSection({ currentLang, ui }: HomeAboutSectionProps) {
+export default function HomeAboutSection({
+  currentLang,
+  ui,
+}: HomeAboutSectionProps) {
   return (
-    <section id="ve-agrihub" className="scroll-mt-24 py-8 sm:py-12 lg:py-14">
+    <section
+      id="ve-agrihub"
+      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-white border-b border-surface-border"
+    >
       <Container>
-        <FadeIn direction="up">
-          <div className="bg-white rounded-3xl sm:rounded-4xl p-6 sm:p-8 lg:p-10 border border-cream-200/80 shadow-soft relative overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
-              {/* Left Column: Visual representation */}
-              <div className="lg:col-span-5 flex flex-col items-center justify-center">
-                <div className="relative w-full max-w-lg mx-auto lg:max-w-none aspect-[1376/768] rounded-2xl sm:rounded-3xl shadow-soft overflow-hidden bg-white">
-                  <Image
-                    src="/images/Image1.jpg"
-                    alt="Agrihub Vietnam"
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
-                    className="object-cover hover:scale-105 transition-transform duration-500"
-                    priority
-                  />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Documentary Ingredient / Facility Visual */}
+          <div className="lg:col-span-5">
+            <div className="relative w-full aspect-[1376/768] rounded-xl border border-surface-border overflow-hidden bg-surface-tint">
+              <Image
+                src="/images/Image1.jpg"
+                alt={ui.about.imageAlt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 500px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Right Column: Editorial Narrative & Verified Proof */}
+          <div className="lg:col-span-7 space-y-5">
+            <div>
+              <span className="inline-block border-l-2 border-primary-leaf pl-2.5 text-xs font-semibold text-primary-leaf mb-2 tracking-wide">
+                {ui.about.tag}
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-primary-850 tracking-tight leading-[1.2]">
+                {ui.about.title}
+              </h2>
+            </div>
+
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-[65ch]">
+              {ui.about.desc}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 pb-2 border-t border-surface-border">
+              <div className="border-l-2 border-primary-200 pl-3.5">
+                <div className="text-sm font-bold text-primary-850">
+                  {ui.about.qualityStat}
+                </div>
+                <div className="text-xs text-neutral-500 mt-0.5">
+                  HACCP · FSSC 22000 · ISO 22000
                 </div>
               </div>
-
-              {/* Right Column: Content matching Image 2 with Checklist */}
-              <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary-850 tracking-tight leading-tight">
-                    {ui.about.title}
-                  </h2>
+              <div className="border-l-2 border-primary-200 pl-3.5">
+                <div className="text-sm font-bold text-primary-850">
+                  {ui.about.originStat}
                 </div>
-
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {ui.about.desc}
-                </p>
-
-                <div className="pt-3 flex flex-wrap items-center gap-3">
-                  <Button href="#bao-gia" variant="primary" size="md">
-                    <span>{ui.about.quoteBtn}</span>
-                  </Button>
-                  <Button
-                    href={`/${currentLang}/about-us`}
-                    variant="pill"
-                    size="md"
-                  >
-                    {ui.about.moreBtn}
-                  </Button>
+                <div className="text-xs text-neutral-500 mt-0.5 line-clamp-1">
+                  {ui.about.fruitList}
                 </div>
               </div>
             </div>
+
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <Button href="#bao-gia" variant="primary" size="md">
+                <span>{ui.about.quoteBtn}</span>
+              </Button>
+              <Button
+                href={`/${currentLang}/about-us`}
+                variant="outline"
+                size="md"
+              >
+                <span>{ui.about.moreBtn}</span>
+              </Button>
+            </div>
           </div>
-        </FadeIn>
+        </div>
       </Container>
     </section>
   );

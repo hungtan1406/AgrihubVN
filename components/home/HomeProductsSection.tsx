@@ -1,12 +1,14 @@
 import React from 'react';
 import Container from '@/components/Container';
-import SectionTitle from '@/components/SectionTitle';
-import FadeIn from '@/components/animations/FadeIn';
-import HomeProductShowcase, { DisplayProductItem } from '@/components/HomeProductShowcase';
+import HomeProductShowcase, {
+  DisplayProductItem,
+} from '@/components/HomeProductShowcase';
+import { SelectableProductItem } from '@/lib/sample-catalog';
 import { Locale, Dictionary, getHomePageUi } from '@/lib/i18n';
 
 interface HomeProductsSectionProps {
   items: DisplayProductItem[];
+  selectableProducts?: SelectableProductItem[];
   currentLang: Locale;
   dict: Dictionary;
   ui: ReturnType<typeof getHomePageUi>;
@@ -14,23 +16,20 @@ interface HomeProductsSectionProps {
 
 export default function HomeProductsSection({
   items,
+  selectableProducts = [],
   currentLang,
   dict,
   ui,
 }: HomeProductsSectionProps) {
   return (
-    <section id="nguyen-lieu" className="scroll-mt-24 py-8 sm:py-12 lg:py-14">
+    <section
+      id="nguyen-lieu"
+      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint border-b border-surface-border"
+    >
       <Container>
-        <FadeIn direction="up">
-          <SectionTitle
-            badge={dict.pages.home.ingredientsBadge}
-            title={dict.pages.home.ingredientsTitle}
-            subtitle={dict.pages.home.ingredientsSubtitle}
-          />
-        </FadeIn>
-
         <HomeProductShowcase
           items={items}
+          selectableProducts={selectableProducts}
           currentLang={currentLang}
           dict={dict}
           ui={ui}

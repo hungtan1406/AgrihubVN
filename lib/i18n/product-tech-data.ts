@@ -2164,3 +2164,78 @@ export function resolveProductTechDetail(
     ],
   };
 }
+
+export function resolveProductCardDescription(
+  slug: string,
+  lang: Locale,
+  info: {
+    name: string;
+    category?: string;
+    processingMethod?: string;
+    categoryGroup?: string;
+    contentHtml?: string;
+  },
+): string {
+  const direct = getProductTechDetail(slug, lang);
+  if (direct?.italicIntro) {
+    return direct.italicIntro;
+  }
+
+  if (info.contentHtml) {
+    const plain = info.contentHtml
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const hasVi =
+      /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(
+        plain,
+      );
+    if (plain.length > 25 && (lang === 'vi' || !hasVi)) {
+      return plain;
+    }
+  }
+
+  const combined = `${slug} ${info.name} ${info.processingMethod || ''} ${info.category || ''} ${info.categoryGroup || ''}`.toLowerCase();
+
+  if (
+    info.categoryGroup === 'frozen' ||
+    combined.includes('iqf') ||
+    combined.includes('đông lạnh') ||
+    combined.includes('frozen') ||
+    combined.includes('速冻') ||
+    combined.includes('冷冻')
+  ) {
+    if (lang === 'en') {
+      return `${info.name} is hygienically prepared and Individually Quick Frozen (IQF) at peak ripeness, locking in fresh fruit texture, vibrant color, and natural flavor for year-round F&B manufacturing.`;
+    }
+    if (lang === 'zh') {
+      return `${info.name}严选成熟鲜果经洁净预处理与单体速冻（IQF）工艺锁鲜，完整保留果肉组织结构、天然色泽与纯正风味，满足全年稳定工业投产需求。`;
+    }
+    return `${info.name} được sơ chế sạch từ nguồn quả chín tuyển chọn và cấp đông nhanh từng cá thể (IQF), giữ trọn cấu trúc thịt quả, màu sắc tự nhiên và hương vị tươi mới cho sản xuất quanh năm.`;
+  }
+
+  if (
+    info.categoryGroup === 'dried' ||
+    combined.includes('thăng hoa') ||
+    combined.includes('freeze-dried') ||
+    combined.includes('freeze dried') ||
+    combined.includes('冻干')
+  ) {
+    if (lang === 'en') {
+      return `${info.name} is crafted from selected ripe tropical fruits using gentle freeze-drying technology to preserve natural color, crisp cellular structure, and authentic flavor without preservatives.`;
+    }
+    if (lang === 'zh') {
+      return `${info.name}精选优质热带成熟鲜果，采用先进低温冻干工艺锁住天然色泽、酥脆果肉结构与原果风味，无防腐剂添加，便于工业配料应用。`;
+    }
+    return `${info.name} được chế biến từ trái cây chín tuyển chọn bằng công nghệ sấy hiện đại, giữ nguyên màu sắc tự nhiên, cấu trúc giòn xốp và hương vị nguyên bản, không chất bảo quản.`;
+  }
+
+  return resolveProductTechDetail(slug, lang, {
+    name: info.name,
+    category: info.category,
+    processingMethod: info.processingMethod,
+    categoryGroup: info.categoryGroup,
+  }).italicIntro;
+}

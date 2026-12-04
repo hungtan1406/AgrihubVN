@@ -42,28 +42,32 @@ export default async function ProductsPage({ params }: PageProps) {
   const localizedIngredients = getIngredients(currentLang);
 
   return (
-    <div className="py-8 sm:py-12">
+    <div className="py-10 sm:py-14 bg-white">
       <Container>
-        {/* Header Section with natural CTA */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 sm:mb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <SectionTitle
             as="h1"
-            badge={currentLang === 'vi' ? 'Nguyên liệu B2B' : currentLang === 'zh' ? 'B2B 工业原料' : 'B2B Ingredients'}
+            badge={
+              currentLang === 'vi'
+                ? 'Nguyên liệu B2B'
+                : currentLang === 'zh'
+                  ? 'B2B 工业原料'
+                  : 'B2B Ingredients'
+            }
             title={dict.pages.products.title}
             subtitle={dict.pages.products.subtitle}
             className="mb-0"
           />
           <Button
             href={`/${currentLang}/contact`}
-            variant="primary"
+            variant="amber"
             size="md"
-            className="shrink-0 self-start md:self-auto font-bold"
+            className="shrink-0 self-start md:self-auto"
           >
             <span>{dict.common.requestQuote}</span>
           </Button>
         </div>
 
-        {/* Dynamic Client Filter Tabs & Product Grid */}
         <ProductsFilterGrid
           currentLang={currentLang}
           dict={dict}

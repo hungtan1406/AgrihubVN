@@ -4,8 +4,7 @@ import Image from 'next/image';
 import Container from '@/components/Container';
 import Button from '@/components/Button';
 import SectionTitle from '@/components/SectionTitle';
-import FadeIn from '@/components/animations/FadeIn';
-import StaggerContainer, { StaggerItem } from '@/components/animations/StaggerContainer';
+import { ArrowUpRightIcon, TradeFairIcon } from '@/components/icons/B2bIcons';
 import { Locale, Dictionary } from '@/lib/i18n';
 import { NewsEvent } from '@/lib/wordpress';
 
@@ -13,33 +12,6 @@ interface HomeEventsSectionProps {
   currentLang: Locale;
   dict: Dictionary;
   featuredEvents?: NewsEvent[];
-}
-
-function getCategoryBadgeClass(category: string): string {
-  const lower = (category || '').toLowerCase();
-  if (
-    lower.includes('nổi bật') ||
-    lower.includes('noi-bat') ||
-    lower.includes('featured') ||
-    lower.includes('精选')
-  ) {
-    return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
-  }
-  if (
-    lower.includes('kiện') ||
-    lower.includes('event') ||
-    lower.includes('活动')
-  ) {
-    return 'bg-accent-mango/20 text-accent-gold border border-accent-gold/30';
-  }
-  if (
-    lower.includes('báo') ||
-    lower.includes('announcement') ||
-    lower.includes('公告')
-  ) {
-    return 'bg-cream-200 text-cream-600 border border-cream-300';
-  }
-  return 'bg-primary-100 text-primary-700 border border-primary-200';
 }
 
 function formatDate(dateStr: string, lang: string): string {
@@ -52,7 +24,7 @@ function formatDate(dateStr: string, lang: string): string {
     };
     return new Date(dateStr).toLocaleDateString(localeMap[lang] ?? 'vi-VN', {
       year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric',
     });
   } catch {
@@ -92,10 +64,10 @@ export default function HomeEventsSection({
       image: null,
       category:
         currentLang === 'en'
-          ? 'Events'
+          ? 'Trade Exhibition'
           : currentLang === 'zh'
-            ? '活动'
-            : 'Sự kiện',
+            ? '国际展会'
+            : 'Triển lãm',
       tags: ['triển lãm', 'foodexpo', 'nổi bật'],
       eventDate:
         currentLang === 'en'
@@ -136,10 +108,10 @@ export default function HomeEventsSection({
       image: null,
       category:
         currentLang === 'en'
-          ? 'Events'
+          ? 'Trade Exhibition'
           : currentLang === 'zh'
-            ? '活动'
-            : 'Sự kiện',
+            ? '国际展会'
+            : 'Triển lãm',
       tags: ['triển lãm', 'thaifex', 'nổi bật'],
       eventDate:
         currentLang === 'en'
@@ -180,10 +152,10 @@ export default function HomeEventsSection({
       image: null,
       category:
         currentLang === 'en'
-          ? 'Events'
+          ? 'Trade Exhibition'
           : currentLang === 'zh'
-            ? '活动'
-            : 'Sự kiện',
+            ? '国际展会'
+            : 'Triển lãm',
       tags: ['triển lãm', 'gulfood', 'nổi bật'],
       eventDate:
         currentLang === 'en'
@@ -212,172 +184,104 @@ export default function HomeEventsSection({
           ].slice(0, 3)
       : fallbackEvents;
 
+  const cleanViewAllLabel = (
+    dict.pages.home.viewAllEvents ?? 'Xem tất cả sự kiện'
+  ).replace(/\s*→$/, '');
+
+  const cleanReadMore = (dict.news?.readMore ?? 'Chi tiết').replace(
+    /\s*→$/,
+    '',
+  );
+
   return (
-    <section id="su-kien" className="scroll-mt-24 py-8 sm:py-12 lg:py-14">
-      {/* Hỗ trợ anchor cũ nếu có người dùng bookmark #nang-luc */}
+    <section
+      id="su-kien"
+      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint border-b border-surface-border"
+    >
       <div id="nang-luc" className="relative -top-24" />
       <Container>
-        <FadeIn direction="up">
-          <SectionTitle
-            badge={dict.pages.home.featuredEventsBadge ?? 'Sự Kiện & Triển Lãm'}
-            title={dict.pages.home.featuredEventsTitle ?? 'Sự Kiện Nổi Bật'}
-            subtitle={
-              dict.pages.home.featuredEventsSubtitle ??
-              'Tham gia cùng Agrihub tại các hội chợ thương mại quốc tế, triển lãm thực phẩm và sự kiện xúc tiến nông sản hàng đầu.'
-            }
-          />
-        </FadeIn>
-
-        {/* Grid 3 sự kiện nổi bật */}
-        <div className="mt-2 mb-6 sm:mb-8">
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayEvents.map((post) => {
-              const badgeClass = getCategoryBadgeClass(post.category);
-              const formattedDate = formatDate(post.date, currentLang);
-
-              return (
-                <StaggerItem key={post.slug} className="h-full">
-                  <Link
-                    href={`/${currentLang}/news/${post.slug}`}
-                    className="group block bg-white border border-cream-200 rounded-3xl overflow-hidden shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full hover:border-primary-leaf/40 hover:shadow-md"
-                  >
-                    {/* Thumbnail 16:9 */}
-                    <div className="aspect-video relative overflow-hidden bg-primary-100 flex items-center justify-center shrink-0">
-                      {post.image ? (
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-primary-900/10 via-cream-200 to-primary-100 flex flex-col items-center justify-center gap-1.5 select-none text-primary-800">
-                          <svg
-                            className="w-9 h-9 text-primary-700/80"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                            />
-                          </svg>
-                          <span className="text-[11px] font-bold tracking-wider uppercase text-primary-700/80">
-                            Agrihub Event
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-6 flex flex-col flex-1">
-                      {/* Category + Date */}
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span
-                          className={`text-xs font-bold px-2.5 py-1 rounded-full ${badgeClass}`}
-                        >
-                          {post.category}
-                        </span>
-                        <span className="text-xs text-slate-400 shrink-0 font-medium">
-                          {formattedDate}
-                        </span>
-                      </div>
-
-                      {/* Event date / location */}
-                      {post.eventDate && (
-                        <div className="text-xs text-primary-800 mb-2.5 flex flex-wrap items-center gap-1.5 font-medium bg-accent-gold/15 px-2.5 py-1 rounded-lg border border-accent-gold/30 w-fit">
-                          <span className="inline-flex items-center gap-1">
-                            <svg
-                              className="w-3.5 h-3.5 text-accent-gold"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                              strokeWidth={2}
-                              aria-hidden="true"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                              />
-                            </svg>
-                            {post.eventDate}
-                          </span>
-                          {post.eventLocation && (
-                            <>
-                              <span className="text-slate-400">•</span>
-                              <span className="inline-flex items-center gap-1">
-                                <svg
-                                  className="w-3.5 h-3.5 text-accent-gold"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                  stroke="currentColor"
-                                  strokeWidth={2}
-                                  aria-hidden="true"
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                                  />
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                                  />
-                                </svg>
-                                {post.eventLocation}
-                              </span>
-                            </>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Title */}
-                      <h3 className="font-bold text-primary-850 text-base sm:text-lg leading-snug line-clamp-2 mb-2 group-hover:text-primary-leaf transition-colors">
-                        {post.title}
-                      </h3>
-
-                      {/* Excerpt */}
-                      {post.excerpt && (
-                        <p className="text-sm text-slate-600 line-clamp-2 sm:line-clamp-3 mb-4 flex-1 leading-relaxed">
-                          {post.excerpt}
-                        </p>
-                      )}
-
-                      {/* CTA link */}
-                      <div className="pt-2 border-t border-cream-200/60 flex items-center justify-between text-xs font-bold text-primary-leaf group-hover:text-primary-850 transition-colors mt-auto">
-                        <span>{dict.news?.readMore ?? 'Xem chi tiết'}</span>
-                        <span className="group-hover:translate-x-1 transition-transform">
-                          →
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </StaggerItem>
-              );
-            })}
-          </StaggerContainer>
-        </div>
-
-        {/* Action Button: Điều hướng qua trang tin tức (lọc Sự kiện) */}
-        <FadeIn direction="up" delay={0.2}>
-          <div className="text-center mt-6">
+        <SectionTitle
+          badge={dict.pages.home.featuredEventsBadge ?? 'Sự Kiện & Triển Lãm'}
+          title={dict.pages.home.featuredEventsTitle ?? 'Sự Kiện Nổi Bật'}
+          subtitle={dict.pages.home.featuredEventsSubtitle}
+          action={
             <Button
               href={`/${currentLang}/news?category=events`}
-              variant="pill"
-              size="md"
-              className="shadow-xs hover:shadow-soft font-bold"
+              variant="outline"
+              size="sm"
             >
-              {dict.pages.home.viewAllEvents ?? 'Xem tất cả sự kiện →'}
+              <span>{cleanViewAllLabel}</span>
             </Button>
-          </div>
-        </FadeIn>
+          }
+        />
+
+        {/* International Trade Show Schedule Ledger — Zero Fake Placeholder Boxes */}
+        <div className="bg-white border border-surface-border rounded-xl divide-y divide-surface-border overflow-hidden">
+          {displayEvents.map((post) => {
+            const formattedDate = formatDate(post.date, currentLang);
+            const scheduleText = post.eventDate || formattedDate;
+
+            return (
+              <Link
+                key={post.slug}
+                href={`/${currentLang}/news/${post.slug}`}
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 p-5 sm:p-6 lg:px-7 lg:py-6 items-start lg:items-center hover:bg-surface-tint/60 transition-colors"
+              >
+                {/* Column 1: Schedule & Venue */}
+                <div className="lg:col-span-3 space-y-1">
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary-850 tabular-nums">
+                    <TradeFairIcon className="w-4 h-4 text-primary-leaf shrink-0" />
+                    <span>{scheduleText}</span>
+                  </div>
+                  {post.eventLocation && (
+                    <div className="text-xs text-neutral-600 pl-6 leading-snug">
+                      {post.eventLocation}
+                    </div>
+                  )}
+                </div>
+
+                {/* Column 2: Exhibition Headline & Summary */}
+                <div
+                  className={
+                    post.image ? 'lg:col-span-6 space-y-1.5' : 'lg:col-span-7 space-y-1.5'
+                  }
+                >
+                  <h3 className="font-bold text-primary-850 text-base sm:text-lg leading-snug group-hover:text-primary-leaf transition-colors">
+                    {post.title}
+                  </h3>
+                  {post.excerpt && (
+                    <p className="text-xs sm:text-sm text-neutral-600 line-clamp-2 leading-relaxed">
+                      {post.excerpt}
+                    </p>
+                  )}
+                </div>
+
+                {/* Column 3: Optional Authentic Photo + Action */}
+                <div
+                  className={`${
+                    post.image ? 'lg:col-span-3' : 'lg:col-span-2'
+                  } flex items-center justify-between lg:justify-end gap-4 w-full pt-2 lg:pt-0 border-t lg:border-t-0 border-surface-border/70`}
+                >
+                  {post.image && (
+                    <div className="relative w-24 aspect-[16/10] rounded-md overflow-hidden border border-surface-border shrink-0 hidden sm:block">
+                      <Image
+                        src={post.image}
+                        alt={post.title}
+                        fill
+                        sizes="96px"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+                  <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary-leaf group-hover:text-primary-850 transition-colors shrink-0">
+                    <span>{cleanReadMore}</span>
+                    <ArrowUpRightIcon className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
       </Container>
     </section>
   );

@@ -8,6 +8,7 @@ import {
   isValidLocale,
   defaultLocale,
   getProductDetailPageTranslations,
+  getProductDetailUiLabels,
   getIngredients,
   resolveProductTechDetail,
   localizeProductName,
@@ -25,7 +26,12 @@ import {
   ProductPartnerAdvisory,
   ProductTechnicalFaq,
 } from '@/components/product';
-import { getAllProductSlugs, getProductBySlug } from '@/lib/wordpress';
+import {
+  getAllProductSlugs,
+  getProductBySlug,
+  getProducts,
+} from '@/lib/wordpress';
+import { buildSelectableProducts } from '@/lib/sample-catalog';
 
 export const dynamicParams = true;
 
@@ -33,7 +39,7 @@ export async function generateStaticParams() {
   const slugs = await getAllProductSlugs();
   const params: { lang: string; slug: string }[] = [];
 
-  ['vi', 'en', 'zh'].forEach((lang) => {
+  (['vi', 'en', 'zh'] as const).forEach((lang) => {
     slugs.forEach((slug) => {
       params.push({ lang, slug });
     });
@@ -76,17 +82,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ProductDetailPage({ params }: PageProps) {
   const { lang, slug } = await params;
   const currentLang: Locale = isValidLocale(lang) ? lang : defaultLocale;
-  const dict = await getDictionary(currentLang);
+  const [dict, product, allProducts] = await Promise.all([
+    getDictionary(currentLang),
+    getProductBySlug(slug, currentLang),
+    getProducts(currentLang),
+  ]);
   const t = getProductDetailPageTranslations(currentLang);
-  const product = await getProductBySlug(slug, currentLang);
+  const uiLabels = getProductDetailUiLabels(currentLang);
   const localizedIngredients = getIngredients(currentLang);
+  const selectableProducts = buildSelectableProducts(
+    allProducts,
+    localizedIngredients,
+    currentLang,
+  );
   const matchedIngredient = localizedIngredients.find((ing) => ing.id === slug);
 
   if (!product && !matchedIngredient) {
     notFound();
   }
 
-  // Sanitize specs to ensure placeholder texts like "Tiêu chuẩn xuất khẩu B2B" never leak
   const rawSpecs = matchedIngredient?.specs || product?.specs || '';
   const cleanSpecs = rawSpecs.replace(/Tiêu chuẩn xuất khẩu B2B/gi, '').trim();
 
@@ -102,7 +116,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
         })
       : rawDetailName;
 
-  // Resolve structured 7-section B2B product technology detail
   const techDetail = resolveProductTechDetail(slug, currentLang, {
     name: localizedProductName,
     category: matchedIngredient?.categoryName || product?.category,
@@ -118,30 +131,36 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const displayTitle = techDetail.displayName || localizedProductName;
 
   return (
-    <div className="py-8 sm:py-12 bg-cream-50/40">
+    <div className="py-8 sm:py-12 bg-white">
       <Container>
         {/* Navigation Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+        <nav aria-label="Breadcrumb" className="pb-6 mb-8 border-b border-surface-border">
+          <ol className="flex items-center gap-2 text-xs sm:text-sm text-neutral-600 flex-wrap">
             <li>
               <Link href={`/${currentLang}`} className="hover:text-primary-leaf transition-colors">
                 {dict.nav.home}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
+            <li aria-hidden="true" className="text-neutral-400">
+              /
+            </li>
             <li>
               <Link href={`/${currentLang}/products`} className="hover:text-primary-leaf transition-colors">
                 {dict.nav.products}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-primary-850 font-bold truncate max-w-[200px] sm:max-w-none" aria-current="page">
+            <li aria-hidden="true" className="text-neutral-400">
+              /
+            </li>
+            <li
+              className="text-primary-850 font-semibold truncate max-w-[240px] sm:max-w-none"
+              aria-current="page"
+            >
               {displayTitle}
             </li>
           </ol>
         </nav>
 
-        {/* Section A: Giới thiệu sản phẩm (Hero Block) */}
         <ProductHeroSection
           currentLang={currentLang}
           slug={slug}
@@ -155,44 +174,83 @@ export default async function ProductDetailPage({ params }: PageProps) {
           imageAlt={techDetail.imageAlt}
           highlights={techDetail.highlights}
           pdfUrl={product?.pdfUrl}
-          btnQuoteText={t.btnQuoteText || (currentLang === 'vi' ? 'Nhận báo giá B2B' : currentLang === 'zh' ? '获取 B2B 报价' : 'Request B2B Quote')}
-          btnSampleText={t.btnSampleText || (currentLang === 'vi' ? 'Nhận mẫu thử R&D' : currentLang === 'zh' ? '申请研发打样' : 'Request R&D Sample')}
-          btnConsultText={currentLang === 'vi' ? 'Liên hệ tư vấn kỹ thuật' : currentLang === 'zh' ? '技术应用咨询' : 'Technical Consultation'}
+          availableProducts={selectableProducts}
+          specimenFallbackLabel={uiLabels.specimenFallback}
+          btnQuoteText={
+            t.btnQuoteText ||
+            (currentLang === 'vi'
+              ? 'Nhận báo giá B2B'
+              : currentLang === 'zh'
+                ? '获取 B2B 报价'
+                : 'Request B2B Quote')
+          }
+          btnSampleText={
+            t.btnSampleText ||
+            (currentLang === 'vi'
+              ? 'Nhận mẫu thử R&D'
+              : currentLang === 'zh'
+                ? '申请研发打样'
+                : 'Request R&D Sample')
+          }
+          btnConsultText={
+            currentLang === 'vi'
+              ? 'Liên hệ tư vấn kỹ thuật'
+              : currentLang === 'zh'
+                ? '技术应用咨询'
+                : 'Technical Consultation'
+          }
         />
 
-        {/* Section B: Quy trình sản xuất (5-Step Process Stepper) */}
         <ProductProcessStepper
           title={techDetail.processTitle}
           intro={techDetail.processIntro}
           steps={techDetail.processSteps}
           technologyType={techDetail.technologyType}
+          uiLabels={uiLabels}
         />
 
-        {/* Section C: Vì sao chọn AGRIHUB? (B2B Value Grid) */}
         <ProductValueGrid
           title={techDetail.whyChooseTitle}
           intro={techDetail.whyChooseIntro}
           benefits={techDetail.benefits}
         />
 
-        {/* Section D: Ứng dụng F&B (Grouped Applications Matrix) */}
         <ProductApplicationsMatrix
           title={techDetail.applicationsTitle}
           groups={techDetail.applicationGroups}
+          noticeLabel={uiLabels.techNoticeLabel}
+          noticeText={uiLabels.techNoticeBody}
         />
 
-        {/* Section E: Quy cách đóng gói & bảo quản (Logistics Strip) */}
         <ProductLogisticsStrip
           title={techDetail.packagingStorageTitle}
           specs={techDetail.packagingStorage}
           labels={{
-            packaging: t.colPackaging || (currentLang === 'vi' ? 'Quy cách đóng gói' : currentLang === 'zh' ? '包装规格' : 'Packaging Standard'),
-            shelfLife: t.colShelfLife || (currentLang === 'vi' ? 'Hạn sử dụng' : currentLang === 'zh' ? '保质期限' : 'Shelf Life'),
-            storage: t.colStorage || (currentLang === 'vi' ? 'Hướng dẫn bảo quản' : currentLang === 'zh' ? '储存指引' : 'Storage Conditions'),
+            packaging:
+              t.colPackaging ||
+              (currentLang === 'vi'
+                ? 'Quy cách đóng gói'
+                : currentLang === 'zh'
+                  ? '包装规格'
+                  : 'Packaging Standard'),
+            shelfLife:
+              t.colShelfLife ||
+              (currentLang === 'vi'
+                ? 'Hạn sử dụng'
+                : currentLang === 'zh'
+                  ? '保质期限'
+                  : 'Shelf Life'),
+            storage:
+              t.colStorage ||
+              (currentLang === 'vi'
+                ? 'Hướng dẫn bảo quản'
+                : currentLang === 'zh'
+                  ? '储存指引'
+                  : 'Storage Conditions'),
           }}
+          uiLabels={uiLabels}
         />
 
-        {/* Section F: AGRIHUB – Đối tác cung ứng và tư vấn (Partnership & Consultation) */}
         <ProductPartnerAdvisory
           currentLang={currentLang}
           slug={slug}
@@ -200,16 +258,16 @@ export default async function ProductDetailPage({ params }: PageProps) {
           intro={techDetail.partnerIntro}
           points={techDetail.partnerPoints}
           ctaText={techDetail.partnerCtaText}
+          uiLabels={uiLabels}
         />
 
-        {/* Section G: Câu hỏi thường gặp kỹ thuật (Vetted FAQs Accordion) */}
         <ProductTechnicalFaq
           title={techDetail.faqTitle}
           faqs={techDetail.faqs}
+          uiLabels={uiLabels}
         />
 
-        {/* Back to Catalog Navigation Button */}
-        <div className="pt-4 pb-8 flex items-center justify-between">
+        <div className="pt-8 mt-4 border-t border-surface-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <Button href={`/${currentLang}/products`} variant="pill" size="md">
             {t.btnBackCatalog}
           </Button>
@@ -218,9 +276,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
             href={`/${currentLang}/contact?product=${slug}&type=quote`}
             variant="amber"
             size="md"
-            className="font-bold shadow-xs hover:shadow-md"
           >
-            {currentLang === 'vi' ? 'Gửi yêu cầu báo giá ngay' : currentLang === 'zh' ? '立即发送询价' : 'Send RFQ Inquiry'}
+            {currentLang === 'vi'
+              ? 'Gửi yêu cầu báo giá ngay'
+              : currentLang === 'zh'
+                ? '立即发送询价'
+                : 'Send RFQ Inquiry'}
           </Button>
         </div>
       </Container>

@@ -16,14 +16,10 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-
-    .animate-marquee {
-      animation: none !important;
-    }
   }
 
   body {
-    @apply bg-cream-100 text-primary-850 antialiased selection:bg-primary-leaf selection:text-white font-sans;
+    @apply bg-white text-neutral-700 antialiased selection:bg-primary-leaf selection:text-white font-sans;
   }
 
   :lang(zh) {
@@ -37,7 +33,6 @@
     text-wrap: balance;
   }
 
-  /* Hide scrollbar completely */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
     width: 0;
@@ -48,7 +43,6 @@
     scrollbar-width: none;
   }
 
-  /* Sleek modern minimalist custom scrollbar */
   .custom-scrollbar::-webkit-scrollbar {
     width: 5px;
     height: 5px;
@@ -57,15 +51,15 @@
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgba(30, 86, 49, 0.2);
+    background-color: rgba(30, 86, 49, 0.22);
     border-radius: 9999px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(30, 86, 49, 0.4);
+    background-color: rgba(30, 86, 49, 0.42);
   }
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(30, 86, 49, 0.2) transparent;
+    scrollbar-color: rgba(30, 86, 49, 0.22) transparent;
   }
 
   @keyframes marquee {
@@ -89,9 +83,7 @@
 }
 
 /* ── WordPress Classic Editor & Gutenberg Content Styles ────────────────────── */
-/* (Placed outside @layer to prevent Tailwind from purging dynamic CMS classes) */
 
-/* Block & Figure image containers */
 .article-content figure.wp-block-image,
 .prose figure.wp-block-image,
 figure.wp-block-image {
@@ -110,10 +102,9 @@ figure.wp-block-image img {
   vertical-align: middle !important;
   max-width: 100% !important;
   height: auto !important;
-  border-radius: 0.75rem !important;
+  border-radius: 0.625rem !important;
 }
 
-/* Image alignment: Center */
 .article-content .aligncenter,
 .article-content img.aligncenter,
 .article-content figure.aligncenter,
@@ -137,7 +128,6 @@ div.aligncenter {
   text-align: center !important;
 }
 
-/* If figure contains an aligncenter image */
 figure:has(img.aligncenter),
 .wp-block-image:has(img.aligncenter) {
   text-align: center !important;
@@ -152,7 +142,6 @@ figure:has(img.aligncenter) img,
   margin-right: auto !important;
 }
 
-/* Image alignment: Left */
 .article-content .alignleft,
 .article-content img.alignleft,
 .article-content figure.alignleft,
@@ -171,7 +160,6 @@ div.alignleft {
   max-width: 50% !important;
 }
 
-/* Image alignment: Right */
 .article-content .alignright,
 .article-content img.alignright,
 .article-content figure.alignright,
@@ -190,7 +178,6 @@ div.alignright {
   max-width: 50% !important;
 }
 
-/* Image alignment: None */
 .alignnone,
 img.alignnone,
 figure.alignnone,
@@ -199,7 +186,6 @@ div.alignnone {
   margin: 1rem 0 !important;
 }
 
-/* Responsive floats on mobile */
 @media (max-width: 640px) {
   .alignleft,
   .alignright,
@@ -215,7 +201,6 @@ div.alignnone {
   }
 }
 
-/* Captions */
 .wp-caption,
 figure.wp-block-image {
   max-width: 100% !important;
@@ -227,7 +212,7 @@ figure.wp-block-image {
   max-width: 100% !important;
   height: auto !important;
   margin: 0 auto !important;
-  border-radius: 0.75rem !important;
+  border-radius: 0.625rem !important;
 }
 
 .wp-caption-text,
@@ -235,13 +220,12 @@ figcaption,
 .wp-element-caption {
   font-size: 0.875rem !important;
   line-height: 1.5 !important;
-  color: #6b7280 !important;
+  color: #475569 !important;
   text-align: center !important;
   margin-top: 0.5rem !important;
   font-style: italic !important;
 }
 
-/* Text alignment */
 .has-text-align-center,
 [style*="text-align: center"],
 [style*="text-align:center"] {
@@ -266,7 +250,6 @@ figcaption,
   text-align: justify !important;
 }
 
-/* Clearfix */
 .article-content::after,
 .prose::after {
   content: "";

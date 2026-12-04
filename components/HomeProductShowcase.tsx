@@ -1,17 +1,23 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
+import SectionTitle from '@/components/SectionTitle';
 import Button from '@/components/Button';
-import ProductCard from '@/components/ProductCard';
+import ProductCard, { ProductCardItem } from '@/components/ProductCard';
+import SampleRequestModal from '@/components/SampleRequestModal';
+import {
+  SelectableProductItem,
+  normalizeSampleCategory,
+} from '@/lib/sample-catalog';
 import { Locale, Dictionary } from '@/lib/i18n';
 
 export interface DisplayProductItem {
   id: string;
   slug?: string;
   name: string;
+  description?: string;
   category: 'powder' | 'puree' | 'dried' | 'frozen' | string;
   categoryName: string;
-  badgeColor?: string;
   specs?: string;
   applications?: string;
   moisture?: string;
@@ -25,6 +31,7 @@ export interface DisplayProductItem {
 
 interface HomeProductShowcaseProps {
   items: DisplayProductItem[];
+  selectableProducts?: SelectableProductItem[];
   currentLang: Locale;
   dict: Dictionary;
   ui: {
@@ -41,6 +48,7 @@ interface HomeProductShowcaseProps {
 
 export default function HomeProductShowcase({
   items,
+  selectableProducts = [],
   currentLang,
   dict,
   ui,
@@ -48,82 +56,139 @@ export default function HomeProductShowcase({
   const [activeCategory, setActiveCategory] = useState<
     'all' | 'powder' | 'puree' | 'dried' | 'frozen'
   >('all');
+  const [sampleModalProduct, setSampleModalProduct] =
+    useState<SelectableProductItem | null>(null);
+
+  const availableModalProducts = useMemo<SelectableProductItem[]>(() => {
+    if (selectableProducts.length > 0) return selectableProducts;
+    return items.map((item) => ({
+      slug: item.slug || item.id,
+      name: item.name,
+      category: normalizeSampleCategory(item.category),
+      categoryName: item.categoryName,
+      image: item.image,
+    }));
+  }, [selectableProducts, items]);
+
+  const handleOpenSampleModal = useCallback((item: ProductCardItem) => {
+    const slug = item.slug || item.id;
+    setSampleModalProduct({
+      slug,
+      name: item.name,
+      category: normalizeSampleCategory(item.category),
+      categoryName: item.categoryName,
+      image: item.image,
+    });
+  }, []);
 
   const filteredIngredients =
     activeCategory === 'all'
       ? items
       : items.filter((item) => item.category === activeCategory);
 
+  const catalogHref =
+    activeCategory === 'all'
+      ? `/${currentLang}/products`
+      : `/${currentLang}/products?category=${activeCategory}`;
+
   const tabs = [
     { id: 'all', label: dict.pages.home.tabAll },
     { id: 'powder', label: dict.pages.home.tabPowder },
     { id: 'puree', label: dict.pages.home.tabPuree },
     { id: 'dried', label: dict.pages.home.tabDried },
-    { id: 'frozen', label: dict.pages.home.tabFrozen || 'Trái cây đông lạnh' },
+    {
+      id: 'frozen',
+      label: dict.pages.home.tabFrozen || 'Trái cây đông lạnh',
+    },
   ];
 
   return (
     <>
-      {/* Category Filter Tabs */}
-      <div className="w-full overflow-x-auto no-scrollbar py-1.5 px-1 mb-8">
-        <div className="flex sm:justify-center min-w-max mx-auto">
-          <div className="inline-flex items-center bg-cream-300/80 p-1 sm:p-1.5 rounded-full border border-cream-400/40 text-xs font-bold shadow-2xs gap-0.5 sm:gap-1 whitespace-nowrap shrink-0">
-            {tabs.map((tab) => {
-              const isActive = activeCategory === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveCategory(tab.id as typeof activeCategory)}
-                  className={`relative px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full transition-all text-xs font-bold whitespace-nowrap shrink-0 ${
-                    isActive
-                      ? 'bg-primary-leaf text-white shadow-xs'
-                      : 'text-primary-850 hover:text-primary-leaf'
-                  }`}
-                >
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+      <SectionTitle
+        badge={dict.pages.home.ingredientsBadge}
+        title={dict.pages.home.ingredientsTitle}
+        subtitle={dict.pages.home.ingredientsSubtitle}
+        action={
+          <Button
+            href={catalogHref}
+            variant="outline"
+            size="md"
+            className="hidden md:inline-flex"
+          >
+            <span>
+              {dict.pages.home.viewAllProducts || dict.common.viewDetails}
+            </span>
+          </Button>
+        }
+      />
+
+      <div className="w-full overflow-x-auto no-scrollbar pb-2 mb-7">
+        <div
+          role="tablist"
+          aria-label={dict.pages.home.ingredientsTitle}
+          className="inline-flex items-center bg-white p-1 rounded-lg border border-surface-border gap-1 whitespace-nowrap"
+        >
+          {tabs.map((tab) => {
+            const isActive = activeCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() =>
+                  setActiveCategory(tab.id as typeof activeCategory)
+                }
+                className={`min-h-[44px] sm:min-h-[40px] px-3.5 py-1.5 rounded-md transition-colors text-xs sm:text-sm font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf ${
+                  isActive
+                    ? 'bg-primary-leaf text-white'
+                    : 'text-neutral-700 hover:text-primary-850 hover:bg-surface-tint'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Ingredients Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredIngredients.map((item) => (
-          <div key={item.id}>
-            <ProductCard
-              product={item}
-              currentLang={currentLang}
-              hideTds={true}
-              labels={{
-                viewTds: ui.tds.viewBtn,
-                sampleBtn: ui.tds.sampleBtn,
-                moisture: ui.tds.moisture?.replace(':', ''),
-                mesh: ui.tds.mesh?.replace(':', ''),
-                shelfLife: ui.tds.shelfLife?.replace(':', ''),
-                applications: ui.tds.applications?.replace(':', ''),
-              }}
-              sampleHref="#bao-gia"
-            />
-          </div>
+          <ProductCard
+            key={item.id}
+            product={item}
+            currentLang={currentLang}
+            hideTds={false}
+            labels={{
+              viewTds: ui.tds.viewBtn,
+              sampleBtn: ui.tds.sampleBtn,
+            }}
+            sampleHref={`/${currentLang}/contact?product=${encodeURIComponent(item.slug || item.id)}&type=sample`}
+            onRequestSample={handleOpenSampleModal}
+          />
         ))}
       </div>
 
-      {/* Nút điều hướng sang toàn bộ danh mục sản phẩm */}
-      <div className="mt-10 sm:mt-12 text-center">
+      <div className="mt-8 md:hidden">
         <Button
-          href={`/${currentLang}/products`}
-          variant="secondary"
-          size="lg"
-          className="shadow-sm hover:shadow-md transition-all group"
+          href={catalogHref}
+          variant="primary"
+          size="md"
+          fullWidth
         >
           <span>
             {dict.pages.home.viewAllProducts || dict.common.viewDetails}
           </span>
         </Button>
       </div>
+
+      <SampleRequestModal
+        isOpen={Boolean(sampleModalProduct)}
+        onClose={() => setSampleModalProduct(null)}
+        initialProduct={sampleModalProduct}
+        availableProducts={availableModalProducts}
+        lang={currentLang}
+      />
     </>
   );
 }

@@ -1,16 +1,29 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
+import React, {
+  useState,
+  useMemo,
+  useId,
+  useRef,
+  useEffect,
+  useCallback,
+} from 'react';
 import {
   Locale,
   Dictionary,
   localizeProductName,
   hasVietnameseChars,
+  resolveProductCardDescription,
 } from '@/lib/i18n';
 import { Product } from '@/lib/wordpress';
-import ProductCard from '@/components/ProductCard';
+import ProductCard, { ProductCardItem } from '@/components/ProductCard';
 import Button from '@/components/Button';
+import Pagination from '@/components/Pagination';
+import SampleRequestModal from '@/components/SampleRequestModal';
+import {
+  SelectableProductItem,
+  normalizeSampleCategory,
+} from '@/lib/sample-catalog';
 
 interface ProductIngredientLike {
   id: string;
@@ -45,6 +58,13 @@ interface ProductsFilterGridProps {
 
 type CategoryTab = 'all' | 'powder' | 'puree' | 'dried' | 'frozen';
 
+const ITEMS_PER_PAGE = 9;
+const VALID_TABS: CategoryTab[] = ['all', 'powder', 'puree', 'dried', 'frozen'];
+
+function isValidCategoryTab(val: string | null): val is CategoryTab {
+  return Boolean(val && VALID_TABS.includes(val as CategoryTab));
+}
+
 export default function ProductsFilterGrid({
   products,
   localizedIngredients,
@@ -54,8 +74,47 @@ export default function ProductsFilterGrid({
 }: ProductsFilterGridProps) {
   const [activeTab, setActiveTab] = useState<CategoryTab>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [sampleModalProduct, setSampleModalProduct] =
+    useState<SelectableProductItem | null>(null);
+  const searchInputId = useId();
+  const catalogTopRef = useRef<HTMLDivElement>(null);
 
-  // Chuẩn hóa và ánh xạ toàn bộ 100% sản phẩm
+  const syncUrlParams = useCallback((nextTab: CategoryTab, nextPage: number) => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (nextTab === 'all') {
+      params.delete('category');
+    } else {
+      params.set('category', nextTab);
+    }
+    if (nextPage <= 1) {
+      params.delete('page');
+    } else {
+      params.set('page', String(nextPage));
+    }
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, []);
+
+  useEffect(() => {
+    const readFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      const pageParam = parseInt(params.get('page') || '1', 10);
+      setActiveTab(isValidCategoryTab(catParam) ? catParam : 'all');
+      setCurrentPage(Number.isFinite(pageParam) && pageParam >= 1 ? pageParam : 1);
+    };
+
+    readFromUrl();
+    window.addEventListener('popstate', readFromUrl);
+    return () => window.removeEventListener('popstate', readFromUrl);
+  }, []);
+
   const allFormattedProducts = useMemo(() => {
     return products.map((p) => {
       const match = localizedIngredients.find(
@@ -72,27 +131,52 @@ export default function ProductsFilterGrid({
               categoryGroup: p.categoryGroup || match?.category,
             })
           : rawName;
-      const displayCategory = p.processingMethod || match?.categoryName || p.category;
+      const displayCategory =
+        p.processingMethod || match?.categoryName || p.category;
       const displaySpecs = p.specs || match?.specs || '';
       const displayApp = p.application || match?.applications || '';
 
-      // Xác định category group: powder | puree | dried | frozen
       let catGroup: CategoryTab = 'powder';
       const rawGroup = (p.categoryGroup || match?.category || '').toLowerCase();
-      if (rawGroup === 'frozen' || rawGroup.includes('đông') || rawGroup.includes('cold') || rawGroup.includes('iqf')) {
+      if (
+        rawGroup === 'frozen' ||
+        rawGroup.includes('đông') ||
+        rawGroup.includes('cold') ||
+        rawGroup.includes('iqf')
+      ) {
         catGroup = 'frozen';
-      } else if (rawGroup === 'puree' || rawGroup.includes('cốt') || rawGroup.includes('juice') || rawGroup.includes('浆')) {
+      } else if (
+        rawGroup === 'puree' ||
+        rawGroup.includes('cốt') ||
+        rawGroup.includes('juice') ||
+        rawGroup.includes('浆')
+      ) {
         catGroup = 'puree';
-      } else if (rawGroup === 'dried' || rawGroup.includes('sấy') || rawGroup.includes('freeze') || rawGroup.includes('干')) {
+      } else if (
+        rawGroup === 'dried' ||
+        rawGroup.includes('sấy') ||
+        rawGroup.includes('freeze') ||
+        rawGroup.includes('干')
+      ) {
         catGroup = 'dried';
       } else {
         catGroup = 'powder';
       }
 
+      const slug = String(p.slug || p.id);
+      const description = resolveProductCardDescription(slug, currentLang, {
+        name: displayName,
+        category: displayCategory,
+        processingMethod: p.processingMethod,
+        categoryGroup: catGroup,
+        contentHtml: p.content,
+      });
+
       return {
-        id: String(p.slug || p.id),
+        id: slug,
         slug: p.slug,
         name: displayName,
+        description,
         category: catGroup,
         categoryName: displayCategory,
         specs: displaySpecs,
@@ -106,9 +190,45 @@ export default function ProductsFilterGrid({
         image: p.image || match?.image,
       };
     });
-  }, [products, localizedIngredients]);
+  }, [products, localizedIngredients, currentLang]);
 
-  // Đếm số lượng sản phẩm cho từng danh mục
+  const selectableProducts = useMemo<SelectableProductItem[]>(() => {
+    const map = new Map<string, SelectableProductItem>();
+    for (const p of allFormattedProducts) {
+      const slug = p.slug || p.id;
+      map.set(slug, {
+        slug,
+        name: p.name,
+        category: p.category,
+        categoryName: p.categoryName,
+        image: p.image,
+      });
+    }
+    for (const ing of localizedIngredients) {
+      if (!map.has(ing.id) && ing.name) {
+        map.set(ing.id, {
+          slug: ing.id,
+          name: ing.name,
+          category: normalizeSampleCategory(ing.category),
+          categoryName: ing.categoryName || '',
+          image: ing.image,
+        });
+      }
+    }
+    return Array.from(map.values());
+  }, [allFormattedProducts, localizedIngredients]);
+
+  const handleOpenSampleModal = useCallback((item: ProductCardItem) => {
+    const slug = item.slug || item.id;
+    setSampleModalProduct({
+      slug,
+      name: item.name,
+      category: normalizeSampleCategory(item.category),
+      categoryName: item.categoryName,
+      image: item.image,
+    });
+  }, []);
+
   const counts = useMemo(() => {
     const res: Record<CategoryTab, number> = {
       all: allFormattedProducts.length,
@@ -125,7 +245,6 @@ export default function ProductsFilterGrid({
     return res;
   }, [allFormattedProducts]);
 
-  // Bộ lọc sản phẩm theo tab và ô tìm kiếm
   const filteredProducts = useMemo(() => {
     return allFormattedProducts.filter((item) => {
       const matchCategory = activeTab === 'all' || item.category === activeTab;
@@ -142,42 +261,85 @@ export default function ProductsFilterGrid({
     });
   }, [allFormattedProducts, activeTab, searchQuery]);
 
+  const totalItems = filteredProducts.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+  const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+  const paginatedProducts = useMemo(() => {
+    const startIdx = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+    return filteredProducts.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+  }, [filteredProducts, safeCurrentPage]);
+
+  const handleTabChange = (nextTab: CategoryTab) => {
+    setActiveTab(nextTab);
+    setCurrentPage(1);
+    syncUrlParams(nextTab, 1);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+    syncUrlParams(activeTab, 1);
+  };
+
+  const handleResetFilters = () => {
+    setActiveTab('all');
+    setSearchQuery('');
+    setCurrentPage(1);
+    syncUrlParams('all', 1);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    const clamped = Math.min(Math.max(1, nextPage), totalPages);
+    setCurrentPage(clamped);
+    syncUrlParams(activeTab, clamped);
+
+    if (catalogTopRef.current && typeof window !== 'undefined') {
+      const rect = catalogTopRef.current.getBoundingClientRect();
+      if (rect.top < 80) {
+        const prefersReducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        ).matches;
+        catalogTopRef.current.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+    }
+  };
+
   const tabs: { id: CategoryTab; label: string }[] = [
-    { id: 'all', label: dict.pages.home.tabAll || 'Tất cả' },
+    { id: 'all', label: dict.pages.home.tabAll || 'Tất cả nguyên liệu' },
     { id: 'powder', label: dict.pages.home.tabPowder || 'Bột trái cây' },
     { id: 'puree', label: dict.pages.home.tabPuree || 'Nước cốt' },
     { id: 'dried', label: dict.pages.home.tabDried || 'Trái cây sấy' },
     { id: 'frozen', label: dict.pages.home.tabFrozen || 'Trái cây đông lạnh' },
   ];
 
-  const searchPlaceholder =
-    currentLang === 'en'
-      ? 'Search product name, applications, specs...'
-      : currentLang === 'zh'
-      ? '搜索产品名称、核心应用、技术指标...'
-      : 'Tìm kiếm tên sản phẩm, ứng dụng F&B, thông số kỹ thuật...';
-
-  const emptyNotice =
-    currentLang === 'en'
-      ? 'No products match your filter criteria.'
-      : currentLang === 'zh'
-      ? '未找到符合条件的产品。'
-      : 'Không tìm thấy sản phẩm phù hợp với bộ lọc.';
-
-  const resetFilterText =
-    currentLang === 'en'
-      ? 'Show All Products'
-      : currentLang === 'zh'
-      ? '显示全部产品'
-      : 'Xem tất cả sản phẩm';
+  const {
+    searchPlaceholder,
+    clearSearch,
+    emptyNotice,
+    resetFilters,
+    showingRange,
+    paginationNavLabel,
+    prevPage,
+    nextPage,
+    pageLabel,
+  } = dict.pages.products;
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Thanh điều khiển: Tabs danh mục & Ô tìm kiếm nhanh */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 bg-cream-100/60 p-3 sm:p-4 rounded-2xl sm:rounded-3xl">
-        {/* Category Tabs */}
-        <div className="w-full lg:w-auto overflow-x-auto no-scrollbar py-0.5">
-          <div className="inline-flex items-center bg-cream-300/80 p-1 rounded-full border border-cream-400/30 text-xs font-bold gap-1 shrink-0">
+      <div
+        ref={catalogTopRef}
+        className="scroll-mt-24 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4"
+      >
+        <div className="w-full lg:w-auto overflow-x-auto no-scrollbar py-1 -my-1">
+          <div
+            role="tablist"
+            aria-label={dict.pages.products.title}
+            className="inline-flex items-center bg-white p-1 rounded-xl border border-surface-border shadow-soft gap-1 shrink-0"
+          >
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               const count = counts[tab.id];
@@ -185,30 +347,21 @@ export default function ProductsFilterGrid({
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative px-3 sm:px-4 py-1.5 sm:py-2 rounded-full transition-colors text-xs font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 ${
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleTabChange(tab.id)}
+                  className={`min-h-[36px] px-3 sm:px-3.5 py-1.5 rounded-md transition-colors duration-150 motion-reduce:transition-none text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf/40 ${
                     isActive
-                      ? 'text-white'
-                      : 'text-primary-850 hover:text-primary-leaf'
+                      ? 'bg-primary-leaf text-white shadow-sm'
+                      : 'text-neutral-700 hover:text-primary-850 hover:bg-surface-tint'
                   }`}
                 >
-                  {isActive && (
-                    <m.div
-                      layoutId="activeProductFilterPill"
-                      className="absolute inset-0 bg-primary-leaf rounded-full shadow-xs"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 400,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
+                  <span>{tab.label}</span>
                   <span
-                    className={`relative z-10 text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                    className={`text-[11px] px-1.5 py-0.5 rounded ${
                       isActive
                         ? 'bg-white/20 text-white'
-                        : 'bg-cream-400/50 text-primary-850'
+                        : 'bg-primary-50 text-primary-850'
                     }`}
                   >
                     {count}
@@ -219,20 +372,24 @@ export default function ProductsFilterGrid({
           </div>
         </div>
 
-        {/* Ô tìm kiếm nhanh */}
-        <div className="relative w-full lg:w-72 shrink-0">
+        <div className="relative w-full lg:w-80 shrink-0">
+          <label htmlFor={searchInputId} className="sr-only">
+            {searchPlaceholder}
+          </label>
           <input
-            type="text"
+            id={searchInputId}
+            type="search"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => handleSearchChange(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-white rounded-full border border-cream-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf shadow-2xs transition-all"
+            className="w-full min-h-[46px] pl-9 pr-9 py-2 text-xs sm:text-sm bg-white rounded-xl border border-surface-border shadow-soft text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf transition-colors duration-150 motion-reduce:transition-none"
           />
           <svg
-            className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -244,9 +401,9 @@ export default function ProductsFilterGrid({
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded-full"
-              aria-label="Clear search"
+              onClick={() => handleSearchChange('')}
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-800 w-7 h-7 flex items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf/40"
+              aria-label={clearSearch}
             >
               &times;
             </button>
@@ -254,59 +411,67 @@ export default function ProductsFilterGrid({
         </div>
       </div>
 
-      {/* Hiển thị danh sách sản phẩm với animation */}
-      {filteredProducts.length > 0 ? (
-        <m.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
-        >
-          <AnimatePresence>
-            {filteredProducts.map((p) => (
-              <m.div
-                layout
+      {totalItems > 0 ? (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {paginatedProducts.map((p) => (
+              <ProductCard
                 key={p.slug}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25 }}
-              >
-                <ProductCard
-                  product={p}
-                  currentLang={currentLang}
-                  tdsHref={`/${currentLang}/products/${p.slug}`}
-                  labels={{
-                    viewTds: labels.viewTds,
-                    sampleBtn: labels.sampleBtn,
-                    moisture: labels.moistureLabel,
-                    mesh: labels.meshLabel,
-                    shelfLife: labels.shelfLifeLabel,
-                    applications: labels.appLabel,
-                  }}
-                  sampleHref={`/${currentLang}/contact`}
-                />
-              </m.div>
+                product={p}
+                currentLang={currentLang}
+                tdsHref={`/${currentLang}/products/${p.slug}`}
+                labels={{
+                  viewTds: labels.viewTds,
+                  sampleBtn: labels.sampleBtn,
+                  moisture: labels.moistureLabel,
+                  mesh: labels.meshLabel,
+                  shelfLife: labels.shelfLifeLabel,
+                  applications: labels.appLabel,
+                }}
+                sampleHref={`/${currentLang}/contact?product=${encodeURIComponent(p.slug)}&type=sample`}
+                onRequestSample={handleOpenSampleModal}
+              />
             ))}
-          </AnimatePresence>
-        </m.div>
+          </div>
+
+          <Pagination
+            currentPage={safeCurrentPage}
+            totalPages={totalPages}
+            totalItems={totalItems}
+            pageSize={ITEMS_PER_PAGE}
+            onPageChange={handlePageChange}
+            labels={{
+              showingRange,
+              navLabel: paginationNavLabel,
+              prevPage,
+              nextPage,
+              pageLabel,
+            }}
+          />
+        </>
       ) : (
-        /* Empty State */
-        <div className="py-12 sm:py-16 text-center bg-cream-50 rounded-3xl border border-dashed border-cream-300 p-8">
-          <p className="text-slate-600 text-sm font-medium mb-4">
+        <div className="py-14 text-center bg-surface-tint rounded-xl border border-dashed border-primary-200 p-8">
+          <p className="text-neutral-600 text-sm font-medium mb-4">
             {emptyNotice}
           </p>
           <Button
             type="button"
-            variant="secondary"
+            variant="primary"
             size="sm"
-            onClick={() => {
-              setActiveTab('all');
-              setSearchQuery('');
-            }}
+            onClick={handleResetFilters}
           >
-            {resetFilterText}
+            {resetFilters}
           </Button>
         </div>
       )}
+
+      <SampleRequestModal
+        isOpen={Boolean(sampleModalProduct)}
+        onClose={() => setSampleModalProduct(null)}
+        initialProduct={sampleModalProduct}
+        availableProducts={selectableProducts}
+        lang={currentLang}
+      />
     </div>
   );
 }

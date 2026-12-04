@@ -1,9 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Container from '@/components/Container';
+import SectionTitle from '@/components/SectionTitle';
 import Button from '@/components/Button';
-import FadeIn from '@/components/animations/FadeIn';
-import StaggerContainer, { StaggerItem } from '@/components/animations/StaggerContainer';
 import { Dictionary, getHomePageUi } from '@/lib/i18n';
 
 interface HomeOemSectionProps {
@@ -15,74 +14,69 @@ export default function HomeOemSection({ dict, ui }: HomeOemSectionProps) {
   return (
     <section
       id="oem-odm"
-      className="bg-white py-10 sm:py-14 border-y border-cream-200/80 scroll-mt-24"
+      className="bg-white py-14 sm:py-16 lg:py-20 border-b border-surface-border scroll-mt-24"
     >
       <Container>
-        {/* Section Header: DỊCH VỤ TẠI AGRIHUB */}
-        <FadeIn direction="up">
-          <div className="text-center mb-8 sm:mb-10">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-primary-900 tracking-wide uppercase inline-flex flex-col items-center">
-              <span>{dict.pages.home.oemBadge}</span>
-              <span className="h-1 w-16 sm:w-20 bg-primary-leaf rounded-full mt-2 sm:mt-2.5" />
-            </h2>
-          </div>
-        </FadeIn>
+        <SectionTitle
+          badge={dict.pages.home.supplyBadge}
+          title={dict.pages.home.supplyTitle}
+          subtitle={dict.pages.home.supplySubtitle}
+        />
 
-        {/* 3 Photo Columns Showcase */}
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {ui.oem.pillars.map((pillar, idx) => (
-            <StaggerItem key={idx} className="h-full">
-              <div className="flex flex-col items-center h-full">
-                {/* Column Header with green underline */}
-                <div className="text-center mb-3 sm:mb-3.5">
-                  <h3 className="text-xs sm:text-sm md:text-base font-black text-primary-900 uppercase tracking-wide">
-                    {pillar.title}
-                  </h3>
-                  <span className="block h-0.5 w-12 sm:w-16 bg-primary-leaf rounded-full mx-auto mt-1.5" />
-                </div>
-
-                {/* Photo Container */}
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-cream-200/90 shadow-2xs hover:shadow-md transition-all duration-300 group bg-cream-50">
+        {/* 3 Sequential Supply Chain & Processing Stages */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {ui.oem.pillars.map((pillar, idx) => {
+            const stageNum = String(idx + 1).padStart(2, '0');
+            return (
+              <div key={idx} className="flex flex-col group">
+                <div className="relative w-full aspect-[4/3] rounded-xl bg-surface-tint border border-surface-border overflow-hidden">
                   <Image
                     src={pillar.image}
                     alt={pillar.alt}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
 
-        {/* Bottom Card: Gia công OEM/ODM & R&D theo tiêu chuẩn nhà máy */}
-        <FadeIn direction="up" delay={0.2}>
-          <div className="mt-8 sm:mt-10 lg:mt-12 bg-gradient-to-br from-primary-900 via-primary-850 to-primary-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-lg border border-primary-750 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 text-accent-gold border border-accent-gold/30">
-                OEM / ODM & R&D Solutions
+                <div className="pt-4 mt-1 border-t border-surface-border/80 flex items-baseline gap-3">
+                  <span className="text-xs font-bold text-primary-leaf tabular-nums shrink-0">
+                    {stageNum}
+                  </span>
+                  <h3 className="text-sm sm:text-base font-bold text-primary-850 tracking-tight">
+                    {pillar.title}
+                  </h3>
+                </div>
               </div>
-              <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white">
-                {dict.pages.home.oemTitle}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
-                {dict.pages.home.oemSubtitle}
-              </p>
+            );
+          })}
+        </div>
+
+        {/* Clean Architectural OEM/ODM & R&D Callout Strip */}
+        <div className="mt-10 sm:mt-12 bg-surface-tint rounded-xl p-6 sm:p-8 lg:p-9 border border-surface-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="text-xs font-semibold text-primary-leaf border-l-2 border-primary-leaf pl-2.5">
+              {dict.pages.home.oemBadge}
             </div>
-            <div className="shrink-0 w-full md:w-auto flex flex-col sm:flex-row items-center gap-3">
-              <Button
-                href="#bao-gia"
-                variant="amber"
-                size="md"
-                className="w-full sm:w-auto font-bold shadow-md"
-              >
-                <span>{ui.oem.ctaBtn}</span>
-                <span>&rarr;</span>
-              </Button>
-            </div>
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-primary-850">
+              {dict.pages.home.oemTitle}
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+              {dict.pages.home.oemSubtitle}
+            </p>
           </div>
-        </FadeIn>
+
+          <div className="shrink-0 w-full md:w-auto">
+            <Button
+              href="#bao-gia"
+              variant="amber"
+              size="md"
+              className="w-full md:w-auto"
+            >
+              <span>{ui.oem.ctaBtn}</span>
+            </Button>
+          </div>
+        </div>
       </Container>
     </section>
   );

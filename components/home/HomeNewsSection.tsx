@@ -1,45 +1,21 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import Container from '@/components/Container';
 import Button from '@/components/Button';
 import SectionTitle from '@/components/SectionTitle';
-import FadeIn from '@/components/animations/FadeIn';
-import StaggerContainer, { StaggerItem } from '@/components/animations/StaggerContainer';
+import NewsCoverImage from '@/components/home/NewsCoverImage';
+import { ArrowUpRightIcon } from '@/components/icons/B2bIcons';
 import { Locale, Dictionary } from '@/lib/i18n';
-import { NewsEvent } from '@/lib/wordpress';
+import {
+  NewsEvent,
+  normalizeNewsTitle,
+  extractCleanNewsExcerpt,
+} from '@/lib/wordpress';
 
 interface HomeNewsSectionProps {
   currentLang: Locale;
   dict: Dictionary;
   featuredNews?: NewsEvent[];
-}
-
-function getCategoryBadgeClass(category: string): string {
-  const lower = (category || '').toLowerCase();
-  if (
-    lower.includes('nổi bật') ||
-    lower.includes('noi-bat') ||
-    lower.includes('featured') ||
-    lower.includes('精选')
-  ) {
-    return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
-  }
-  if (
-    lower.includes('kiện') ||
-    lower.includes('event') ||
-    lower.includes('活动')
-  ) {
-    return 'bg-accent-mango/20 text-accent-gold border border-accent-gold/30';
-  }
-  if (
-    lower.includes('báo') ||
-    lower.includes('announcement') ||
-    lower.includes('公告')
-  ) {
-    return 'bg-cream-200 text-cream-600 border border-cream-300';
-  }
-  return 'bg-primary-100 text-primary-700 border border-primary-200';
 }
 
 function formatDate(dateStr: string, lang: string): string {
@@ -52,7 +28,7 @@ function formatDate(dateStr: string, lang: string): string {
     };
     return new Date(dateStr).toLocaleDateString(localeMap[lang] ?? 'vi-VN', {
       year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric',
     });
   } catch {
@@ -83,9 +59,9 @@ export default function HomeNewsSection({
             : 'Agrihub mở rộng xuất khẩu bột trái cây sang thị trường Trung Đông',
       excerpt:
         currentLang === 'en'
-          ? "The first commercial shipments of Agrihub's Dragon Fruit Powder and Mango Powder have been successfully delivered to UAE partners."
+          ? "The first commercial shipments of Agrihub's Dragon Fruit Powder and Mango Powder have been successfully delivered to UAE partners, establishing a reliable supply chain for functional food manufacturers."
           : currentLang === 'zh'
-            ? 'Agrihub的首批红心火龙果粉和芒果粉商业货物已成功交付至阿联酋合作伙伴。'
+            ? 'Agrihub的首批红心火龙果粉和芒果粉商业货物已成功交付至阿联酋合作伙伴，为中东地区功能食品制造商建立了稳定的供应链。'
             : 'Lô hàng bột thanh long và bột xoài đầu tiên từ Agrihub đã được giao thành công đến UAE, mở ra chuỗi cung ứng ổn định cho các nhà sản xuất tại Trung Đông.',
       content: '',
       date: '2025-10-15T00:00:00',
@@ -130,12 +106,44 @@ export default function HomeNewsSection({
             : 'Thông báo',
       tags: ['halal', 'chứng nhận', 'xuất khẩu'],
     },
+    {
+      id: 1006,
+      slug:
+        currentLang === 'en'
+          ? 'standardizing-batch-coa-and-b2b-quality-traceability'
+          : currentLang === 'zh'
+            ? 'biaozhunhua-pici-coa-yu-b2b-zhiliang-suyuan'
+            : 'chuan-hoa-ho-so-coa-va-kiem-soat-chat-luong-lo-hang-b2b',
+      lang: currentLang,
+      title:
+        currentLang === 'en'
+          ? 'Standardizing Batch-Level COA Verification and Traceability for F&B Buyers'
+          : currentLang === 'zh'
+            ? '完善逐批次COA检测报告与B2B原料全程溯源体系'
+            : 'Chuẩn hóa hồ sơ kiểm nghiệm COA và truy xuất nguồn gốc từng lô hàng B2B',
+      excerpt:
+        currentLang === 'en'
+          ? 'Every commercial shipment of Agrihub fruit powders, freeze-dried fruits, and purees includes batch-specific COA documentation under ISO 22000 and HACCP standards.'
+          : currentLang === 'zh'
+            ? 'Agrihub出厂的每一批次果粉、冻干果干及原果浆均随附逐批COA分析证书，严格符合ISO 22000与HACCP食品安全标准。'
+            : 'Mỗi lô nguyên liệu bột trái cây, trái cây sấy và nước cốt xuất xưởng từ Agrihub đều đính kèm hồ sơ COA kiểm soát chỉ tiêu hóa lý, vi sinh theo chuẩn ISO 22000 và HACCP.',
+      content: '',
+      date: '2025-08-12T00:00:00',
+      image: null,
+      category:
+        currentLang === 'en'
+          ? 'News'
+          : currentLang === 'zh'
+            ? '新闻'
+            : 'Tin tức',
+      tags: ['chất lượng', 'coa', 'iso 22000'],
+    },
   ];
 
-  const displayNews =
+  const rawNews =
     featuredNews && featuredNews.length > 0
       ? featuredNews.length >= 3
-        ? featuredNews
+        ? featuredNews.slice(0, 3)
         : [
             ...featuredNews,
             ...fallbackNews.filter(
@@ -144,172 +152,169 @@ export default function HomeNewsSection({
           ].slice(0, 3)
       : fallbackNews;
 
+  const displayNews = rawNews.map((post) => {
+    const cleanTitle = normalizeNewsTitle(post.title);
+    const cleanExcerpt = extractCleanNewsExcerpt(
+      post.excerpt,
+      post.content,
+      cleanTitle,
+    );
+    return {
+      ...post,
+      title: cleanTitle || post.title,
+      excerpt: cleanExcerpt || post.excerpt,
+    };
+  });
+
+  const cleanViewAllNews = (
+    dict.pages.home.viewAllNews ?? 'Xem tất cả tin tức'
+  ).replace(/\s*→$/, '');
+  const cleanReadMore = (dict.news?.readMore ?? 'Đọc thêm').replace(
+    /\s*→$/,
+    '',
+  );
+  const brandLabel = dict.common.brandName || 'Agrihub Vietnam';
+
+  const count = displayNews.length;
+  const gridColsClass =
+    count === 1
+      ? 'grid-cols-1'
+      : count === 2
+        ? 'grid-cols-1 md:grid-cols-2'
+        : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
+
   return (
-    <section id="tin-tuc" className="scroll-mt-24 py-8 sm:py-12 lg:py-14">
-      {/* Hỗ trợ anchor cũ nếu có người dùng bookmark */}
+    <section
+      id="tin-tuc"
+      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint border-b border-surface-border"
+    >
       <div id="xuat-khau" className="relative -top-24" />
       <Container>
-        <FadeIn direction="up">
-          <SectionTitle
-            badge={dict.pages.home.featuredNewsBadge ?? 'Tin Tức & Hoạt Động'}
-            title={dict.pages.home.featuredNewsTitle ?? 'Tin Tức Nổi Bật'}
-            subtitle={
-              dict.pages.home.featuredNewsSubtitle ??
-              'Cập nhật tin tức doanh nghiệp, xu hướng thị trường và thông tin mới nhất từ Agrihub.'
-            }
-          />
-        </FadeIn>
+        <SectionTitle
+          badge={dict.pages.home.featuredNewsBadge}
+          title={dict.pages.home.featuredNewsTitle ?? 'Tin Tức Nổi Bật'}
+          subtitle={dict.pages.home.featuredNewsSubtitle}
+          action={
+            <Button href={`/${currentLang}/news`} variant="outline" size="sm">
+              <span>{cleanViewAllNews}</span>
+            </Button>
+          }
+        />
 
-        {/* Grid 3 bài viết nổi bật */}
-        <div className="mt-2 mb-6 sm:mb-8">
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayNews.map((post) => {
-              const badgeClass = getCategoryBadgeClass(post.category);
+        {count > 0 && (
+          <div className={`grid ${gridColsClass} gap-6 lg:gap-7 items-stretch`}>
+            {displayNews.map((post, idx) => {
+              const isSingle = count === 1;
+              const isTabletLead = count === 3 && idx === 0;
               const formattedDate = formatDate(post.date, currentLang);
 
               return (
-                <StaggerItem key={post.slug} className="h-full">
+                <article
+                  key={post.slug}
+                  className={`h-full ${
+                    isTabletLead ? 'md:col-span-2 lg:col-span-1' : ''
+                  }`}
+                >
                   <Link
                     href={`/${currentLang}/news/${post.slug}`}
-                    className="group block bg-white border border-cream-200 rounded-3xl overflow-hidden shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full hover:border-primary-leaf/40 hover:shadow-md"
+                    className={`group h-full bg-white border border-surface-border rounded-xl overflow-hidden hover:border-primary-leaf/70 hover:shadow-soft transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf focus-visible:ring-offset-2 ${
+                      isSingle
+                        ? 'flex flex-col md:grid md:grid-cols-12'
+                        : isTabletLead
+                          ? 'flex flex-col md:grid md:grid-cols-12 lg:flex lg:flex-col'
+                          : 'flex flex-col'
+                    }`}
                   >
-                    {/* Thumbnail 16:9 */}
-                    <div className="aspect-video relative overflow-hidden bg-primary-100 flex items-center justify-center shrink-0">
-                      {post.image ? (
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-primary-900/10 via-cream-200 to-primary-100 flex flex-col items-center justify-center gap-1.5 select-none text-primary-800">
-                          <svg
-                            className="w-9 h-9 text-primary-700/80"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
-                            />
-                          </svg>
-                          <span className="text-[11px] font-bold tracking-wider uppercase text-primary-700/80">
-                            {currentLang === 'vi' ? 'Bản tin Agrihub' : currentLang === 'zh' ? 'Agrihub 资讯' : 'Agrihub News'}
-                          </span>
-                        </div>
-                      )}
+                    {/* Media Stage */}
+                    <div
+                      className={
+                        isSingle
+                          ? 'w-full md:col-span-6 border-b md:border-b-0 md:border-r border-surface-border shrink-0'
+                          : isTabletLead
+                            ? 'w-full md:col-span-6 border-b md:border-b-0 md:border-r lg:border-r-0 lg:border-b border-surface-border shrink-0'
+                            : 'w-full border-b border-surface-border shrink-0'
+                      }
+                    >
+                      <NewsCoverImage
+                        src={post.image}
+                        alt={post.title}
+                        category={post.category}
+                        brandLabel={brandLabel}
+                        sizes={
+                          isSingle
+                            ? '(max-width: 768px) 100vw, 50vw'
+                            : isTabletLead
+                              ? '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px'
+                              : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px'
+                        }
+                        className={
+                          isSingle
+                            ? 'aspect-[3/2] md:aspect-auto md:h-full md:min-h-[250px]'
+                            : isTabletLead
+                              ? 'aspect-[3/2] md:aspect-auto md:h-full md:min-h-[240px] lg:aspect-[3/2] lg:h-auto lg:min-h-0'
+                              : 'aspect-[3/2]'
+                        }
+                      />
                     </div>
 
-                    {/* Content */}
-                    <div className="p-6 flex flex-col flex-1">
-                      {/* Category + Date */}
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span
-                          className={`text-xs font-bold px-2.5 py-1 rounded-full ${badgeClass}`}
-                        >
-                          {post.category}
-                        </span>
-                        <span className="text-xs text-slate-400 shrink-0 font-medium">
-                          {formattedDate}
-                        </span>
-                      </div>
-
-                      {/* Event date / location nếu có */}
-                      {post.eventDate && (
-                        <div className="text-xs text-primary-700 mb-2.5 flex items-center gap-1.5 font-medium bg-primary-50/80 px-2.5 py-1 rounded-lg border border-primary-100/60 w-fit">
-                          <span className="inline-flex items-center gap-1">
-                            <svg
-                              className="w-3.5 h-3.5 text-primary-leaf"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                              strokeWidth={2}
+                    {/* Editorial Content Body */}
+                    <div
+                      className={`p-5 sm:p-6 flex flex-col flex-1 justify-between ${
+                        isSingle
+                          ? 'md:col-span-6 sm:p-7'
+                          : isTabletLead
+                            ? 'md:col-span-6'
+                            : ''
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3.5">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-tint border border-surface-border text-[11px] font-semibold text-primary-850">
+                            <span
+                              className="w-1.5 h-1.5 rounded-full bg-primary-leaf shrink-0"
                               aria-hidden="true"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                              />
-                            </svg>
-                            {post.eventDate}
+                            />
+                            <span>{post.category}</span>
                           </span>
-                          {post.eventLocation && (
-                            <>
-                              <span className="text-slate-300">•</span>
-                              <span className="inline-flex items-center gap-1">
-                                <svg
-                                  className="w-3.5 h-3.5 text-primary-leaf"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                  stroke="currentColor"
-                                  strokeWidth={2}
-                                  aria-hidden="true"
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                                  />
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                                  />
-                                </svg>
-                                {post.eventLocation}
-                              </span>
-                            </>
+                          {formattedDate && (
+                            <time
+                              dateTime={post.date}
+                              className="text-xs text-neutral-500 tabular-nums shrink-0"
+                            >
+                              {formattedDate}
+                            </time>
                           )}
                         </div>
-                      )}
 
-                      {/* Title */}
-                      <h3 className="font-bold text-primary-850 text-base sm:text-lg leading-snug line-clamp-2 mb-2 group-hover:text-primary-leaf transition-colors">
-                        {post.title}
-                      </h3>
+                        <h3 className="text-[17px] sm:text-lg font-bold text-primary-850 leading-snug tracking-tight line-clamp-2 group-hover:text-primary-leaf transition-colors">
+                          {post.title}
+                        </h3>
 
-                      {/* Excerpt */}
-                      {post.excerpt && (
-                        <p className="text-sm text-slate-600 line-clamp-2 sm:line-clamp-3 mb-4 flex-1 leading-relaxed">
-                          {post.excerpt}
-                        </p>
-                      )}
+                        {post.excerpt && (
+                          <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed line-clamp-3">
+                            {post.excerpt}
+                          </p>
+                        )}
+                      </div>
 
-                      {/* CTA link */}
-                      <div className="pt-2 border-t border-cream-200/60 flex items-center justify-between text-xs font-bold text-primary-leaf group-hover:text-primary-850 transition-colors mt-auto">
-                        <span>{dict.news?.readMore ?? 'Đọc tiếp'}</span>
-                        <span className="group-hover:translate-x-1 transition-transform">
-                          →
+                      <div className="pt-4 mt-5 border-t border-surface-border/80 flex items-center justify-between gap-2">
+                        <span className="text-xs sm:text-[13px] font-semibold text-primary-850 group-hover:text-primary-leaf transition-colors">
+                          {cleanReadMore}
+                        </span>
+                        <span
+                          className="w-7 h-7 rounded-md bg-surface-tint border border-surface-border text-primary-leaf group-hover:bg-primary-leaf group-hover:border-primary-leaf group-hover:text-white inline-flex items-center justify-center transition-colors shrink-0"
+                          aria-hidden="true"
+                        >
+                          <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
                       </div>
                     </div>
                   </Link>
-                </StaggerItem>
+                </article>
               );
             })}
-          </StaggerContainer>
-        </div>
-
-        {/* Action Button: Xem tất cả tin tức */}
-        <FadeIn direction="up" delay={0.2}>
-          <div className="text-center mt-6">
-            <Button
-              href={`/${currentLang}/news`}
-              variant="pill"
-              size="md"
-              className="shadow-xs hover:shadow-soft"
-            >
-              {dict.pages.home.viewAllNews ?? 'Xem tất cả tin tức'}
-            </Button>
           </div>
-        </FadeIn>
+        )}
       </Container>
     </section>
   );

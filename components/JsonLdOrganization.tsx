@@ -11,14 +11,14 @@ export default function JsonLdOrganization() {
     logo: `${SITE_URL}/images/logo-clean.png`,
     image: `${SITE_URL}/images/logo-clean.png`,
     description:
-      'Premier Vietnamese supplier and exporter of industrial food ingredients (fruit powders, dried fruits, concentrated purees) for food & beverage manufacturers and global importers.',
-    slogan: 'Growing Value Together - From Vietnamese Farms to Global Markets',
+      'Vietnamese supplier and exporter of processed agricultural ingredients (fruit powders, freeze-dried fruits, IQF frozen fruits, purees and concentrates) for food & beverage manufacturers and global importers.',
+    slogan: 'From Vietnamese Farms to Global Markets',
     foundingDate: '2014',
     address: {
       '@type': 'PostalAddress',
+      streetAddress: '91 Dang Dung, Tan Dinh Ward',
+      addressLocality: 'Ho Chi Minh City',
       addressCountry: 'VN',
-      addressRegion: 'Vietnam',
-      streetAddress: 'Ho Chi Minh City, Vietnam',
     },
     contactPoint: [
       {
@@ -31,10 +31,11 @@ export default function JsonLdOrganization() {
     ],
     knowsAbout: [
       'Tropical Fruit Powders (Spray-Dried & Milled)',
-      'Freeze-Dried Fruits (Mango, Jackfruit, Pitaya)',
-      'Fruit Purees & Concentrates (Passion Fruit Puree)',
+      'Freeze-Dried Fruits (Mango, Jackfruit, Red Dragon Fruit)',
+      'IQF Quick-Frozen Fruits',
+      'Fruit Purees & Vacuum Concentrates',
       'OEM/ODM Food Ingredients Manufacturing',
-      'Food Safety Standards ISO 22000, HACCP, Halal, FDA',
+      'Food Safety Management Systems FSSC 22000, ISO 22000, HACCP',
     ],
   };
 

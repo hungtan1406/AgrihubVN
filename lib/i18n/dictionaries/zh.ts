@@ -29,6 +29,9 @@ export const zh: Dictionary = {
     events: '展会与动态',
     qualityCertifications: '品质与国际认证',
     globalPresence: '全球出口与展会',
+    toggleMenuLabel: '展开或收起导航菜单',
+    primaryNavLabel: '主导航菜单',
+    mobileNavLabel: '移动端导航菜单',
   },
   footer: {
     companyDescription:
@@ -109,6 +112,15 @@ export const zh: Dictionary = {
       targetAudience:
         '国内外食品饮料生产企业（咖啡、巧克力、烘焙、饮品）及国际进口商',
       primaryCta: '获取报价并申请实验室样品',
+      searchPlaceholder: '搜索原料名称、规格或应用...',
+      clearSearch: '清除搜索',
+      emptyNotice: '未找到符合筛选条件的原料产品。',
+      resetFilters: '重置筛选',
+      showingRange: '显示第 {start}–{end} 项，共 {total} 项原料',
+      paginationNavLabel: '产品目录分页导航',
+      prevPage: '上一页',
+      nextPage: '下一页',
+      pageLabel: '第 {page} 页',
     },
     productDetail: {
       title: '产品技术规格书与分析单 (TDS / Spec)',

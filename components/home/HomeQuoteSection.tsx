@@ -1,44 +1,72 @@
 import React from 'react';
 import Container from '@/components/Container';
 import ContactForm from '@/components/ContactForm';
-import FadeIn from '@/components/animations/FadeIn';
-import { Locale, Dictionary } from '@/lib/i18n';
+import { SelectableProductItem } from '@/lib/sample-catalog';
+import { Locale, Dictionary, getHomeQuoteHighlights } from '@/lib/i18n';
 
 interface HomeQuoteSectionProps {
   currentLang: Locale;
   dict: Dictionary;
+  catalogProducts?: SelectableProductItem[];
 }
 
 export default function HomeQuoteSection({
   currentLang,
   dict,
+  catalogProducts,
 }: HomeQuoteSectionProps) {
+  const highlights = getHomeQuoteHighlights(currentLang);
+
   return (
     <section
       id="bao-gia"
-      className="bg-gradient-to-br from-primary-900 via-primary-850 to-primary-900 text-white py-10 sm:py-14 rounded-t-3xl sm:rounded-t-4xl border-t border-primary-700/40 scroll-mt-24 shadow-soft"
+      className="bg-white py-14 sm:py-16 lg:py-20 scroll-mt-20"
     >
       <Container>
-        <div className="max-w-4xl mx-auto">
-          <FadeIn direction="up">
-            <div className="text-center mb-6 sm:mb-8">
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-accent-gold bg-white/10 px-4 py-1.5 rounded-full border border-white/20 mb-3">
-                {dict.pages.home.contactBadge}
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column: B2B Commercial & Lab Dispatch Desk */}
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <div className="inline-flex items-center border-l-2 border-primary-leaf pl-2.5 text-xs font-semibold text-primary-leaf mb-2.5 tracking-wide">
+                <span>{dict.pages.home.contactBadge}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-primary-850 tracking-tight leading-[1.2] text-balance">
                 {dict.pages.home.contactTitle}
               </h2>
-              <p className="mt-3 text-xs sm:text-base text-cream-200/80 max-w-2xl mx-auto leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
                 {dict.pages.home.contactSubtitle}
               </p>
             </div>
-          </FadeIn>
 
-          <FadeIn direction="up" delay={0.15}>
-            <div className="bg-white text-primary-850 rounded-3xl p-5 sm:p-7 lg:p-8 shadow-2xl">
-              <ContactForm dict={dict} lang={currentLang} />
+            <div className="pt-2 border-t border-surface-border divide-y divide-surface-border">
+              {highlights.items.map((item) => (
+                <div key={item.title} className="py-4 first:pt-2 last:pb-0">
+                  <div className="flex items-baseline justify-between gap-3 mb-1">
+                    <h3 className="text-sm font-bold text-primary-850">
+                      {item.title}
+                    </h3>
+                    <span className="text-xs font-bold text-primary-leaf tabular-nums shrink-0">
+                      {item.metric}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
             </div>
-          </FadeIn>
+          </div>
+
+          {/* Right Column: Structured RFQ & Sample Dispatch Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-surface-tint/50 text-neutral-800 rounded-xl p-5 sm:p-8 border border-surface-border">
+              <ContactForm
+                dict={dict}
+                lang={currentLang}
+                catalogProducts={catalogProducts}
+              />
+            </div>
+          </div>
         </div>
       </Container>
     </section>

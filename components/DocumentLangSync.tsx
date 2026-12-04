@@ -8,8 +8,9 @@ interface DocumentLangSyncProps {
 
 export default function DocumentLangSync({ lang }: DocumentLangSyncProps) {
   useEffect(() => {
-    if (document.documentElement.lang !== lang) {
-      document.documentElement.lang = lang;
+    const htmlLang = lang === 'zh' ? 'zh-CN' : lang;
+    if (document.documentElement.lang !== htmlLang) {
+      document.documentElement.lang = htmlLang;
     }
   }, [lang]);
 

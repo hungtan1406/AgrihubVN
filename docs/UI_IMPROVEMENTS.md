@@ -1,7 +1,5 @@
 # Báo Cáo Đối Chiếu Giao Diện: Bản Vercel (`8e129cd`) vs. Phiên Bản Cải Tiến
 
-**Cơ sở đối chiếu:** So sánh trực tiếp giữa bản triển khai trên `https://agrihubvn.vercel.app/vi` (commit `8e129cd`) và phiên bản giao diện cải tiến (**67 file chỉnh sửa/xóa** cùng **12 file/tài nguyên mới**).
-
 ---
 
 ## Tổng Quan Định Hướng Cải Tiến

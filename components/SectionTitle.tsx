@@ -7,6 +7,7 @@ export interface SectionTitleProps {
   align?: 'left' | 'center';
   light?: boolean;
   className?: string;
+  subtitleClassName?: string;
   as?: 'h1' | 'h2' | 'h3';
   action?: React.ReactNode;
 }
@@ -18,6 +19,7 @@ export default function SectionTitle({
   align = 'left',
   light = false,
   className = '',
+  subtitleClassName = '',
   as: HeadingTag = 'h2',
   action,
 }: SectionTitleProps) {
@@ -57,7 +59,7 @@ export default function SectionTitle({
         <p
           className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
             light ? 'text-primary-50/90' : 'text-neutral-600'
-          }`}
+          } ${subtitleClassName}`.trim()}
         >
           {subtitle}
         </p>

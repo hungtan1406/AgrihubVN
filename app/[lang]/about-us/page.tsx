@@ -54,6 +54,7 @@ export default async function AboutUsPage({ params }: PageProps) {
             badge={content.badge}
             title={dict.pages.aboutUs.title}
             subtitle={dict.pages.aboutUs.subtitle}
+            subtitleClassName="text-justify"
           />
 
           <div className="mt-8 pt-8 border-t border-surface-border grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -63,7 +64,7 @@ export default async function AboutUsPage({ params }: PageProps) {
               </h2>
             </div>
             <div className="lg:col-span-7">
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                 {content.visionDesc}
               </p>
             </div>
@@ -89,7 +90,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                   <h3 className="font-bold text-primary-850 text-base mb-2 leading-snug">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                     {pillar.desc}
                   </p>
                 </div>
@@ -104,6 +105,7 @@ export default async function AboutUsPage({ params }: PageProps) {
             badge={content.networkBadge}
             title={content.networkTitle}
             subtitle={content.networkSubtitle}
+            subtitleClassName="text-justify"
           />
 
           <PartnerCarousel partners={content.partners} />
@@ -152,6 +154,7 @@ export default async function AboutUsPage({ params }: PageProps) {
           <SectionTitle
             title={content.whyChooseTitle}
             subtitle={content.whyChooseSubtitle}
+            subtitleClassName="text-justify"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-surface-border rounded-xl overflow-hidden bg-white">
@@ -173,7 +176,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                   <h3 className="font-bold text-primary-850 text-base sm:text-lg mb-2 leading-snug">
                     {p.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                     {p.desc}
                   </p>
                 </div>

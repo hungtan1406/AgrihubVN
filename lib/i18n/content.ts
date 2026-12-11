@@ -1694,7 +1694,7 @@ export function getFooterTranslations(lang: Locale) {
     lblHeadquarters: 'Trụ sở:',
     lblFactory: 'Nhà máy:',
     lblEmail: 'Email:',
-    lblHotline: 'Hotline B2B:',
+    lblHotline: 'Hotline:',
     socialFacebookLabel: 'Kết nối Facebook Agrihub',
     socialZaloLabel: 'Nhắn tin Zalo với Agrihub',
     socialWhatsappLabel: 'Nhắn tin WhatsApp với Agrihub',
@@ -2534,21 +2534,21 @@ export function getContactPageContent(lang: Locale) {
   return {
     responseBadge: 'Phản hồi 24h',
     channelTitle: 'Kênh liên hệ trực tiếp B2B',
-    emailTitle: 'Email phòng Thương mại & Xuất khẩu:',
-    emailVal: 'sales@agrihub.vn',
-    phoneTitle: 'Hotline / WhatsApp / WeChat:',
-    phoneVal: '+84 90 123 4567',
+    emailTitle: 'Email:',
+    emailVal: 'infor@agrihub.vn',
+    phoneTitle: 'Hotline / WhatsApp',
+    phoneVal: '+84 97 987 29 25',
     addressTitle: 'Trụ sở chính:',
-    addressVal: 'TP. Hồ Chí Minh, Việt Nam',
+    addressVal: '91 Đặng Dung, Tân Định, Hồ Chí Minh, Việt Nam',
     factoryTitle: 'Cơ sở sản xuất:',
-    factoryVal: 'Vùng nguyên liệu Đồng bằng Sông Cửu Long, Việt Nam',
+    factoryVal: '91 Đặng Dung, Tân Định, Hồ Chí Minh, Việt Nam',
     commitmentTitle: 'Cam kết dịch vụ B2B',
     commitment1:
-      '• Phản hồi bảng giá kỹ thuật và thông số TDS trong vòng 24 giờ làm việc.',
+      '• Phản hồi bảng giá kỹ thuật và thông số TDS trong thời gian sớm nhất.',
     commitment2:
       '• Hỗ trợ gửi mẫu thử phòng Lab qua đường chuyển phát nhanh quốc tế.',
     commitment3:
-      '• Ký kết thỏa thuận bảo mật công thức (NDA) đối với các dự án gia công OEM.',
+      '• Ký kết thỏa thuận bảo mật công thức đối với các dự án gia công OEM.',
     formTitle: 'Biểu mẫu yêu cầu Báo giá & Mẫu thử B2B',
     formSubtitle:
       'Vui lòng cung cấp thông tin để chuyên viên thương mại Agrihub chuẩn bị hồ sơ kỹ thuật chính xác nhất.',

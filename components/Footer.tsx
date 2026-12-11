@@ -150,7 +150,7 @@ export default function Footer({ lang, dict }: FooterProps) {
                   href="tel:+84901234567"
                   className="text-accent-goldLight hover:text-white hover:underline font-bold transition-colors"
                 >
-                  +84 (0) 90 123 4567
+                  +84 97 987 29 25
                 </a>
               </p>
 

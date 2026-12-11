@@ -3,6 +3,8 @@ import { locales } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/seo';
 import { getAllProductSlugs, getAllNewsEventSlugs } from '@/lib/wordpress';
 
+export const revalidate = 60;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     { path: '', priority: 1.0, changeFrequency: 'weekly' as const },

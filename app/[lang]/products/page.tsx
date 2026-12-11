@@ -15,6 +15,8 @@ import SectionTitle from '@/components/SectionTitle';
 import ProductsFilterGrid from '@/components/ProductsFilterGrid';
 import { getProducts } from '@/lib/wordpress';
 
+export const revalidate = 60;
+
 interface PageProps {
   params: Promise<{ lang: string }>;
 }

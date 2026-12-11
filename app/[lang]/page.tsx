@@ -4,6 +4,8 @@ import { buildPageMetadata } from '@/lib/seo';
 import HomePageContent from '@/components/HomePageContent';
 import { getFeaturedEvents, getFeaturedNews, getProducts } from '@/lib/wordpress';
 
+export const revalidate = 60;
+
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
@@ -32,7 +34,8 @@ export default async function HomePage({ params }: PageProps) {
   ]);
 
   const featured = allProducts.filter((p) => p.isFeatured);
-  const featuredProducts = (featured.length > 0 ? featured : allProducts).slice(0, 8);
+  const featuredProducts =
+    featured.length > 0 ? featured : allProducts.slice(0, 8);
 
   return (
     <HomePageContent

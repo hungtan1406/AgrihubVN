@@ -10,6 +10,8 @@ import SectionTitle from '@/components/SectionTitle';
 import { ArrowUpRightIcon, TradeFairIcon } from '@/components/icons/B2bIcons';
 import { getNewsEvents, NewsEvent } from '@/lib/wordpress';
 
+export const revalidate = 60;
+
 interface PageProps {
   params: Promise<{ lang: string }>;
   searchParams?: Promise<{ category?: string }>;

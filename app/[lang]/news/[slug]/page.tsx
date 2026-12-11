@@ -11,6 +11,7 @@ import { ArrowUpRightIcon, TradeFairIcon } from '@/components/icons/B2bIcons';
 import { getAllNewsEventSlugs, getNewsEventBySlug } from '@/lib/wordpress';
 
 export const dynamicParams = true;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const slugs = await getAllNewsEventSlugs();

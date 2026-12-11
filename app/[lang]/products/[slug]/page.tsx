@@ -34,6 +34,7 @@ import {
 import { buildSelectableProducts } from '@/lib/sample-catalog';
 
 export const dynamicParams = true;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const slugs = await getAllProductSlugs();

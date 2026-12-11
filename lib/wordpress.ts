@@ -56,8 +56,10 @@ export interface WordPressACF {
   category?: string;
   category_group?: string;
   processing_method?: string;
-  is_featured?: boolean | string | number;
-  featured?: boolean | string | number;
+  is_featured?: boolean | string | number | unknown[] | { value?: unknown };
+  featured?: boolean | string | number | unknown[] | { value?: unknown };
+  noi_bat?: boolean | string | number | unknown[] | { value?: unknown };
+  san_pham_noi_bat?: boolean | string | number | unknown[] | { value?: unknown };
   image?: string | { url?: string; source_url?: string };
   product_image?: string | { url?: string; source_url?: string };
   [key: string]: unknown;
@@ -70,9 +72,14 @@ export interface WordPressPost {
   content?: { rendered: string };
   excerpt?: { rendered: string };
   acf?: WordPressACF;
+  sticky?: boolean;
+  featured?: boolean | string | number;
+  class_list?: string[];
   _embedded?: {
     'wp:featuredmedia'?: Array<{ source_url?: string }>;
-    'wp:term'?: Array<Array<{ id: number; name: string; slug: string }>>;
+    'wp:term'?: Array<
+      Array<{ id: number; name: string; slug: string; taxonomy?: string }>
+    >;
   };
   [key: string]: unknown;
 }
@@ -1033,6 +1040,98 @@ export function cleanHtmlEntities(text: string): string {
 }
 
 /**
+ * Kiểm tra giá trị trường nổi bật từ ACF (hỗ trợ True/False, Checkbox mảng, Select/Radio, chuỗi, số)
+ */
+function isTruthyFeaturedField(val: unknown): boolean {
+  if (val === true || val === 1) return true;
+  if (typeof val === 'string') {
+    const normalized = val.trim().toLowerCase();
+    return (
+      normalized === '1' ||
+      normalized === 'true' ||
+      normalized === 'yes' ||
+      normalized === 'on' ||
+      normalized === 'co' ||
+      normalized === 'có' ||
+      normalized === 'featured' ||
+      normalized === 'noi_bat' ||
+      normalized === 'noi-bat'
+    );
+  }
+  if (Array.isArray(val)) {
+    return val.some((item) => isTruthyFeaturedField(item));
+  }
+  if (val && typeof val === 'object' && 'value' in val) {
+    return isTruthyFeaturedField((val as { value?: unknown }).value);
+  }
+  return false;
+}
+
+/**
+ * Nhận diện toàn diện trạng thái Sản phẩm nổi bật từ WordPress:
+ * 1. Trường ACF: is_featured, featured, noi_bat, san_pham_noi_bat
+ * 2. Thuộc tính gốc WordPress / WooCommerce: sticky, featured, class_list ('featured' / 'product_visibility-featured')
+ * 3. Danh mục / Thẻ / Taxonomy đính kèm: slug hoặc tên chứa 'noi-bat' / 'nổi bật' / 'featured'
+ */
+function extractProductIsFeatured(
+  post: WordPressPost,
+  acf: WordPressACF,
+): boolean {
+  if (
+    isTruthyFeaturedField(acf.is_featured) ||
+    isTruthyFeaturedField(acf.featured) ||
+    isTruthyFeaturedField(acf.noi_bat) ||
+    isTruthyFeaturedField(acf.san_pham_noi_bat)
+  ) {
+    return true;
+  }
+
+  if (post.sticky === true || isTruthyFeaturedField(post.featured)) {
+    return true;
+  }
+
+  if (
+    Array.isArray(post.class_list) &&
+    post.class_list.some(
+      (cls) =>
+        cls === 'featured' ||
+        cls === 'sticky' ||
+        cls === 'product_visibility-featured' ||
+        cls === 'category-noi-bat' ||
+        cls === 'tag-noi-bat',
+    )
+  ) {
+    return true;
+  }
+
+  const termGroups = post._embedded?.['wp:term'];
+  if (Array.isArray(termGroups)) {
+    for (const group of termGroups) {
+      if (!Array.isArray(group)) continue;
+      for (const term of group) {
+        const slug = (term?.slug || '').toLowerCase();
+        const name = cleanHtmlEntities(term?.name || '').toLowerCase();
+        if (
+          slug === 'featured' ||
+          slug === 'noi-bat' ||
+          slug === 'san-pham-noi-bat' ||
+          slug.includes('noi-bat') ||
+          slug.includes('featured') ||
+          name.includes('nổi bật') ||
+          name.includes('noi bat') ||
+          name.includes('featured') ||
+          name.includes('精选')
+        ) {
+          return true;
+        }
+      }
+    }
+  }
+
+  return false;
+}
+
+/**
  * Chuyển đổi dữ liệu WordPress Post sang cấu trúc Product của Agrihub
  */
 export function mapWordPressPostToProduct(
@@ -1071,14 +1170,8 @@ export function mapWordPressPostToProduct(
     imageUrl = acf.product_image.url;
   }
 
-  // Lấy trạng thái sản phẩm nổi bật
-  const isFeatured =
-    acf.is_featured === true ||
-    acf.is_featured === '1' ||
-    acf.is_featured === 1 ||
-    acf.featured === true ||
-    acf.featured === '1' ||
-    acf.featured === 1;
+  // Lấy trạng thái sản phẩm nổi bật (ACF, WooCommerce Featured, Sticky hoặc Category/Tag Nổi bật)
+  const isFeatured = extractProductIsFeatured(post, acf);
 
   // Lấy danh mục mặc định ban đầu
   let defaultCategory = 'Nguyên liệu nông sản';
@@ -1098,8 +1191,21 @@ export function mapWordPressPostToProduct(
   let categoryName = defaultCategory;
   if (typeof acf.category === 'string' && acf.category.trim()) {
     categoryName = acf.category;
-  } else if (post._embedded?.['wp:term']?.[0]?.[0]?.name) {
-    categoryName = post._embedded['wp:term'][0][0].name;
+  } else if (post._embedded?.['wp:term']?.[0]?.length) {
+    const primaryTerms = post._embedded['wp:term'][0];
+    const nonFeaturedTerm = primaryTerms.find((t) => {
+      const slug = (t?.slug || '').toLowerCase();
+      const name = (t?.name || '').toLowerCase();
+      return (
+        !slug.includes('noi-bat') &&
+        !slug.includes('featured') &&
+        !name.includes('nổi bật') &&
+        !name.includes('noi bat') &&
+        !name.includes('featured')
+      );
+    });
+    categoryName =
+      (nonFeaturedTerm || primaryTerms[0])?.name || defaultCategory;
   }
 
   // Lấy link PDF TDS
@@ -1429,29 +1535,42 @@ export function mapWordPressPostToProduct(
 /**
  * Tùy chọn Fetch:
  * Ở môi trường DEV (npm run dev): cache = 'no-store' để cập nhật NGAY LẬP TỨC khi sửa trên WordPress local.
- * Ở môi trường PROD: revalidate 60 giây để đạt tốc độ tĩnh tối đa.
+ * Ở môi trường PROD: ISR revalidate 60 giây kết hợp tag để hỗ trợ xóa cache tức thời qua /api/revalidate.
  */
+export const WORDPRESS_REVALIDATE_SECONDS = 60;
+
 function getFetchOptions(
   tags: string[] = ['wordpress', 'products'],
 ): RequestInit {
   const isDev = process.env.NODE_ENV === 'development';
   const baseOptions: RequestInit = isDev
     ? { cache: 'no-store' }
-    : ({ next: { revalidate: 86400, tags } } as RequestInit);
+    : ({
+        next: { revalidate: WORDPRESS_REVALIDATE_SECONDS, tags },
+      } as RequestInit);
 
-  // Đặt timeout 1.8 giây cho local (tránh nghẽn khi chưa bật LocalWP) và 6 giây cho URL từ xa/tunnel
-  const timeoutMs = isLocalHostUrl(getApiBaseUrl()) ? 1800 : 6000;
+  // Đặt timeout 1.8 giây cho local (tránh nghẽn khi chưa bật LocalWP) và 8 giây cho URL từ xa/tunnel
+  const timeoutMs = isLocalHostUrl(getApiBaseUrl()) ? 1800 : 8000;
   return {
     ...baseOptions,
     signal: AbortSignal.timeout(timeoutMs),
   };
 }
 
+/**
+ * Giải mã JSON an toàn từ WordPress REST API (tự động loại bỏ ký tự ẩn UTF-8 BOM \uFEFF nếu PHP xuất dư)
+ */
+async function parseWordPressJson<T>(res: Response): Promise<T> {
+  const rawText = await res.text();
+  const cleanText = rawText.replace(/^\uFEFF/, '').trim();
+  return JSON.parse(cleanText) as T;
+}
+
 // In-memory cache for discovered working endpoints (prevents 404 waterfall requests)
 let cachedProductEndpoint: string | null = null;
 
 /**
- * Gọi API WordPress với cơ chế tự động thử nhiều endpoint (products, product, posts)
+ * Gọi API WordPress với cơ chế tự động thử nhiều endpoint (product, products, posts)
  */
 async function fetchFromEndpoints(
   pathSuffix: string,
@@ -1462,7 +1581,7 @@ async function fetchFromEndpoints(
   }
 
   const baseUrl = getApiBaseUrl();
-  const allEndpoints = ['products', 'product', 'posts'];
+  const allEndpoints = ['product', 'products', 'posts'];
   // If we already know which endpoint works, prioritize it first
   const endpoints = cachedProductEndpoint
     ? [
@@ -1474,14 +1593,19 @@ async function fetchFromEndpoints(
   for (const ep of endpoints) {
     try {
       const url = `${baseUrl}/${ep}${pathSuffix}`;
-      const res = await fetch(url, getFetchOptions());
+      const res = await fetch(url, getFetchOptions(['wordpress', 'products']));
       if (res.ok) {
         isHostOffline = false;
         cachedProductEndpoint = ep; // Cache the successful endpoint
         return res;
       }
+      // Chỉ thử tiếp endpoint kế tiếp nếu endpoint hiện tại không tồn tại (404)
+      if (res.status !== 404) {
+        break;
+      }
     } catch {
-      // Bỏ qua lỗi 404 hoặc mạng cho endpoint hiện tại
+      // Lỗi kết nối mạng hoặc timeout: dừng ngay để không nhân gấp 3 thời gian chờ hoặc rơi nhầm sang /posts
+      break;
     }
   }
 
@@ -1493,7 +1617,7 @@ async function fetchFromEndpoints(
 }
 
 /**
- * Lấy toàn bộ danh sách sản phẩm từ WordPress
+ * Lấy toàn bộ danh sách sản phẩm từ WordPress (hỗ trợ tự động phân trang khi > 100 sản phẩm)
  */
 export async function getProducts(lang: Locale = 'vi'): Promise<Product[]> {
   try {
@@ -1503,17 +1627,44 @@ export async function getProducts(lang: Locale = 'vi'): Promise<Product[]> {
       return getFallbackProducts(lang);
     }
 
-    const data = await res.json();
+    const firstPageData = await parseWordPressJson<WordPressPost[]>(res);
     if (process.env.NODE_ENV === 'development') {
       console.log(
-        `\x1b[32m✔ [WordPress API]\x1b[0m Kết nối thành công tới: ${getApiBaseUrl()} (Phản hồi: ${Array.isArray(data) ? data.length : 0} bài)`,
+        `\x1b[32m✔ [WordPress API]\x1b[0m Kết nối thành công tới: ${getApiBaseUrl()} (Phản hồi: ${Array.isArray(firstPageData) ? firstPageData.length : 0} bài)`,
       );
     }
-    if (!Array.isArray(data) || data.length === 0) {
+    if (!Array.isArray(firstPageData) || firstPageData.length === 0) {
       return getFallbackProducts(lang);
     }
 
-    const mapped = data.map((post: WordPressPost) =>
+    const allPosts: WordPressPost[] = [...firstPageData];
+    const totalPagesHeader = Number(res.headers.get('x-wp-totalpages') || '1');
+    const maxPages = Math.min(
+      Number.isFinite(totalPagesHeader) && totalPagesHeader > 1
+        ? totalPagesHeader
+        : 1,
+      5,
+    );
+
+    if (maxPages > 1) {
+      const pageRequests: Promise<WordPressPost[]>[] = [];
+      for (let page = 2; page <= maxPages; page++) {
+        pageRequests.push(
+          fetchFromEndpoints(`?_embed&per_page=100&page=${page}`)
+            .then((pageRes) =>
+              pageRes ? parseWordPressJson<WordPressPost[]>(pageRes) : [],
+            )
+            .then((items) => (Array.isArray(items) ? items : []))
+            .catch(() => []),
+        );
+      }
+      const extraPages = await Promise.all(pageRequests);
+      for (const items of extraPages) {
+        allPosts.push(...items);
+      }
+    }
+
+    const mapped = allPosts.map((post: WordPressPost) =>
       mapWordPressPostToProduct(post, lang),
     );
     const validProducts = mapped.filter((p) => p.slug !== 'hello-world');
@@ -1526,21 +1677,20 @@ export async function getProducts(lang: Locale = 'vi'): Promise<Product[]> {
 /**
  * Lấy danh sách sản phẩm nổi bật để hiển thị trên trang chủ
  * @param lang Ngôn ngữ hiển thị
- * @param limit Giới hạn số lượng (mặc định từ 6 đến 8 sản phẩm)
+ * @param limit Giới hạn số lượng tùy chọn (nếu không truyền sẽ hiển thị toàn bộ sản phẩm được đánh dấu nổi bật)
  */
 export async function getFeaturedProducts(
   lang: Locale = 'vi',
-  limit: number = 8,
+  limit?: number,
 ): Promise<Product[]> {
   const all = await getProducts(lang);
   const featured = all.filter((p) => p.isFeatured);
-  // Nếu có sản phẩm được tích chọn nổi bật (is_featured = true), lấy từ 6 đến tối đa limit (8 sản phẩm)
   if (featured.length > 0) {
-    return featured.slice(0, limit);
+    return typeof limit === 'number' ? featured.slice(0, limit) : featured;
   }
   // Nếu chưa có sản phẩm nào được đánh dấu nổi bật trên WordPress,
-  // mặc định lấy 6 sản phẩm đầu tiên để trang chủ luôn có dữ liệu đầy đủ
-  return all.slice(0, Math.min(all.length, 6));
+  // mặc định lấy tối đa 8 sản phẩm đầu tiên để trang chủ luôn có dữ liệu đầy đủ
+  return all.slice(0, Math.min(all.length, limit ?? 8));
 }
 
 /**
@@ -1556,7 +1706,7 @@ export async function getProductBySlug(
     );
 
     if (res) {
-      const data = await res.json();
+      const data = await parseWordPressJson<WordPressPost[]>(res);
       if (Array.isArray(data) && data.length > 0) {
         return mapWordPressPostToProduct(data[0], lang);
       }
@@ -2248,14 +2398,18 @@ async function fetchNewsFromEndpoints(
   for (const ep of endpoints) {
     try {
       const url = `${baseUrl}/${ep}${pathSuffix}`;
-      const res = await fetch(url, getFetchOptions());
+      const res = await fetch(url, getFetchOptions(['wordpress', 'news']));
       if (res.ok) {
         isNewsHostOffline = false;
         cachedNewsEndpoint = ep; // Cache the successful endpoint
         return res;
       }
+      if (res.status !== 404) {
+        break;
+      }
     } catch {
-      // Skip network errors and try next endpoint
+      // Lỗi kết nối mạng hoặc timeout: dừng ngay tránh nhân gấp 3 thời gian chờ
+      break;
     }
   }
 
@@ -2276,7 +2430,7 @@ export async function getNewsEvents(lang: string = 'vi'): Promise<NewsEvent[]> {
       return getFallbackNews(lang);
     }
 
-    const data = await res.json();
+    const data = await parseWordPressJson<WordPressPost[]>(res);
     if (!Array.isArray(data) || data.length === 0) {
       return getFallbackNews(lang);
     }
@@ -2304,7 +2458,7 @@ export async function getNewsEventBySlug(
     );
 
     if (res) {
-      const data = await res.json();
+      const data = await parseWordPressJson<WordPressPost[]>(res);
       if (Array.isArray(data) && data.length > 0) {
         return mapWordPressPostToNewsEvent(data[0], lang);
       }

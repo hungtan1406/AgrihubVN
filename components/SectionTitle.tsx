@@ -47,7 +47,7 @@ export default function SectionTitle({
         </div>
       )}
       <HeadingTag
-        className={`text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-balance leading-[1.2] ${
+        className={`text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-balance leading-[1.3] ${
           light ? 'text-white' : 'text-primary-850'
         }`}
       >

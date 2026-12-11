@@ -90,7 +90,7 @@ export const vi: Dictionary = {
       qualityBadge: 'Hồ Sơ Chất Lượng',
       qualityTitle: 'Hệ thống tiêu chuẩn an toàn & Chứng nhận quốc tế',
       qualitySubtitle:
-        'Kiểm soát khắt khe từng lô hàng, minh bạch COA và đầy đủ thủ tục hải quan xuất khẩu.',
+        'Kiểm soát khắt khe từng lô hàng, minh bạch và đầy đủ thủ tục hải quan xuất khẩu.',
       globalBadge: 'Thương Mại Toàn Cầu',
       globalTitle: 'Dấu chân xuất khẩu & Triển lãm quốc tế',
       globalSubtitle:

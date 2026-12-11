@@ -71,39 +71,6 @@ export default function HomeQualitySection({
             );
           })}
         </div>
-
-        {/* Mandatory Batch COA Verification Strip */}
-        <div className="mt-6 bg-surface-tint border border-surface-border rounded-xl p-5 sm:p-7">
-          <div className="text-xs sm:text-sm font-bold text-primary-850 mb-4 pb-3 border-b border-surface-border">
-            {ui.quality.coaTitle}
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm">
-            <div>
-              <strong className="block text-primary-850 font-semibold mb-1">
-                {ui.quality.coaPhysical}
-              </strong>
-              <p className="text-neutral-600 leading-relaxed">
-                {ui.quality.coaPhysicalDesc}
-              </p>
-            </div>
-            <div>
-              <strong className="block text-primary-850 font-semibold mb-1">
-                {ui.quality.coaMicro}
-              </strong>
-              <p className="text-neutral-600 leading-relaxed">
-                {ui.quality.coaMicroDesc}
-              </p>
-            </div>
-            <div>
-              <strong className="block text-primary-850 font-semibold mb-1">
-                {ui.quality.coaResidue}
-              </strong>
-              <p className="text-neutral-600 leading-relaxed">
-                {ui.quality.coaResidueDesc}
-              </p>
-            </div>
-          </div>
-        </div>
       </Container>
     </section>
   );

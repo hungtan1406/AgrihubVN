@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Locale, Dictionary, getFooterTranslations } from '@/lib/i18n';
 import Container from './Container';
 import Button from './Button';
+import logoFooter from '@/public/images/logo-footer.png';
 
 // [CẦN BỔ SUNG: Cập nhật đường dẫn Fanpage Facebook, Zalo OA và số WhatsApp chính thức của Agrihub]
 const SOCIAL_LINKS = {
@@ -28,20 +29,22 @@ export default function Footer({ lang, dict }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 sm:pb-10 border-b border-primary-800/70">
           {/* Column 1: Brand & Positioning */}
           <div className="space-y-3.5">
-            <Link
-              href={`/${lang}`}
-              className="inline-flex items-center shrink-0 hover:opacity-90 transition-opacity"
-              title="Agrihub Vietnam"
-            >
-              <Image
-                src="/images/logo-clean.png"
-                alt="Agrihub Vietnam"
-                width={84}
-                height={61}
-                className="h-12 w-auto object-contain brightness-105"
-              />
-            </Link>
-            <p className="text-sm text-primary-100/85 leading-relaxed">
+            <div className="flex justify-center">
+              <Link
+                href={`/${lang}`}
+                className="inline-flex items-center shrink-0 hover:opacity-90 transition-opacity"
+                title="Agrihub Vietnam"
+              >
+                <Image
+                  src={logoFooter}
+                  alt="Agrihub Vietnam"
+                  width={112}
+                  height={82}
+                  className="h-14 sm:h-16 w-auto object-contain"
+                />
+              </Link>
+            </div>
+            <p className="text-sm text-primary-100/85 leading-relaxed text-justify">
               {dict.footer.companyDescription}
             </p>
           </div>
@@ -127,11 +130,11 @@ export default function Footer({ lang, dict }: FooterProps) {
               {dict.footer.contactTitle}
             </h3>
             <div className="space-y-2.5 text-xs sm:text-sm text-primary-100/85">
-              <p className="leading-relaxed">
+              <p className="leading-relaxed text-justify">
                 <strong className="text-white">{f.lblHeadquarters}</strong>{' '}
                 {dict.footer.addressLabel.replace(/^[^:：]*[:：]\s*/, '')}
               </p>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed text-justify">
                 <strong className="text-white">{f.lblFactory}</strong>{' '}
                 {dict.footer.factoryLabel.replace(/^[^:：]*[:：]\s*/, '')}
               </p>

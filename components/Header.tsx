@@ -8,6 +8,7 @@ import { Locale, Dictionary } from '@/lib/i18n';
 import Container from './Container';
 import Button from './Button';
 import LanguageSelect from './LanguageSelect';
+import logoClean from '@/public/images/logo-clean.png';
 
 interface HeaderProps {
   lang: Locale;
@@ -41,7 +42,7 @@ export default function Header({ lang, dict }: HeaderProps) {
           title={dict.common.brandName}
         >
           <Image
-            src="/images/logo-clean.png"
+            src={logoClean}
             alt={dict.common.brandName}
             width={84}
             height={61}

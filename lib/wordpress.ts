@@ -98,7 +98,7 @@ export const FALLBACK_PRODUCTS_VI: Product[] = [
     mesh: 'Theo yêu cầu của quý đối tác',
     brix: 'Tiêu chuẩn tự nhiên',
     shelfLife: '12 - 24 tháng',
-    packaging: 'Túi PE, Thùng Carton, phuy 20kg',
+    packaging: 'Túi PE, Thùng Carton, phuy',
     storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
     moq: 'Linh hoạt',
     grade: 'INDUSTRIAL F&B',
@@ -380,7 +380,7 @@ export const FALLBACK_PRODUCTS_EN: Product[] = [
     mesh: "Customized upon partner's request",
     brix: 'Natural fruit standard',
     shelfLife: '12 - 24 months',
-    packaging: 'PE bag, Carton box, 20kg drum',
+    packaging: 'PE bag, Carton box, drum',
     storage: 'Store in cool dry place, avoid direct sunlight',
     moq: 'Flexible',
     grade: 'INDUSTRIAL F&B',
@@ -662,7 +662,7 @@ export const FALLBACK_PRODUCTS_ZH: Product[] = [
     mesh: '按客户需求定制',
     brix: '自然风味标准',
     shelfLife: '12 - 24 个月',
-    packaging: 'PE袋，瓦楞纸箱，20kg桶装',
+    packaging: 'PE袋，瓦楞纸箱，桶装',
     storage: '阴凉干燥处存放，避免阳光直射',
     moq: '灵活起订',
     grade: '工业级 F&B',
@@ -1487,10 +1487,10 @@ export function mapWordPressPostToProduct(
 
   const localizedPackaging =
     lang === 'vi'
-      ? 'Túi PE, Thùng Carton, phuy 20kg'
+      ? 'Túi PE, Thùng Carton, phuy'
       : lang === 'zh'
-        ? 'PE袋，瓦楞纸箱，20kg桶装'
-        : 'PE bag, Carton box, 20kg drum';
+        ? 'PE袋，瓦楞纸箱，桶装'
+        : 'PE bag, Carton box, drum';
 
   const rawStorage = cleanHtmlEntities(
     String(acf.storage || acf.storage_condition || ''),
@@ -1546,8 +1546,8 @@ function getFetchOptions(
   const baseOptions: RequestInit = isDev
     ? { cache: 'no-store' }
     : ({
-        next: { revalidate: WORDPRESS_REVALIDATE_SECONDS, tags },
-      } as RequestInit);
+      next: { revalidate: WORDPRESS_REVALIDATE_SECONDS, tags },
+    } as RequestInit);
 
   // Đặt timeout 1.8 giây cho local (tránh nghẽn khi chưa bật LocalWP) và 8 giây cho URL từ xa/tunnel
   const timeoutMs = isLocalHostUrl(getApiBaseUrl()) ? 1800 : 8000;
@@ -1585,9 +1585,9 @@ async function fetchFromEndpoints(
   // If we already know which endpoint works, prioritize it first
   const endpoints = cachedProductEndpoint
     ? [
-        cachedProductEndpoint,
-        ...allEndpoints.filter((ep) => ep !== cachedProductEndpoint),
-      ]
+      cachedProductEndpoint,
+      ...allEndpoints.filter((ep) => ep !== cachedProductEndpoint),
+    ]
     : allEndpoints;
 
   for (const ep of endpoints) {
@@ -2027,7 +2027,7 @@ function mapWordPressPostToNewsEvent(
     const candidateTerm =
       rawNewsTerm ||
       (categoryNames.length > 0 &&
-      !categoryNames[0].toLowerCase().includes('nổi bật')
+        !categoryNames[0].toLowerCase().includes('nổi bật')
         ? categoryNames[0]
         : '');
 
@@ -2390,9 +2390,9 @@ async function fetchNewsFromEndpoints(
   // If we already know which endpoint works, prioritize it first
   const endpoints = cachedNewsEndpoint
     ? [
-        cachedNewsEndpoint,
-        ...allEndpoints.filter((ep) => ep !== cachedNewsEndpoint),
-      ]
+      cachedNewsEndpoint,
+      ...allEndpoints.filter((ep) => ep !== cachedNewsEndpoint),
+    ]
     : allEndpoints;
 
   for (const ep of endpoints) {

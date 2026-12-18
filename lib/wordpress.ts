@@ -5,6 +5,7 @@
 
 import { Locale } from './i18n/types';
 import { localizeProductName, hasVietnameseChars } from './i18n/product-names';
+import { getCuratedNewsTranslation } from './i18n/news-translations';
 
 export interface Product {
   id: string | number;
@@ -34,9 +35,18 @@ export interface WordPressACF {
   english_name?: string;
   name_en?: string;
   title_en?: string;
+  excerpt_en?: string;
+  content_en?: string;
+  event_location_en?: string;
   chinese_name?: string;
   name_zh?: string;
   title_zh?: string;
+  excerpt_zh?: string;
+  content_zh?: string;
+  event_location_zh?: string;
+  event_date?: string;
+  event_location?: string;
+  external_url?: string;
   specs?: string;
   application?: string;
   applications?: string;
@@ -1000,6 +1010,23 @@ function rewriteLocalAssetUrlsInHtml(html?: string): string | undefined {
 }
 
 /**
+ * Chuẩn hóa HTML từ WordPress Editor (Classic / Gutenberg):
+ * - Viết lại URL ảnh local sang origin thực tế
+ * - Gỡ bỏ inline style gây giãn chữ, lệch căn lề hoặc vỡ chiều rộng (width cố định)
+ * - Gỡ thẻ <font> cũ và chuẩn hóa ký tự &nbsp; thừa
+ */
+export function sanitizeWordPressHtml(html?: string): string {
+  if (!html) return '';
+  const rewritten = rewriteLocalAssetUrlsInHtml(html) ?? html;
+  return rewritten
+    .replace(/\s+style\s*=\s*(?:"[^"]*"|'[^']*')/gi, '')
+    .replace(/<\/?font\b[^>]*>/gi, '')
+    .replace(/(?:&nbsp;|\u00A0)+/gi, ' ')
+    .replace(/<p>\s*<\/p>/gi, '')
+    .trim();
+}
+
+/**
  * Hàm giải mã ký tự HTML entities cơ bản từ tiêu đề/nội dung WordPress
  */
 export function cleanHtmlEntities(text: string): string {
@@ -1528,7 +1555,7 @@ export function mapWordPressPostToProduct(
     pdfUrl: rewriteLocalAssetUrl(pdfUrl),
     image: rewriteLocalAssetUrl(imageUrl),
     isFeatured,
-    content: rewriteLocalAssetUrlsInHtml(post.content?.rendered),
+    content: sanitizeWordPressHtml(post.content?.rendered) || undefined,
   };
 }
 
@@ -1751,6 +1778,8 @@ export interface NewsEvent {
   eventDate?: string; // acf.event_date
   eventLocation?: string; // acf.event_location
   externalUrl?: string; // acf.external_url
+  /** False when a Vietnamese-only CMS post has no manual EN/ZH translation */
+  isTranslatedForLocale?: boolean;
 }
 
 function normalizeForTextCompare(input: string): string {
@@ -1996,22 +2025,25 @@ function mapWordPressPostToNewsEvent(
     titleLower.includes('nổi bật');
 
   // 3. Chuẩn hóa tên nhãn danh mục (Category Badge):
-  // Nếu là sự kiện, hiển thị badge là "Sự kiện" thay vì nhãn chung chung "Nổi Bật"
-  // Nếu là tin tức, hiển thị badge là "Tin tức"
+  // Nếu là sự kiện, hiển thị badge đúng theo ngôn ngữ ("Sự kiện" / "Events" / "活动")
+  // Nếu là tin tức, hiển thị badge đúng theo ngôn ngữ ("Tin tức" / "News" / "新闻")
   let displayCategory = '';
   if (isEvent) {
-    const eventTerm = categoryNames.find((n) => {
-      const lower = n.toLowerCase();
-      return (
-        lower.includes('sự kiện') ||
-        lower.includes('event') ||
-        lower.includes('triển lãm') ||
-        lower.includes('活动')
-      );
-    });
-    displayCategory =
-      eventTerm ||
-      (lang === 'en' ? 'Events' : lang === 'zh' ? '活动' : 'Sự kiện');
+    if (lang === 'en') {
+      displayCategory = 'Events';
+    } else if (lang === 'zh') {
+      displayCategory = '活动';
+    } else {
+      const eventTerm = categoryNames.find((n) => {
+        const lower = n.toLowerCase();
+        return (
+          lower.includes('sự kiện') ||
+          lower.includes('event') ||
+          lower.includes('triển lãm')
+        );
+      });
+      displayCategory = eventTerm || 'Sự kiện';
+    }
   } else {
     const rawNewsTerm = categoryNames.find((n) => {
       const lower = n.toLowerCase();
@@ -2053,20 +2085,77 @@ function mapWordPressPostToNewsEvent(
     }
   }
 
-  const cleanTitle = normalizeNewsTitle(post.title?.rendered ?? '');
-  const cleanExcerpt = extractCleanNewsExcerpt(
+  const baseTitle = normalizeNewsTitle(post.title?.rendered ?? '');
+  const baseContent = sanitizeWordPressHtml(post.content?.rendered);
+  const baseExcerpt = extractCleanNewsExcerpt(
     post.excerpt?.rendered ?? '',
-    post.content?.rendered ?? '',
-    cleanTitle,
+    baseContent,
+    baseTitle,
   );
+
+  let finalTitle = baseTitle;
+  let finalExcerpt = baseExcerpt;
+  let finalContent = baseContent;
+  let finalEventDate = acf.event_date || undefined;
+  let finalEventLocation = acf.event_location || undefined;
+  let isTranslatedForLocale = true;
+
+  if (lang === 'en' || lang === 'zh') {
+    const acfTitle = (lang === 'en' ? acf.title_en : acf.title_zh)?.trim();
+    const acfExcerpt = (
+      lang === 'en' ? acf.excerpt_en : acf.excerpt_zh
+    )?.trim();
+    const acfContent = (
+      lang === 'en' ? acf.content_en : acf.content_zh
+    )?.trim();
+    const acfLocation = (
+      lang === 'en' ? acf.event_location_en : acf.event_location_zh
+    )?.trim();
+
+    if (acfTitle || acfContent) {
+      // Priority 1: Manual WordPress ACF translation fields
+      finalTitle = acfTitle ? normalizeNewsTitle(acfTitle) : baseTitle;
+      finalContent = acfContent
+        ? sanitizeWordPressHtml(acfContent)
+        : baseContent;
+      finalExcerpt = acfExcerpt
+        ? extractCleanNewsExcerpt(acfExcerpt, finalContent, finalTitle)
+        : extractCleanNewsExcerpt('', finalContent, finalTitle);
+      if (acfLocation) {
+        finalEventLocation = cleanHtmlEntities(acfLocation);
+      }
+      isTranslatedForLocale = true;
+    } else {
+      // Priority 2: Curated EN/ZH static translation map for live CMS posts
+      const curated = getCuratedNewsTranslation(post.slug, lang);
+      if (curated) {
+        finalTitle = curated.title;
+        finalExcerpt = curated.excerpt;
+        finalContent = sanitizeWordPressHtml(curated.content);
+        if (curated.category) {
+          displayCategory = curated.category;
+        }
+        if (!finalEventDate && curated.eventDate) {
+          finalEventDate = curated.eventDate;
+        }
+        if (!finalEventLocation && curated.eventLocation) {
+          finalEventLocation = curated.eventLocation;
+        }
+        isTranslatedForLocale = true;
+      } else {
+        // Priority 3: Check if CMS post itself is already written in target locale
+        isTranslatedForLocale = !hasVietnameseChars(baseTitle);
+      }
+    }
+  }
 
   return {
     id: post.id,
     slug: post.slug,
     lang,
-    title: cleanTitle,
-    excerpt: cleanExcerpt,
-    content: rewriteLocalAssetUrlsInHtml(post.content?.rendered) ?? '',
+    title: finalTitle,
+    excerpt: finalExcerpt,
+    content: finalContent,
     date: (post.date as string) ?? '',
     image,
     category: displayCategory,
@@ -2075,9 +2164,10 @@ function mapWordPressPostToNewsEvent(
     isEvent,
     isFeatured,
     tags,
-    eventDate: acf.event_date || undefined,
-    eventLocation: acf.event_location || undefined,
+    eventDate: finalEventDate,
+    eventLocation: finalEventLocation,
     externalUrl: acf.external_url || undefined,
+    isTranslatedForLocale,
   };
 }
 
@@ -2097,7 +2187,7 @@ export const FALLBACK_NEWS_VI: NewsEvent[] = [
     image: null,
     category: 'Sự kiện',
     tags: ['triển lãm', 'foodexpo', 'xuất khẩu', 'nổi bật'],
-    eventDate: '2025-11-19',
+    eventDate: '2025-11-19 – 2025-11-22',
     eventLocation: 'SECC, TP. Hồ Chí Minh',
   },
   {
@@ -2141,7 +2231,7 @@ export const FALLBACK_NEWS_VI: NewsEvent[] = [
     image: null,
     category: 'Sự kiện',
     tags: ['triển lãm', 'thaifex', 'hội chợ quốc tế', 'nổi bật'],
-    eventDate: '27/05/2025 – 31/05/2025',
+    eventDate: '2025-05-27 – 2025-05-31',
     eventLocation: 'IMPACT Muang Thong Thani, Bangkok, Thái Lan',
   },
   {
@@ -2157,7 +2247,7 @@ export const FALLBACK_NEWS_VI: NewsEvent[] = [
     image: null,
     category: 'Sự kiện',
     tags: ['triển lãm', 'gulfood', 'trung đông', 'halal', 'nổi bật'],
-    eventDate: '17/02/2026 – 21/02/2026',
+    eventDate: '2026-02-17 – 2026-02-21',
     eventLocation: 'Dubai World Trade Centre (DWTC), UAE',
   },
   {
@@ -2190,7 +2280,7 @@ export const FALLBACK_NEWS_EN: NewsEvent[] = [
     image: null,
     category: 'Events',
     tags: ['trade show', 'foodexpo', 'export', 'featured'],
-    eventDate: '2025-11-19',
+    eventDate: '2025-11-19 – 2025-11-22',
     eventLocation: 'SECC, Ho Chi Minh City',
   },
   {
@@ -2235,7 +2325,7 @@ export const FALLBACK_NEWS_EN: NewsEvent[] = [
     image: null,
     category: 'Events',
     tags: ['trade show', 'thaifex', 'export', 'featured'],
-    eventDate: 'May 27–31, 2025',
+    eventDate: '2025-05-27 – 2025-05-31',
     eventLocation: 'IMPACT Muang Thong Thani, Bangkok, Thailand',
   },
   {
@@ -2251,7 +2341,7 @@ export const FALLBACK_NEWS_EN: NewsEvent[] = [
     image: null,
     category: 'Events',
     tags: ['trade show', 'gulfood', 'export', 'halal', 'featured'],
-    eventDate: 'Feb 17–21, 2026',
+    eventDate: '2026-02-17 – 2026-02-21',
     eventLocation: 'Dubai World Trade Centre (DWTC), UAE',
   },
   {
@@ -2284,7 +2374,7 @@ export const FALLBACK_NEWS_ZH: NewsEvent[] = [
     image: null,
     category: '活动',
     tags: ['展会', '食品博览会', '出口', '精选'],
-    eventDate: '2025-11-19',
+    eventDate: '2025-11-19 – 2025-11-22',
     eventLocation: '胡志明市SECC',
   },
   {
@@ -2328,7 +2418,7 @@ export const FALLBACK_NEWS_ZH: NewsEvent[] = [
     image: null,
     category: '活动',
     tags: ['展会', 'thaifex', '出口', '精选'],
-    eventDate: '2025年5月27日-31日',
+    eventDate: '2025-05-27 – 2025-05-31',
     eventLocation: '泰国曼谷 IMPACT 展览中心',
   },
   {
@@ -2344,7 +2434,7 @@ export const FALLBACK_NEWS_ZH: NewsEvent[] = [
     image: null,
     category: '活动',
     tags: ['展会', 'gulfood', '清真', '出口', '精选'],
-    eventDate: '2026年2月17日-21日',
+    eventDate: '2026-02-17 – 2026-02-21',
     eventLocation: '阿联酋迪拜世界贸易中心（DWTC）',
   },
   {
@@ -2438,7 +2528,11 @@ export async function getNewsEvents(lang: string = 'vi'): Promise<NewsEvent[]> {
     const mapped = data.map((post: WordPressPost) =>
       mapWordPressPostToNewsEvent(post, lang),
     );
-    const valid = mapped.filter((n) => n.slug !== 'hello-world');
+    const valid = mapped.filter(
+      (n) =>
+        n.slug !== 'hello-world' &&
+        (lang === 'vi' || n.isTranslatedForLocale !== false),
+    );
     return valid.length > 0 ? valid : getFallbackNews(lang);
   } catch {
     return getFallbackNews(lang);

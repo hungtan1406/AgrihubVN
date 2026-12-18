@@ -8,6 +8,7 @@ import Container from '@/components/Container';
 import Button from '@/components/Button';
 import SectionTitle from '@/components/SectionTitle';
 import { ArrowUpRightIcon, TradeFairIcon } from '@/components/icons/B2bIcons';
+import { formatDate, formatEventDate } from '@/lib/date';
 import { getNewsEvents, NewsEvent } from '@/lib/wordpress';
 
 export const revalidate = 60;
@@ -32,24 +33,6 @@ export async function generateMetadata({
     title: dict.news.metaTitle,
     description: dict.news.metaDescription,
   });
-}
-
-function formatDate(dateStr: string, lang: string): string {
-  if (!dateStr) return '';
-  try {
-    const localeMap: Record<string, string> = {
-      vi: 'vi-VN',
-      en: 'en-US',
-      zh: 'zh-CN',
-    };
-    return new Date(dateStr).toLocaleDateString(localeMap[lang] ?? 'vi-VN', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-  } catch {
-    return dateStr;
-  }
 }
 
 function matchesFilter(post: NewsEvent, categoryParam?: string): boolean {
@@ -136,6 +119,7 @@ function NewsCard({
   dict: Dictionary;
 }) {
   const formattedDate = formatDate(post.date, lang);
+  const formattedEventDate = formatEventDate(post.eventDate, lang);
   const isEventCard = Boolean(post.isEvent || post.eventDate);
   const cleanReadMore = (dict.news.readMore || 'Đọc thêm').replace(/\s*→$/, '');
 
@@ -169,10 +153,10 @@ function NewsCard({
 
           {isEventCard && (post.eventDate || post.eventLocation) && (
             <div className="text-xs text-primary-850 mb-3 px-3 py-2 rounded-lg bg-surface-tint border border-surface-border space-y-0.5">
-              {post.eventDate && (
+              {formattedEventDate && (
                 <div className="flex items-center gap-1.5 font-bold tabular-nums">
                   <TradeFairIcon className="w-3.5 h-3.5 text-primary-leaf shrink-0" />
-                  <span>{post.eventDate}</span>
+                  <span>{formattedEventDate}</span>
                 </div>
               )}
               {post.eventLocation && (

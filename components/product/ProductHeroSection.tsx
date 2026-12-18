@@ -208,7 +208,7 @@ export default function ProductHeroSection({
               </Button>
 
               <Button
-                href={`/${currentLang}/contact?product=${slug}&type=consult`}
+                href={`/${currentLang}/contact?product=${slug}&type=consultation`}
                 variant="primary"
                 size="md"
               >

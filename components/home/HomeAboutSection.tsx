@@ -44,7 +44,7 @@ export default function HomeAboutSection({
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-[65ch] text-justify">
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-[65ch]">
               {ui.about.desc}
             </p>
 
@@ -68,7 +68,11 @@ export default function HomeAboutSection({
             </div>
 
             <div className="pt-1 flex flex-wrap items-center gap-3">
-              <Button href="#bao-gia" variant="primary" size="md">
+              <Button
+                href={`/${currentLang}?type=sample#bao-gia`}
+                variant="primary"
+                size="md"
+              >
                 <span>{ui.about.quoteBtn}</span>
               </Button>
               <Button

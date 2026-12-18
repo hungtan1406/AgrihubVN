@@ -2165,6 +2165,30 @@ export function resolveProductTechDetail(
   };
 }
 
+function extractConciseCompleteSentences(
+  text: string,
+  maxChars: number = 185,
+): string {
+  const cleaned = text.replace(/\s+/g, ' ').trim();
+  if (!cleaned) return '';
+
+  // Split into complete sentences (supports Latin and CJK sentence terminators)
+  const sentences =
+    cleaned.match(/[^.!?。！？]+(?:[.!?。！？]+|$)/g)?.map((s) => s.trim()).filter(Boolean) ??
+    [cleaned];
+
+  if (sentences.length === 0) return cleaned;
+
+  let result = sentences[0];
+  if (result.length < maxChars * 0.6 && sentences.length > 1) {
+    const combined = `${result} ${sentences[1]}`.trim();
+    if (combined.length <= maxChars) {
+      result = combined;
+    }
+  }
+  return result;
+}
+
 export function resolveProductCardDescription(
   slug: string,
   lang: Locale,
@@ -2178,7 +2202,7 @@ export function resolveProductCardDescription(
 ): string {
   const direct = getProductTechDetail(slug, lang);
   if (direct?.italicIntro) {
-    return direct.italicIntro;
+    return extractConciseCompleteSentences(direct.italicIntro);
   }
 
   if (info.contentHtml) {
@@ -2193,7 +2217,7 @@ export function resolveProductCardDescription(
         plain,
       );
     if (plain.length > 25 && (lang === 'vi' || !hasVi)) {
-      return plain;
+      return extractConciseCompleteSentences(plain);
     }
   }
 
@@ -2232,10 +2256,12 @@ export function resolveProductCardDescription(
     return `${info.name} được chế biến từ trái cây chín tuyển chọn bằng công nghệ sấy hiện đại, giữ nguyên màu sắc tự nhiên, cấu trúc giòn xốp và hương vị nguyên bản, không chất bảo quản.`;
   }
 
-  return resolveProductTechDetail(slug, lang, {
-    name: info.name,
-    category: info.category,
-    processingMethod: info.processingMethod,
-    categoryGroup: info.categoryGroup,
-  }).italicIntro;
+  return extractConciseCompleteSentences(
+    resolveProductTechDetail(slug, lang, {
+      name: info.name,
+      category: info.category,
+      processingMethod: info.processingMethod,
+      categoryGroup: info.categoryGroup,
+    }).italicIntro,
+  );
 }

@@ -1,5 +1,6 @@
 import React from 'react';
 import { SITE_URL } from '@/lib/seo';
+import { COMPANY_CONFIG } from '@/lib/config/company';
 
 export default function JsonLdOrganization() {
   const schema = {
@@ -24,7 +25,8 @@ export default function JsonLdOrganization() {
       {
         '@type': 'ContactPoint',
         contactType: 'sales',
-        email: 'sales@agrihub.vn',
+        email: COMPANY_CONFIG.email,
+        telephone: COMPANY_CONFIG.phoneDisplay,
         areaServed: ['VN', 'AE', 'BG', 'CN', 'KH'],
         availableLanguage: ['Vietnamese', 'English', 'Chinese'],
       },

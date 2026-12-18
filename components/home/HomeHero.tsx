@@ -54,7 +54,7 @@ export default function HomeHero({ currentLang, dict, ui }: HomeHeroProps) {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
             <Button
-              href="#bao-gia"
+              href={`/${currentLang}?type=quote#bao-gia`}
               variant="amber"
               size="lg"
               className="w-full sm:w-auto justify-center shadow-md hover:-translate-y-0.5 transition-all duration-150 motion-reduce:transform-none"
@@ -63,7 +63,7 @@ export default function HomeHero({ currentLang, dict, ui }: HomeHeroProps) {
             </Button>
 
             <Button
-              href="#bao-gia"
+              href={`/${currentLang}?type=sample#bao-gia`}
               variant="primary"
               size="lg"
               className="w-full sm:w-auto justify-center shadow-md hover:-translate-y-0.5 transition-all duration-150 motion-reduce:transform-none"

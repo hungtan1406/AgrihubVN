@@ -117,7 +117,7 @@ export default function ProductCard({
           </h3>
 
           {product.description && (
-            <p className="mt-2 text-xs sm:text-[13px] text-neutral-600 leading-relaxed line-clamp-2">
+            <p className="mt-2 text-xs sm:text-[13px] text-neutral-600 leading-relaxed">
               {product.description}
             </p>
           )}

@@ -4,6 +4,7 @@ import { Locale, getDictionary, isValidLocale, defaultLocale, locales } from '@/
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import DocumentLangSync from '@/components/DocumentLangSync';
+import FloatingContactButtons from '@/components/FloatingContactButtons';
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -43,6 +44,7 @@ export default async function LangLayout({ children, params }: LangLayoutProps) 
         <Header lang={currentLang} dict={dict} />
         <main className="flex-1">{children}</main>
         <Footer lang={currentLang} dict={dict} />
+        <FloatingContactButtons lang={currentLang} />
       </div>
     </>
   );

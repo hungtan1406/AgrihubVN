@@ -247,7 +247,26 @@ figcaption,
 .has-text-align-justify,
 [style*="text-align: justify"],
 [style*="text-align:justify"] {
-  text-align: justify !important;
+  text-align: left !important;
+}
+
+.article-content figure.wp-block-table,
+.prose figure.wp-block-table,
+figure.wp-block-table {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-content figure.wp-block-table table,
+.prose figure.wp-block-table table,
+figure.wp-block-table table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
 }
 
 .article-content::after,

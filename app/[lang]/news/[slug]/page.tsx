@@ -8,6 +8,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import Container from '@/components/Container';
 import Button from '@/components/Button';
 import { ArrowUpRightIcon, TradeFairIcon } from '@/components/icons/B2bIcons';
+import { formatDate, formatEventDate } from '@/lib/date';
 import { getAllNewsEventSlugs, getNewsEventBySlug } from '@/lib/wordpress';
 
 export const dynamicParams = true;
@@ -49,24 +50,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-function formatDate(dateStr: string, lang: string): string {
-  if (!dateStr) return '';
-  try {
-    const localeMap: Record<string, string> = {
-      vi: 'vi-VN',
-      en: 'en-US',
-      zh: 'zh-CN',
-    };
-    return new Date(dateStr).toLocaleDateString(localeMap[lang] ?? 'vi-VN', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
-  } catch {
-    return dateStr;
-  }
-}
-
 export default async function NewsDetailPage({ params }: PageProps) {
   const { lang, slug } = await params;
   const currentLang: Locale = isValidLocale(lang) ? lang : defaultLocale;
@@ -80,6 +63,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
   }
 
   const formattedDate = formatDate(post.date, currentLang);
+  const formattedEventDate = formatEventDate(post.eventDate, currentLang);
 
   return (
     <div className="py-8 sm:py-12 lg:py-14 bg-white">
@@ -137,11 +121,11 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
             {(post.eventDate || post.eventLocation) && (
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-primary-850 bg-surface-tint rounded-lg px-4 py-3.5 border border-surface-border mt-4">
-                {post.eventDate && (
+                {formattedEventDate && (
                   <span className="inline-flex items-center gap-2 tabular-nums">
                     <TradeFairIcon className="w-4 h-4 text-primary-leaf shrink-0" />
                     <strong>{dict.news.eventDateLabel}:</strong>
-                    <span>{post.eventDate}</span>
+                    <span>{formattedEventDate}</span>
                   </span>
                 )}
                 {post.eventLocation && (
@@ -166,6 +150,28 @@ export default async function NewsDetailPage({ params }: PageProps) {
               </div>
             )}
           </header>
+
+          {/* Untranslated Vietnamese-only post fallback notice */}
+          {currentLang !== 'vi' && post.isTranslatedForLocale === false && (
+            <div
+              role="note"
+              className="mb-8 p-4 sm:p-5 rounded-xl bg-surface-tint border border-primary-leaf/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <p className="text-xs sm:text-sm text-primary-900 leading-relaxed">
+                {currentLang === 'zh'
+                  ? '本文目前仅提供越南语原版内容，中文译文正在补充中。'
+                  : 'This article is currently published in Vietnamese only. An English translation is in progress.'}
+              </p>
+              <Button
+                href={`/vi/news/${post.slug}`}
+                variant="outline"
+                size="sm"
+                className="shrink-0"
+              >
+                {currentLang === 'zh' ? '查看越南语原文' : 'Read in Vietnamese'}
+              </Button>
+            </div>
+          )}
 
           {/* Editorial Article Body */}
           <article

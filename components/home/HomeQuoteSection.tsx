@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Container from '@/components/Container';
 import ContactForm from '@/components/ContactForm';
 import { SelectableProductItem } from '@/lib/sample-catalog';
@@ -60,11 +60,13 @@ export default function HomeQuoteSection({
           {/* Right Column: Structured RFQ & Sample Dispatch Form */}
           <div className="lg:col-span-7">
             <div className="bg-surface-tint/50 text-neutral-800 rounded-xl p-5 sm:p-8 border border-surface-border">
-              <ContactForm
-                dict={dict}
-                lang={currentLang}
-                catalogProducts={catalogProducts}
-              />
+              <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+                <ContactForm
+                  dict={dict}
+                  lang={currentLang}
+                  catalogProducts={catalogProducts}
+                />
+              </Suspense>
             </div>
           </div>
         </div>

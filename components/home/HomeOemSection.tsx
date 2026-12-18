@@ -68,7 +68,7 @@ export default function HomeOemSection({ dict, ui }: HomeOemSectionProps) {
 
           <div className="shrink-0 w-full md:w-auto">
             <Button
-              href="#bao-gia"
+              href="?type=oem#bao-gia"
               variant="amber"
               size="md"
               className="w-full md:w-auto"

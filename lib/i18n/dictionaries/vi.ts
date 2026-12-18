@@ -1,4 +1,5 @@
 import { Dictionary } from '../types';
+import { COMPANY_CONFIG } from '@/lib/config/company';
 
 export const vi: Dictionary = {
   common: {
@@ -41,10 +42,10 @@ export const vi: Dictionary = {
     productsTitle: 'Danh mục nguyên liệu',
     certificationsTitle: 'Chứng nhận & Xuất khẩu',
     contactTitle: 'Thông tin liên hệ B2B',
-    addressLabel: 'Trụ sở chính: 91 Đặng Dung, phường Tân Định, TP.Hồ Chí Minh',
-    factoryLabel: 'Nhà máy sản xuất: 91 Đặng Dung, Tân Định, Hồ Chí Minh, Việt Nam',
-    emailLabel: 'Email: infor@agrihub.vn',
-    hotlineLabel: 'Hotline / WhatsApp: +84 97 987 29 25',
+    addressLabel: `Trụ sở chính: ${COMPANY_CONFIG.addresses.vi.headquarters}`,
+    factoryLabel: `Nhà máy sản xuất: ${COMPANY_CONFIG.addresses.vi.factory}`,
+    emailLabel: `Email: ${COMPANY_CONFIG.email}`,
+    hotlineLabel: `Hotline / WhatsApp: ${COMPANY_CONFIG.phoneDisplay}`,
     rightsReserved: 'Bảo lưu mọi quyền.',
     disclaimer: 'Tuân thủ các điều kiện thương mại quốc tế Incoterms 2020.',
   },

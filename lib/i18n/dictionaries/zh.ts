@@ -1,4 +1,5 @@
 import { Dictionary } from '../types';
+import { COMPANY_CONFIG } from '@/lib/config/company';
 
 export const zh: Dictionary = {
   common: {
@@ -40,10 +41,10 @@ export const zh: Dictionary = {
     productsTitle: '核心原料',
     certificationsTitle: '认证与通关资质',
     contactTitle: 'B2B 商务咨询',
-    addressLabel: '总部地址：91 Dang Dung, Tan Dinh Ward, 胡志明市',
-    factoryLabel: '加工工厂：[待补充：加工厂地址]',
-    emailLabel: '商务邮箱：[待补充：sales@agrihub.vn]',
-    hotlineLabel: '直通热线 / WhatsApp：[待补充：联系电话]',
+    addressLabel: `总部地址：${COMPANY_CONFIG.addresses.zh.headquarters}`,
+    factoryLabel: `加工工厂：${COMPANY_CONFIG.addresses.zh.factory}`,
+    emailLabel: `商务邮箱：${COMPANY_CONFIG.email}`,
+    hotlineLabel: `直通热线 / WhatsApp：${COMPANY_CONFIG.phoneDisplay}`,
     rightsReserved: '版权所有。',
     disclaimer: '严格遵循国际贸易术语 Incoterms 2020 履约。',
   },

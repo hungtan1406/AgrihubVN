@@ -1,9 +1,15 @@
 import { MetadataRoute } from 'next';
-import { locales } from '@/lib/i18n';
+import { locales, Locale } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/seo';
-import { getAllProductSlugs, getAllNewsEventSlugs } from '@/lib/wordpress';
+import { getAllProductSlugs, getNewsEvents } from '@/lib/wordpress';
 
 export const revalidate = 60;
+
+const HREFLANG_MAP: Record<Locale, string> = {
+  vi: 'vi',
+  en: 'en',
+  zh: 'zh-CN',
+};
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
@@ -14,9 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/contact', priority: 0.9, changeFrequency: 'monthly' as const },
   ];
 
-  const [productSlugs, newsSlugs] = await Promise.all([
+  const [productSlugs, newsVi, newsEn, newsZh] = await Promise.all([
     getAllProductSlugs(),
-    getAllNewsEventSlugs(),
+    getNewsEvents('vi'),
+    getNewsEvents('en'),
+    getNewsEvents('zh'),
   ]);
 
   const productRoutes = productSlugs.map((slug) => ({
@@ -25,16 +33,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'monthly' as const,
   }));
 
-  const newsRoutes = newsSlugs.map((slug) => ({
-    path: `/news/${slug}`,
-    priority: 0.7,
-    changeFrequency: 'monthly' as const,
-  }));
-
-  const routes = [...staticRoutes, ...productRoutes, ...newsRoutes];
+  const sharedRoutes = [...staticRoutes, ...productRoutes];
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
-  routes.forEach((route) => {
+  sharedRoutes.forEach((route) => {
     locales.forEach((lang) => {
       sitemapEntries.push({
         url: `${SITE_URL}/${lang}${route.path}`,
@@ -48,6 +50,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             'zh-CN': `${SITE_URL}/zh${route.path}`,
           },
         },
+      });
+    });
+  });
+
+  // Per-locale news URLs (only emit translated/valid articles for each locale)
+  const newsByLocale: Record<Locale, Set<string>> = {
+    vi: new Set(newsVi.map((n) => n.slug)),
+    en: new Set(newsEn.map((n) => n.slug)),
+    zh: new Set(newsZh.map((n) => n.slug)),
+  };
+
+  locales.forEach((lang) => {
+    newsByLocale[lang].forEach((slug) => {
+      const languages: Record<string, string> = {};
+      locales.forEach((altLang) => {
+        if (newsByLocale[altLang].has(slug)) {
+          languages[HREFLANG_MAP[altLang]] =
+            `${SITE_URL}/${altLang}/news/${slug}`;
+        }
+      });
+
+      sitemapEntries.push({
+        url: `${SITE_URL}/${lang}/news/${slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+        alternates: { languages },
       });
     });
   });

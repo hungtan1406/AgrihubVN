@@ -6,30 +6,13 @@ import Button from '@/components/Button';
 import SectionTitle from '@/components/SectionTitle';
 import { ArrowUpRightIcon, TradeFairIcon } from '@/components/icons/B2bIcons';
 import { Locale, Dictionary } from '@/lib/i18n';
+import { formatDate, formatEventDate } from '@/lib/date';
 import { NewsEvent } from '@/lib/wordpress';
 
 interface HomeEventsSectionProps {
   currentLang: Locale;
   dict: Dictionary;
   featuredEvents?: NewsEvent[];
-}
-
-function formatDate(dateStr: string, lang: string): string {
-  if (!dateStr) return '';
-  try {
-    const localeMap: Record<string, string> = {
-      vi: 'vi-VN',
-      en: 'en-US',
-      zh: 'zh-CN',
-    };
-    return new Date(dateStr).toLocaleDateString(localeMap[lang] ?? 'vi-VN', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-  } catch {
-    return dateStr;
-  }
 }
 
 export default function HomeEventsSection({
@@ -69,12 +52,7 @@ export default function HomeEventsSection({
             ? '国际展会'
             : 'Triển lãm',
       tags: ['triển lãm', 'foodexpo', 'nổi bật'],
-      eventDate:
-        currentLang === 'en'
-          ? 'Nov 19–22, 2025'
-          : currentLang === 'zh'
-            ? '2025年11月19-22日'
-            : '19/11/2025 – 22/11/2025',
+      eventDate: '2025-11-19 – 2025-11-22',
       eventLocation:
         currentLang === 'en'
           ? 'SECC, Ho Chi Minh City'
@@ -113,12 +91,7 @@ export default function HomeEventsSection({
             ? '国际展会'
             : 'Triển lãm',
       tags: ['triển lãm', 'thaifex', 'nổi bật'],
-      eventDate:
-        currentLang === 'en'
-          ? 'May 27–31, 2025'
-          : currentLang === 'zh'
-            ? '2025年5月27-31日'
-            : '27/05/2025 – 31/05/2025',
+      eventDate: '2025-05-27 – 2025-05-31',
       eventLocation:
         currentLang === 'en'
           ? 'IMPACT Challenger, Bangkok, Thailand'
@@ -157,12 +130,7 @@ export default function HomeEventsSection({
             ? '国际展会'
             : 'Triển lãm',
       tags: ['triển lãm', 'gulfood', 'nổi bật'],
-      eventDate:
-        currentLang === 'en'
-          ? 'Feb 17–21, 2026'
-          : currentLang === 'zh'
-            ? '2026年2月17日-21日'
-            : '17/02/2026 – 21/02/2026',
+      eventDate: '2026-02-17 – 2026-02-21',
       eventLocation:
         currentLang === 'en'
           ? 'Dubai World Trade Centre (DWTC), UAE'
@@ -219,7 +187,8 @@ export default function HomeEventsSection({
         <div className="bg-white border border-surface-border rounded-xl divide-y divide-surface-border overflow-hidden">
           {displayEvents.map((post) => {
             const formattedDate = formatDate(post.date, currentLang);
-            const scheduleText = post.eventDate || formattedDate;
+            const scheduleText =
+              formatEventDate(post.eventDate, currentLang) || formattedDate;
 
             return (
               <Link

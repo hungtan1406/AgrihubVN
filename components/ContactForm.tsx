@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useId, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   Dictionary,
   Locale,
@@ -31,12 +32,14 @@ function resolveInitialPurpose(initialType?: string): string {
       return 'sample';
     case 'oem':
       return 'oem';
+    case 'consult':
+    case 'consultation':
+      return 'consultation';
     case 'export':
       return 'export';
     case 'distributor':
       return 'distributor';
     case 'quote':
-    case 'consult':
     default:
       return 'quote';
   }
@@ -78,12 +81,17 @@ export default function ContactForm({
   catalogProducts = [],
 }: ContactFormProps) {
   const baseId = useId();
+  const searchParams = useSearchParams();
   const t = getFormTranslations(lang);
   const s = getSampleModalTranslations(lang);
 
+  const effectiveType = initialType || searchParams?.get('type') || undefined;
+  const effectiveProduct =
+    initialProduct || searchParams?.get('product') || undefined;
+
   const initialSelected = useMemo(
-    () => resolveInitialProducts(initialProduct, catalogProducts),
-    [initialProduct, catalogProducts],
+    () => resolveInitialProducts(effectiveProduct, catalogProducts),
+    [effectiveProduct, catalogProducts],
   );
 
   const [selectedProducts, setSelectedProducts] =
@@ -92,15 +100,10 @@ export default function ContactForm({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showB2bSpecs, setShowB2bSpecs] = useState(
-    Boolean(
-      initialProduct ||
-        initialType === 'quote' ||
-        initialType === 'sample' ||
-        initialType === 'export',
-    ),
+    Boolean(effectiveProduct || effectiveType === 'export'),
   );
 
-  const initialPurpose = resolveInitialPurpose(initialType);
+  const initialPurpose = resolveInitialPurpose(effectiveType);
   const initialCategory =
     initialSelected.length > 0
       ? mapSampleCategoryToFormCategory(initialSelected.map((p) => p.category))
@@ -124,17 +127,25 @@ export default function ContactForm({
   });
 
   useEffect(() => {
+    if (effectiveType) {
+      setFormData((prev) => ({
+        ...prev,
+        purpose: resolveInitialPurpose(effectiveType),
+      }));
+    }
+  }, [effectiveType]);
+
+  useEffect(() => {
     setSelectedProducts(initialSelected);
     if (initialSelected.length > 0) {
       setFormData((prev) => ({
         ...prev,
-        purpose: resolveInitialPurpose(initialType),
         category: mapSampleCategoryToFormCategory(
           initialSelected.map((p) => p.category),
         ),
       }));
     }
-  }, [initialSelected, initialType]);
+  }, [initialSelected]);
 
   const isSample = formData.purpose === 'sample';
 
@@ -142,9 +153,17 @@ export default function ContactForm({
     quote: t.purposeQuote,
     sample: t.purposeSample,
     oem: t.purposeOem,
+    consultation: t.purposeConsultation,
     export: t.purposeExport,
     distributor: t.purposeDistributor,
   };
+
+  const intentButtons = [
+    { value: 'quote', label: t.intentTabs.quote },
+    { value: 'sample', label: t.intentTabs.sample },
+    { value: 'oem', label: t.intentTabs.oem },
+    { value: 'consultation', label: t.intentTabs.consultation },
+  ] as const;
 
   const categoryLabels: Record<string, string> = {
     'fruit-powder': t.catPowder,
@@ -219,7 +238,9 @@ export default function ContactForm({
       selectedProducts.length > 0
         ? formatSelectedProductsSummary(selectedProducts, lang)
         : '',
-      initialType === 'consult' ? '[Request Type: Technical Consultation]' : '',
+      formData.purpose === 'consultation'
+        ? '[Request Type: Technical Consultation]'
+        : '',
       isSample ? `[Sample Weight: ${formData.sampleWeight}]` : '',
       isSample && formData.carrierAccount
         ? `[Courier Account (DHL/FedEx): ${formData.carrierAccount}]`
@@ -358,6 +379,34 @@ export default function ContactForm({
         </div>
       )}
 
+      {/* Quick Intent Selector Tabs (Quote / Sample / OEM / Consultation) */}
+      <div
+        role="group"
+        aria-label={t.intentGroupLabel}
+        className="grid grid-cols-2 sm:grid-cols-4 gap-2"
+      >
+        {intentButtons.map((tab) => {
+          const isActive = formData.purpose === tab.value;
+          return (
+            <button
+              key={tab.value}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() =>
+                setFormData((prev) => ({ ...prev, purpose: tab.value }))
+              }
+              className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf/40 ${
+                isActive
+                  ? 'bg-primary-900 text-white border-primary-900 shadow-sm'
+                  : 'bg-white text-primary-850 border-surface-border hover:border-primary-leaf/50 hover:bg-primary-50/50'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Row 1: Name & Company */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -459,6 +508,7 @@ export default function ContactForm({
             <option value="quote">{t.purposeQuote}</option>
             <option value="sample">{t.purposeSample}</option>
             <option value="oem">{t.purposeOem}</option>
+            <option value="consultation">{t.purposeConsultation}</option>
             <option value="export">{t.purposeExport}</option>
             <option value="distributor">{t.purposeDistributor}</option>
           </select>
@@ -487,7 +537,55 @@ export default function ContactForm({
         </div>
       </div>
 
-      {/* Row 3.5: Selected Ingredients Card(s) & Quick Catalog Selector */}
+      {/* Row 3.5: Core Volume / Sample Weight (Always Visible) */}
+      <div>
+        {isSample ? (
+          <div>
+            <label
+              htmlFor={`${baseId}-sampleWeight`}
+              className="block text-xs font-bold text-primary-850 mb-1"
+            >
+              {s.sampleWeightLabel}
+            </label>
+            <select
+              id={`${baseId}-sampleWeight`}
+              name="sampleWeight"
+              value={formData.sampleWeight}
+              onChange={handleChange}
+              className="w-full min-h-[42px] px-3.5 py-2 text-xs sm:text-sm bg-white rounded-xl border border-surface-border text-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf"
+            >
+              <option value="100g">{s.weight100g}</option>
+              <option value="500g">{s.weight500g}</option>
+              <option value="1kg-2kg">{s.weight1kg}</option>
+              <option value="custom">{s.weightCustom}</option>
+            </select>
+          </div>
+        ) : (
+          <div>
+            <label
+              htmlFor={`${baseId}-volume`}
+              className="block text-xs font-bold text-primary-850 mb-1"
+            >
+              {t.volumeLabel}
+            </label>
+            <select
+              id={`${baseId}-volume`}
+              name="volume"
+              value={formData.volume}
+              onChange={handleChange}
+              className="w-full min-h-[42px] px-3.5 py-2 text-xs sm:text-sm bg-white rounded-xl border border-surface-border text-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30 focus:border-primary-leaf"
+            >
+              <option value="">{s.selectVolumePlaceholder}</option>
+              <option value="trial">{t.volumeTrial}</option>
+              <option value="pallet">{t.volumePallet}</option>
+              <option value="fcl">{t.volumeFcl}</option>
+              <option value="contract">{t.volumeContract}</option>
+            </select>
+          </div>
+        )}
+      </div>
+
+      {/* Row 3.8: Selected Ingredients Card(s) & Quick Catalog Selector */}
       {(catalogProducts.length > 0 || selectedProducts.length > 0) && (
         <SampleProductPicker
           lang={lang}
@@ -500,7 +598,7 @@ export default function ContactForm({
         />
       )}
 
-      {/* Row 4: Expandable Industrial B2B Specification & Sample Fields (No confidential documents) */}
+      {/* Row 4: Expandable Optional Logistics & Export Specifications */}
       <div className="rounded-2xl border border-surface-border bg-surface-tint/80 p-4">
         <button
           type="button"
@@ -538,74 +636,29 @@ export default function ContactForm({
         {showB2bSpecs && (
           <div className="mt-4 pt-3.5 border-t border-surface-border space-y-3.5">
             {isSample ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label
-                    htmlFor={`${baseId}-sampleWeight`}
-                    className="block text-[11px] font-semibold text-neutral-700 mb-1"
-                  >
-                    {s.sampleWeightLabel}
-                  </label>
-                  <select
-                    id={`${baseId}-sampleWeight`}
-                    name="sampleWeight"
-                    value={formData.sampleWeight}
-                    onChange={handleChange}
-                    className="w-full min-h-[38px] px-3 py-2 text-xs bg-white rounded-xl border border-surface-border text-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30"
-                  >
-                    <option value="100g">{s.weight100g}</option>
-                    <option value="500g">{s.weight500g}</option>
-                    <option value="1kg-2kg">{s.weight1kg}</option>
-                    <option value="custom">{s.weightCustom}</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor={`${baseId}-carrierAccount`}
-                    className="block text-[11px] font-semibold text-neutral-700 mb-1"
-                  >
-                    {s.courierLabel}
-                  </label>
-                  <input
-                    id={`${baseId}-carrierAccount`}
-                    type="text"
-                    name="carrierAccount"
-                    value={formData.carrierAccount}
-                    onChange={handleChange}
-                    placeholder={s.courierPlaceholder}
-                    className="w-full min-h-[38px] px-3 py-2 text-xs bg-white rounded-xl border border-surface-border text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30"
-                  />
-                  <span className="text-[10px] text-neutral-500 mt-0.5 block">
-                    {s.courierHint}
-                  </span>
-                </div>
+              <div>
+                <label
+                  htmlFor={`${baseId}-carrierAccount`}
+                  className="block text-[11px] font-semibold text-neutral-700 mb-1"
+                >
+                  {s.courierLabel}
+                </label>
+                <input
+                  id={`${baseId}-carrierAccount`}
+                  type="text"
+                  name="carrierAccount"
+                  value={formData.carrierAccount}
+                  onChange={handleChange}
+                  placeholder={s.courierPlaceholder}
+                  className="w-full min-h-[38px] px-3 py-2 text-xs bg-white rounded-xl border border-surface-border text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30"
+                />
+                <span className="text-[10px] text-neutral-500 mt-0.5 block">
+                  {s.courierHint}
+                </span>
               </div>
             ) : (
               <div className="space-y-3.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label
-                      htmlFor={`${baseId}-volume`}
-                      className="block text-[11px] font-semibold text-neutral-700 mb-1"
-                    >
-                      {t.volumeLabel}
-                    </label>
-                    <select
-                      id={`${baseId}-volume`}
-                      name="volume"
-                      value={formData.volume}
-                      onChange={handleChange}
-                      className="w-full min-h-[38px] px-3 py-2 text-xs bg-white rounded-xl border border-surface-border text-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30"
-                    >
-                      <option value="">{s.selectVolumePlaceholder}</option>
-                      <option value="trial">{t.volumeTrial}</option>
-                      <option value="pallet">{t.volumePallet}</option>
-                      <option value="fcl">{t.volumeFcl}</option>
-                      <option value="contract">{t.volumeContract}</option>
-                    </select>
-                  </div>
-
                   <div>
                     <label
                       htmlFor={`${baseId}-packaging`}
@@ -627,9 +680,7 @@ export default function ContactForm({
                       <option value="custom">{t.packagingCustom}</option>
                     </select>
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label
                       htmlFor={`${baseId}-incoterm`}
@@ -650,24 +701,24 @@ export default function ContactForm({
                       <option value="exw">{t.incotermExw}</option>
                     </select>
                   </div>
+                </div>
 
-                  <div>
-                    <label
-                      htmlFor={`${baseId}-destination`}
-                      className="block text-[11px] font-semibold text-neutral-700 mb-1"
-                    >
-                      {t.destinationLabel}
-                    </label>
-                    <input
-                      id={`${baseId}-destination`}
-                      type="text"
-                      name="destination"
-                      value={formData.destination}
-                      onChange={handleChange}
-                      placeholder={t.destinationPlaceholder}
-                      className="w-full min-h-[38px] px-3 py-2 text-xs bg-white rounded-xl border border-surface-border text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30"
-                    />
-                  </div>
+                <div>
+                  <label
+                    htmlFor={`${baseId}-destination`}
+                    className="block text-[11px] font-semibold text-neutral-700 mb-1"
+                  >
+                    {t.destinationLabel}
+                  </label>
+                  <input
+                    id={`${baseId}-destination`}
+                    type="text"
+                    name="destination"
+                    value={formData.destination}
+                    onChange={handleChange}
+                    placeholder={t.destinationPlaceholder}
+                    className="w-full min-h-[38px] px-3 py-2 text-xs bg-white rounded-xl border border-surface-border text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-leaf/30"
+                  />
                 </div>
               </div>
             )}

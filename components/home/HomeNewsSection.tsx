@@ -6,6 +6,7 @@ import SectionTitle from '@/components/SectionTitle';
 import NewsCoverImage from '@/components/home/NewsCoverImage';
 import { ArrowUpRightIcon } from '@/components/icons/B2bIcons';
 import { Locale, Dictionary } from '@/lib/i18n';
+import { formatDate } from '@/lib/date';
 import {
   NewsEvent,
   normalizeNewsTitle,
@@ -16,24 +17,6 @@ interface HomeNewsSectionProps {
   currentLang: Locale;
   dict: Dictionary;
   featuredNews?: NewsEvent[];
-}
-
-function formatDate(dateStr: string, lang: string): string {
-  if (!dateStr) return '';
-  try {
-    const localeMap: Record<string, string> = {
-      vi: 'vi-VN',
-      en: 'en-US',
-      zh: 'zh-CN',
-    };
-    return new Date(dateStr).toLocaleDateString(localeMap[lang] ?? 'vi-VN', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    });
-  } catch {
-    return dateStr;
-  }
 }
 
 export default function HomeNewsSection({

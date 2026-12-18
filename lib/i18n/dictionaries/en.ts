@@ -1,4 +1,5 @@
 import { Dictionary } from '../types';
+import { COMPANY_CONFIG } from '@/lib/config/company';
 
 export const en: Dictionary = {
   common: {
@@ -41,10 +42,10 @@ export const en: Dictionary = {
     productsTitle: 'Core Ingredients',
     certificationsTitle: 'Certificates & Export',
     contactTitle: 'B2B Inquiries',
-    addressLabel: 'Headquarters: 91 Dang Dung, Tan Dinh Ward, Ho Chi Minh City',
-    factoryLabel: 'Processing Facility: [DATA PENDING: Plant address]',
-    emailLabel: 'Email: [DATA PENDING: sales@agrihub.vn]',
-    hotlineLabel: 'Direct Line / WhatsApp: [DATA PENDING: Phone number]',
+    addressLabel: `Headquarters: ${COMPANY_CONFIG.addresses.en.headquarters}`,
+    factoryLabel: `Processing Facility: ${COMPANY_CONFIG.addresses.en.factory}`,
+    emailLabel: `Email: ${COMPANY_CONFIG.email}`,
+    hotlineLabel: `Direct Line / WhatsApp: ${COMPANY_CONFIG.phoneDisplay}`,
     rightsReserved: 'All rights reserved.',
     disclaimer:
       'Operating strictly under Incoterms 2020 international trade rules.',

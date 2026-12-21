@@ -48,7 +48,7 @@ export default function ProductCard({
   tdsHref,
   hideTds = false,
   labels = {
-    viewTds: 'Xem TDS Spec',
+    viewTds: 'Xem chi tiết',
     sampleBtn: 'Xin mẫu test',
   },
   sampleHref,
@@ -124,17 +124,19 @@ export default function ProductCard({
         </div>
 
         <div
-          className={`pt-3.5 border-t border-surface-border/80 flex items-center ${
+          className={`pt-3.5 border-t border-surface-border/80 flex flex-wrap items-center ${
             hideTds ? 'justify-end' : 'justify-between'
           } gap-2 mt-auto`}
         >
           {!hideTds ? (
             <>
-              <Link
+              <Button
                 href={detailLink}
-                className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] pr-2 rounded-md text-xs sm:text-sm font-semibold text-primary-850 hover:text-primary-leaf transition-colors group/tds focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf"
+                variant="pill"
+                size="sm"
+                className="shrink-0 min-h-[44px] sm:min-h-[40px] whitespace-nowrap group/tds"
               >
-                <span>{labels.viewTds || 'Xem TDS Spec'}</span>
+                <span>{labels.viewTds || 'Xem chi tiết'}</span>
                 <svg
                   className="w-3.5 h-3.5 text-primary-leaf transition-transform duration-150 group-hover/tds:translate-x-0.5 shrink-0"
                   fill="none"
@@ -149,7 +151,7 @@ export default function ProductCard({
                     d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
                   />
                 </svg>
-              </Link>
+              </Button>
 
               {onRequestSample ? (
                 <Button
@@ -157,7 +159,7 @@ export default function ProductCard({
                   onClick={() => onRequestSample(product)}
                   variant="outline"
                   size="sm"
-                  className="shrink-0 min-h-[44px] sm:min-h-[40px] cursor-pointer"
+                  className="shrink-0 min-h-[44px] sm:min-h-[40px] whitespace-nowrap cursor-pointer"
                 >
                   <span>{labels.sampleBtn || 'Xin mẫu test'}</span>
                 </Button>
@@ -166,7 +168,7 @@ export default function ProductCard({
                   href={resolvedSampleHref}
                   variant="outline"
                   size="sm"
-                  className="shrink-0 min-h-[44px] sm:min-h-[40px]"
+                  className="shrink-0 min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
                 >
                   <span>{labels.sampleBtn || 'Xin mẫu test'}</span>
                 </Button>

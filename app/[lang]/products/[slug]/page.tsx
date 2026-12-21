@@ -135,7 +135,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     <div className="py-8 sm:py-12 bg-white">
       <Container>
         {/* Navigation Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="pb-6 mb-8 border-b border-surface-border">
+        <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex items-center gap-2 text-xs sm:text-sm text-neutral-600 flex-wrap">
             <li>
               <Link href={`/${currentLang}`} className="hover:text-primary-leaf transition-colors">

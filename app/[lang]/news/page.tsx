@@ -224,7 +224,7 @@ export default async function NewsPage({ params, searchParams }: PageProps) {
         />
 
         {/* Category Filter Bar */}
-        <div className="flex flex-wrap gap-2 pb-6 mb-8 border-b border-surface-border">
+        <div className="flex flex-wrap gap-2 mb-8">
           {filterPills.map((pill) => {
             const isActive =
               pill.value === undefined

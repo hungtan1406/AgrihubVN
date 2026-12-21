@@ -70,7 +70,7 @@ export default function SectionTitle({
   if (action) {
     return (
       <div
-        className={`mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-surface-border ${className}`}
+        className={`mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 ${className}`}
       >
         {textBlock}
         <div className="shrink-0 self-start md:self-auto">{action}</div>

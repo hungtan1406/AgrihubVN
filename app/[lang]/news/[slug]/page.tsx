@@ -70,7 +70,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
       <Container>
         <div className="max-w-3xl mx-auto">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="pb-6 mb-8 border-b border-surface-border">
+          <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="text-xs sm:text-sm text-neutral-600 flex items-center gap-2 flex-wrap">
               <li>
                 <Link

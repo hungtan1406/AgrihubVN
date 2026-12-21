@@ -57,7 +57,7 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
   return (
     <div className="py-10 sm:py-14 bg-white">
       <Container>
-        <div className="pb-6 mb-8 border-b border-surface-border">
+        <div className="mb-8">
           <SectionTitle
             as="h1"
             badge={

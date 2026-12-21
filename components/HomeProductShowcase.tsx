@@ -108,18 +108,6 @@ export default function HomeProductShowcase({
         badge={dict.pages.home.ingredientsBadge}
         title={dict.pages.home.ingredientsTitle}
         subtitle={dict.pages.home.ingredientsSubtitle}
-        action={
-          <Button
-            href={catalogHref}
-            variant="outline"
-            size="md"
-            className="hidden md:inline-flex"
-          >
-            <span>
-              {dict.pages.home.viewAllProducts || dict.common.viewDetails}
-            </span>
-          </Button>
-        }
       />
 
       <div className="w-full overflow-x-auto no-scrollbar pb-2 mb-7">
@@ -169,16 +157,30 @@ export default function HomeProductShowcase({
         ))}
       </div>
 
-      <div className="mt-8 md:hidden">
+      <div className="mt-9 sm:mt-10 flex justify-center">
         <Button
           href={catalogHref}
           variant="primary"
           size="md"
-          fullWidth
+          className="w-full sm:w-auto min-w-[220px]"
         >
           <span>
             {dict.pages.home.viewAllProducts || dict.common.viewDetails}
           </span>
+          <svg
+            className="w-4 h-4 shrink-0"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+            />
+          </svg>
         </Button>
       </div>
 

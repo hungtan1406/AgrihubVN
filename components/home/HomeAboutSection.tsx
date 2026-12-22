@@ -39,7 +39,7 @@ export default function HomeAboutSection({
               <span className="inline-block border-l-2 border-primary-leaf pl-2.5 text-xs font-semibold text-primary-leaf mb-2 tracking-wide">
                 {ui.about.tag}
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-primary-850 tracking-tight leading-[1.3]">
+              <h2 className="text-2xl/[1.35] sm:text-3xl/[1.35] lg:text-[34px]/[1.35] font-bold text-primary-850 tracking-normal">
                 {ui.about.title}
               </h2>
             </div>

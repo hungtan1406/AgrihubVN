@@ -115,7 +115,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
               <span className="text-neutral-500 tabular-nums">{formattedDate}</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-bold text-primary-850 tracking-tight leading-[1.2] text-balance mb-5">
+            <h1 className="text-2xl/[1.4] sm:text-3xl/[1.4] lg:text-[38px]/[1.4] font-bold text-primary-850 tracking-normal text-balance mb-5">
               {post.title}
             </h1>
 
@@ -178,7 +178,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
             className="
               article-content mb-10
               prose prose-neutral max-w-none
-              prose-headings:text-primary-850 prose-headings:font-bold prose-headings:tracking-tight
+              prose-headings:text-primary-850 prose-headings:font-bold prose-headings:tracking-normal
               prose-h2:text-xl md:prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-3
               prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-6 prose-h3:mb-2.5
               prose-p:text-neutral-700 prose-p:leading-relaxed prose-p:mb-4

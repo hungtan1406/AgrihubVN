@@ -172,7 +172,7 @@ export default function ProductHeroSection({
               </div>
             )}
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-850 tracking-tight leading-[1.18]">
+            <h1 className="text-2xl/[1.35] sm:text-3xl/[1.35] lg:text-4xl/[1.35] font-bold text-primary-850 tracking-normal">
               {resolvedTitle}
             </h1>
 

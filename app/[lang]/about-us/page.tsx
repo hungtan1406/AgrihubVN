@@ -108,7 +108,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                 {content.badge}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-850 tracking-tight leading-[1.2] text-balance">
+              <h1 className="text-2xl/[1.35] sm:text-3xl/[1.35] lg:text-4xl/[1.35] font-bold text-primary-850 tracking-normal text-balance">
                 {dict.pages.aboutUs.title}
               </h1>
 
@@ -169,7 +169,7 @@ export default async function AboutUsPage({ params }: PageProps) {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-8 sm:pb-10">
             <div className="lg:col-span-5">
-              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-primary-850 tracking-tight leading-snug mb-3">
+              <h2 className="text-xl/[1.35] sm:text-2xl/[1.35] lg:text-[28px]/[1.35] font-bold text-primary-850 tracking-normal mb-3">
                 {content.visionTitle}
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">

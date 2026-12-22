@@ -48,6 +48,10 @@ export interface WordPressACF {
   event_location?: string;
   external_url?: string;
   specs?: string;
+  specs_en?: string;
+  specs_zh?: string;
+  description_en?: string;
+  description_zh?: string;
   application?: string;
   applications?: string;
   moisture?: string;
@@ -108,8 +112,9 @@ export const FALLBACK_PRODUCTS_VI: Product[] = [
     mesh: 'Theo yêu cầu của quý đối tác',
     brix: 'Tiêu chuẩn tự nhiên',
     shelfLife: '12 - 24 tháng',
-    packaging: 'Túi PE, Thùng Carton, phuy',
-    storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+    packaging: 'Túi PE, Thùng Carton, Phuy',
+    storage:
+      'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
     moq: 'Linh hoạt',
     grade: 'INDUSTRIAL F&B',
     specCode: 'SPEC-AGRI-TLD-01',
@@ -130,7 +135,8 @@ export const FALLBACK_PRODUCTS_VI: Product[] = [
     brix: 'Tự nhiên từ quả',
     shelfLife: '12 tháng tính từ ngày sản xuất',
     packaging: '10g - 5000g/bịch hoặc theo yêu cầu khách hàng',
-    storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+    storage:
+      'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
     moq: '100 kg (thử nghiệm) / 500 kg (sản xuất)',
     grade: 'INDUSTRIAL F&B',
     specCode: 'SPEC-AGRI-DFP-01',
@@ -150,7 +156,8 @@ export const FALLBACK_PRODUCTS_VI: Product[] = [
     brix: 'Chuẩn hóa theo yêu cầu',
     shelfLife: '12 tháng tính từ ngày sản xuất',
     packaging: '10g - 5000g/bịch hoặc theo yêu cầu khách hàng',
-    storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+    storage:
+      'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
     moq: '100 kg',
     grade: 'INDUSTRIAL F&B',
     specCode: 'SPEC-AGRI-PFP-02',
@@ -171,7 +178,8 @@ export const FALLBACK_PRODUCTS_VI: Product[] = [
     brix: 'Tự nhiên',
     shelfLife: '12 tháng tính từ ngày sản xuất',
     packaging: '10g - 5000g/bịch hoặc theo yêu cầu khách hàng',
-    storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+    storage:
+      'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
     moq: '200 kg',
     grade: 'INDUSTRIAL F&B',
     specCode: 'SPEC-AGRI-BNP-01',
@@ -298,7 +306,7 @@ export const FALLBACK_PRODUCTS_VI: Product[] = [
     shelfLife: 'Theo công bố trên bao bì',
     packaging: 'Đa dạng quy cách B2B theo nhu cầu',
     storage:
-      'Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp, đậy kín sau mở',
+      'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
     moq: 'Linh hoạt theo đơn hàng',
     grade: 'SPRAY-DRIED INDUSTRIAL',
     specCode: 'SPEC-AGRI-GVP-01',
@@ -322,7 +330,7 @@ export const FALLBACK_PRODUCTS_VI: Product[] = [
     shelfLife: 'Theo công bố trên bao bì',
     packaging: 'Đa dạng quy cách B2B theo nhu cầu',
     storage:
-      'Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp, đóng kín sau mở',
+      'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
     moq: 'Linh hoạt theo đơn hàng',
     grade: 'MILLED INDUSTRIAL',
     specCode: 'SPEC-AGRI-GVM-02',
@@ -1467,8 +1475,23 @@ export function mapWordPressPostToProduct(
     categoryGroup,
   });
 
-  const rawSpecs = acf.specs || post.excerpt?.rendered || '';
-  let specs = cleanHtmlEntities(rawSpecs);
+  const localizedRawSpecs =
+    lang === 'en'
+      ? acf.specs_en ||
+        acf.description_en ||
+        acf.excerpt_en ||
+        acf.specs ||
+        post.excerpt?.rendered ||
+        ''
+      : lang === 'zh'
+        ? acf.specs_zh ||
+          acf.description_zh ||
+          acf.excerpt_zh ||
+          acf.specs ||
+          post.excerpt?.rendered ||
+          ''
+        : acf.specs || post.excerpt?.rendered || '';
+  let specs = cleanHtmlEntities(String(localizedRawSpecs));
   if (lang !== 'vi' && hasVietnameseChars(specs)) {
     specs = defaultSpecs;
   }
@@ -1514,7 +1537,7 @@ export function mapWordPressPostToProduct(
 
   const localizedPackaging =
     lang === 'vi'
-      ? 'Túi PE, Thùng Carton, phuy'
+      ? 'Túi PE, Thùng Carton, Phuy'
       : lang === 'zh'
         ? 'PE袋，瓦楞纸箱，桶装'
         : 'PE bag, Carton box, drum';
@@ -1522,9 +1545,13 @@ export function mapWordPressPostToProduct(
   const rawStorage = cleanHtmlEntities(
     String(acf.storage || acf.storage_condition || ''),
   );
+  const defaultViPowderStorage =
+    categoryGroup === 'powder' || categoryGroup === 'dried'
+      ? 'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.'
+      : undefined;
   const localizedStorage =
     lang === 'vi'
-      ? rawStorage || undefined
+      ? rawStorage || defaultViPowderStorage
       : !rawStorage || hasVietnameseChars(rawStorage)
         ? lang === 'zh'
           ? '置于阴凉干燥处，避免阳光直射；开封后请务必密封保存。'
@@ -1533,6 +1560,13 @@ export function mapWordPressPostToProduct(
 
   const localizedMoq =
     lang === 'vi' ? 'Linh hoạt' : lang === 'zh' ? '灵活起订' : 'Flexible';
+
+  const localizedContentHtml =
+    lang === 'en' && acf.content_en?.trim()
+      ? sanitizeWordPressHtml(acf.content_en)
+      : lang === 'zh' && acf.content_zh?.trim()
+        ? sanitizeWordPressHtml(acf.content_zh)
+        : sanitizeWordPressHtml(post.content?.rendered);
 
   return {
     id: post.id,
@@ -1555,7 +1589,7 @@ export function mapWordPressPostToProduct(
     pdfUrl: rewriteLocalAssetUrl(pdfUrl),
     image: rewriteLocalAssetUrl(imageUrl),
     isFeatured,
-    content: sanitizeWordPressHtml(post.content?.rendered) || undefined,
+    content: localizedContentHtml || undefined,
   };
 }
 
@@ -2149,6 +2183,15 @@ function mapWordPressPostToNewsEvent(
     }
   }
 
+  if (
+    lang === 'vi' &&
+    post.slug ===
+      'agrihub-tham-du-hoi-nghi-ket-noi-giao-thuong-viet-nam-campuchia-tai-svay-rieng'
+  ) {
+    if (!finalEventDate) finalEventDate = '2025-08-27';
+    if (!finalEventLocation) finalEventLocation = 'Tỉnh Svay Rieng, Campuchia';
+  }
+
   return {
     id: post.id,
     slug: post.slug,
@@ -2661,23 +2704,21 @@ export async function getFeaturedEvents(
       });
 
       const chosen = featured.length > 0 ? featured : events;
-      if (chosen.length >= limit) {
-        return chosen.slice(0, limit);
-      }
-      const chosenSlugs = new Set(chosen.map((e) => e.slug));
-      const needed = fallbackList.filter((f) => !chosenSlugs.has(f.slug));
-      return [...chosen, ...needed].slice(0, limit);
+      const withImages = chosen.filter((e) => Boolean(e.image));
+      const prioritized = withImages.length > 0 ? withImages : chosen;
+      return prioritized.slice(0, limit);
     }
 
-    return fallbackList.slice(0, limit);
+    return fallbackList.filter((f) => Boolean(f.image)).slice(0, limit);
   } catch {
     const fallbackList = getFallbackNews(lang).filter(
       (item) =>
-        item.isEvent ||
-        (item.category || '').toLowerCase().includes('kiện') ||
-        (item.category || '').toLowerCase().includes('event') ||
-        (item.category || '').toLowerCase().includes('活动') ||
-        Boolean(item.eventDate),
+        Boolean(item.image) &&
+        (item.isEvent ||
+          (item.category || '').toLowerCase().includes('kiện') ||
+          (item.category || '').toLowerCase().includes('event') ||
+          (item.category || '').toLowerCase().includes('活动') ||
+          Boolean(item.eventDate)),
     );
     return fallbackList.slice(0, limit);
   }

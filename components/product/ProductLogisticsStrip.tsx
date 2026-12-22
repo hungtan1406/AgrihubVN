@@ -64,11 +64,11 @@ export default function ProductLogisticsStrip({
         {title}
       </h2>
 
-      {/* Industrial Packaging & Logistics Datasheet Table */}
-      <div className="overflow-hidden rounded-xl border border-surface-border bg-white">
+      {/* High-Contrast Industrial Packaging & Storage Spec Table */}
+      <div className="overflow-hidden rounded-xl border border-surface-border bg-white shadow-soft">
         <div
           aria-hidden="true"
-          className="hidden md:grid md:grid-cols-12 gap-6 px-6 py-3 bg-surface-tint border-b border-surface-border text-xs font-semibold text-neutral-600"
+          className="hidden md:grid md:grid-cols-12 gap-6 px-6 py-3.5 bg-primary-900 text-white text-xs font-semibold tracking-wide"
         >
           <div className="md:col-span-3">{colParam}</div>
           <div className="md:col-span-6">{colStandard}</div>
@@ -76,20 +76,26 @@ export default function ProductLogisticsStrip({
         </div>
 
         <dl className="divide-y divide-surface-border">
-          {rows.map((row) => (
+          {rows.map((row, idx) => (
             <div
               key={row.label}
-              className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 px-5 sm:px-6 py-4 sm:py-5 items-baseline"
+              className={`grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 px-5 sm:px-6 py-4 sm:py-5 items-center ${
+                idx % 2 === 1 ? 'bg-surface-tint/60' : 'bg-white'
+              }`}
             >
-              <dt className="md:col-span-3 flex items-center gap-2.5 text-sm font-bold text-primary-850">
-                {row.icon}
+              <dt className="md:col-span-3 flex items-center gap-3 text-sm font-bold text-primary-850">
+                <span className="w-8 h-8 rounded-lg bg-primary-50 border border-primary-200 flex items-center justify-center shrink-0">
+                  {row.icon}
+                </span>
                 <span>{row.label}</span>
               </dt>
-              <dd className="md:col-span-6 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+              <dd className="md:col-span-6 text-xs sm:text-sm font-medium text-neutral-800 leading-relaxed">
                 {row.value}
               </dd>
-              <dd className="md:col-span-3 text-xs text-neutral-500 md:text-right">
-                {row.note}
+              <dd className="md:col-span-3 md:text-right">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-tint border border-surface-border text-xs font-medium text-neutral-600">
+                  {row.note}
+                </span>
               </dd>
             </div>
           ))}

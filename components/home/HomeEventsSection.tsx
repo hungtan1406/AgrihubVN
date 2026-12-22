@@ -20,137 +20,16 @@ export default function HomeEventsSection({
   dict,
   featuredEvents = [],
 }: HomeEventsSectionProps) {
-  const fallbackEvents: NewsEvent[] = [
-    {
-      id: 1001,
-      slug:
-        currentLang === 'en'
-          ? 'agrihub-at-vietnam-foodexpo-2025'
-          : currentLang === 'zh'
-            ? 'agrihub-canjia-vietnam-foodexpo-2025'
-            : 'agrihub-tham-gia-vietnam-foodexpo-2025',
-      lang: currentLang,
-      title:
-        currentLang === 'en'
-          ? 'Agrihub Vietnam at Vietnam Foodexpo 2025 – SECC, Ho Chi Minh City'
-          : currentLang === 'zh'
-            ? 'Agrihub越南参展Vietnam Foodexpo 2025 – 胡志明市SECC'
-            : 'Agrihub Vietnam tham gia Vietnam Foodexpo 2025 tại SECC',
-      excerpt:
-        currentLang === 'en'
-          ? 'Agrihub Vietnam will exhibit at Vietnam Foodexpo 2025 showcasing export-grade fruit powders, freeze-dried fruits, and aseptic purees.'
-          : currentLang === 'zh'
-            ? 'Agrihub Vietnam将参加2025年越南食品博览会，在胡志明市SECC展示出口级果粉、冻干果干及无菌果浆等拳头产品。'
-            : 'Agrihub Vietnam sẽ có mặt tại Vietnam Foodexpo 2025 (19–22/11/2025) tại SECC TP. HCM với gian hàng trưng bày bột trái cây, trái cây sấy thăng hoa và nước cốt xuất khẩu.',
-      content: '',
-      date: '2025-11-01T00:00:00',
-      image: null,
-      category:
-        currentLang === 'en'
-          ? 'Trade Exhibition'
-          : currentLang === 'zh'
-            ? '国际展会'
-            : 'Triển lãm',
-      tags: ['triển lãm', 'foodexpo', 'nổi bật'],
-      eventDate: '2025-11-19 – 2025-11-22',
-      eventLocation:
-        currentLang === 'en'
-          ? 'SECC, Ho Chi Minh City'
-          : currentLang === 'zh'
-            ? '胡志明市SECC'
-            : 'SECC, TP. Hồ Chí Minh',
-    },
-    {
-      id: 1004,
-      slug:
-        currentLang === 'en'
-          ? 'agrihub-thaifex-anuga-asia-2025'
-          : currentLang === 'zh'
-            ? 'agrihub-thaifex-anuga-asia-2025'
-            : 'agrihub-trien-lam-thaifex-anuga-asia-2025',
-      lang: currentLang,
-      title:
-        currentLang === 'en'
-          ? 'Agrihub Showcases Tropical Fruit Ingredients at THAIFEX – Anuga Asia 2025'
-          : currentLang === 'zh'
-            ? 'Agrihub亮相2025亚洲世界食品博览会THAIFEX – Anuga Asia'
-            : 'Agrihub giới thiệu nguyên liệu trái cây nhiệt đới tại THAIFEX – Anuga Asia 2025',
-      excerpt:
-        currentLang === 'en'
-          ? 'Connecting global B2B buyers with premium freeze-dried mango, dragon fruit puree, and spray-dried lime powders in Bangkok.'
-          : currentLang === 'zh'
-            ? '在曼谷与全球B2B买家对接优质冻干芒果、红心火龙果原浆与喷雾干燥柠檬粉供应链。'
-            : 'Kết nối các đối tác thu mua nguyên liệu thực phẩm quốc tế với các sản phẩm xoài sấy thăng hoa, puree thanh long và bột chanh sấy phun tại Bangkok.',
-      content: '',
-      date: '2025-05-28T00:00:00',
-      image: null,
-      category:
-        currentLang === 'en'
-          ? 'Trade Exhibition'
-          : currentLang === 'zh'
-            ? '国际展会'
-            : 'Triển lãm',
-      tags: ['triển lãm', 'thaifex', 'nổi bật'],
-      eventDate: '2025-05-27 – 2025-05-31',
-      eventLocation:
-        currentLang === 'en'
-          ? 'IMPACT Challenger, Bangkok, Thailand'
-          : currentLang === 'zh'
-            ? '泰国曼谷IMPACT展览中心'
-            : 'IMPACT Challenger, Bangkok, Thái Lan',
-    },
-    {
-      id: 1005,
-      slug:
-        currentLang === 'en'
-          ? 'agrihub-gulfood-dubai-2026'
-          : currentLang === 'zh'
-            ? 'agrihub-gulfood-dubai-2026'
-            : 'agrihub-tham-gia-gulfood-dubai-2026',
-      lang: currentLang,
-      title:
-        currentLang === 'en'
-          ? 'Agrihub Explores Middle East Markets at Gulfood Dubai 2026'
-          : currentLang === 'zh'
-            ? 'Agrihub参展2026年迪拜海湾食品展Gulfood – 拓展中东市场'
-            : 'Agrihub tham dự Triển lãm Gulfood Dubai 2026 – Tiếp cận thị trường Trung Đông',
-      excerpt:
-        currentLang === 'en'
-          ? 'Expanding halal-certified fruit powders and freeze-dried ingredients across Middle Eastern and North African food industry networks.'
-          : currentLang === 'zh'
-            ? '展示全线符合清真（Halal）标准的深加工果粉与原浆原料，深耕中东及北非高品质市场。'
-            : 'Giới thiệu các dòng sản phẩm đạt chuẩn quốc tế Halal và ISO 22000, mở rộng hợp tác xuất khẩu nông sản chế biến sang thị trường Trung Đông và Bắc Phi.',
-      content: '',
-      date: '2026-01-15T00:00:00',
-      image: null,
-      category:
-        currentLang === 'en'
-          ? 'Trade Exhibition'
-          : currentLang === 'zh'
-            ? '国际展会'
-            : 'Triển lãm',
-      tags: ['triển lãm', 'gulfood', 'nổi bật'],
-      eventDate: '2026-02-17 – 2026-02-21',
-      eventLocation:
-        currentLang === 'en'
-          ? 'Dubai World Trade Centre (DWTC), UAE'
-          : currentLang === 'zh'
-            ? '阿联酋迪拜世界贸易中心（DWTC）'
-            : 'Dubai World Trade Centre (DWTC), UAE',
-    },
-  ];
-
+  // Tạm ẩn các sự kiện giả lập chưa có ảnh đại diện; ưu tiên sự kiện thực tế có ảnh từ WordPress CMS
+  const eventsWithImages = (featuredEvents || []).filter((e) => Boolean(e.image));
   const displayEvents =
-    featuredEvents && featuredEvents.length > 0
-      ? featuredEvents.length >= 3
-        ? featuredEvents
-        : [
-            ...featuredEvents,
-            ...fallbackEvents.filter(
-              (f) => !featuredEvents.some((e) => e.slug === f.slug),
-            ),
-          ].slice(0, 3)
-      : fallbackEvents;
+    eventsWithImages.length > 0
+      ? eventsWithImages.slice(0, 3)
+      : (featuredEvents || []).slice(0, 3);
+
+  if (displayEvents.length === 0) {
+    return null;
+  }
 
   const cleanViewAllLabel = (
     dict.pages.home.viewAllEvents ?? 'Xem tất cả sự kiện'
@@ -160,6 +39,8 @@ export default function HomeEventsSection({
     /\s*→$/,
     '',
   );
+
+  const isSingleFeatured = displayEvents.length === 1;
 
   return (
     <section
@@ -183,74 +64,143 @@ export default function HomeEventsSection({
           }
         />
 
-        {/* International Trade Show Schedule Ledger — Zero Fake Placeholder Boxes */}
-        <div className="bg-white border border-surface-border rounded-xl divide-y divide-surface-border overflow-hidden">
-          {displayEvents.map((post) => {
+        {isSingleFeatured ? (
+          (() => {
+            const post = displayEvents[0];
             const formattedDate = formatDate(post.date, currentLang);
             const scheduleText =
               formatEventDate(post.eventDate, currentLang) || formattedDate;
 
             return (
               <Link
-                key={post.slug}
                 href={`/${currentLang}/news/${post.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 p-5 sm:p-6 lg:px-7 lg:py-6 items-start lg:items-center hover:bg-surface-tint/60 transition-colors"
+                className="group grid grid-cols-1 lg:grid-cols-12 bg-white border border-surface-border rounded-xl overflow-hidden hover:border-primary-leaf/70 hover:shadow-soft transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf focus-visible:ring-offset-2"
               >
-                {/* Column 1: Schedule & Venue */}
-                <div className="lg:col-span-3 space-y-1">
-                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary-850 tabular-nums">
-                    <TradeFairIcon className="w-4 h-4 text-primary-leaf shrink-0" />
-                    <span>{scheduleText}</span>
-                  </div>
-                  {post.eventLocation && (
-                    <div className="text-xs text-neutral-600 pl-6 leading-snug">
-                      {post.eventLocation}
-                    </div>
-                  )}
-                </div>
-
-                {/* Column 2: Exhibition Headline & Summary */}
-                <div
-                  className={
-                    post.image ? 'lg:col-span-6 space-y-1.5' : 'lg:col-span-7 space-y-1.5'
-                  }
-                >
-                  <h3 className="font-bold text-primary-850 text-base sm:text-lg leading-snug group-hover:text-primary-leaf transition-colors">
-                    {post.title}
-                  </h3>
-                  {post.excerpt && (
-                    <p className="text-xs sm:text-sm text-neutral-600 line-clamp-2 leading-relaxed">
-                      {post.excerpt}
-                    </p>
-                  )}
-                </div>
-
-                {/* Column 3: Optional Authentic Photo + Action */}
-                <div
-                  className={`${
-                    post.image ? 'lg:col-span-3' : 'lg:col-span-2'
-                  } flex items-center justify-between lg:justify-end gap-4 w-full pt-2 lg:pt-0 border-t lg:border-t-0 border-surface-border/70`}
-                >
-                  {post.image && (
-                    <div className="relative w-24 aspect-[16/10] rounded-md overflow-hidden border border-surface-border shrink-0 hidden sm:block">
+                {post.image && (
+                  <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-surface-border bg-surface-tint">
+                    <div className="relative w-full aspect-[16/9] lg:h-full lg:min-h-[260px] overflow-hidden">
                       <Image
                         src={post.image}
                         alt={post.title}
                         fill
-                        sizes="96px"
-                        className="object-cover"
+                        sizes="(max-width: 1024px) 100vw, 480px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     </div>
-                  )}
-                  <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary-leaf group-hover:text-primary-850 transition-colors shrink-0">
-                    <span>{cleanReadMore}</span>
-                    <ArrowUpRightIcon className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
+                  </div>
+                )}
+
+                <div
+                  className={`${
+                    post.image ? 'lg:col-span-7' : 'lg:col-span-12'
+                  } p-6 sm:p-7 lg:p-8 flex flex-col justify-between gap-5`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-tint border border-surface-border font-semibold text-primary-850">
+                        <TradeFairIcon className="w-3.5 h-3.5 text-primary-leaf shrink-0" />
+                        <span className="tabular-nums">{scheduleText}</span>
+                      </span>
+                      {post.eventLocation && (
+                        <span className="font-medium text-neutral-600">
+                          {post.eventLocation}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-primary-850 leading-snug tracking-tight group-hover:text-primary-leaf transition-colors">
+                      {post.title}
+                    </h3>
+
+                    {post.excerpt && (
+                      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed line-clamp-3 max-w-[65ch]">
+                        {post.excerpt}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="pt-4 border-t border-surface-border/80 flex items-center justify-between gap-3">
+                    <span className="text-xs sm:text-sm font-semibold text-primary-leaf group-hover:text-primary-850 transition-colors">
+                      {cleanReadMore}
+                    </span>
+                    <span
+                      className="w-8 h-8 rounded-md bg-surface-tint border border-surface-border text-primary-leaf group-hover:bg-primary-leaf group-hover:border-primary-leaf group-hover:text-white inline-flex items-center justify-center transition-colors shrink-0"
+                      aria-hidden="true"
+                    >
+                      <ArrowUpRightIcon className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
                 </div>
               </Link>
             );
-          })}
-        </div>
+          })()
+        ) : (
+          <div className="bg-white border border-surface-border rounded-xl divide-y divide-surface-border overflow-hidden">
+            {displayEvents.map((post) => {
+              const formattedDate = formatDate(post.date, currentLang);
+              const scheduleText =
+                formatEventDate(post.eventDate, currentLang) || formattedDate;
+
+              return (
+                <Link
+                  key={post.slug}
+                  href={`/${currentLang}/news/${post.slug}`}
+                  className="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 p-5 sm:p-6 lg:px-7 lg:py-6 items-start lg:items-center hover:bg-surface-tint/60 transition-colors"
+                >
+                  {post.image && (
+                    <div className="lg:col-span-3">
+                      <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden border border-surface-border bg-surface-tint">
+                        <Image
+                          src={post.image}
+                          alt={post.title}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 260px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  <div
+                    className={
+                      post.image
+                        ? 'lg:col-span-7 space-y-2'
+                        : 'lg:col-span-10 space-y-2'
+                    }
+                  >
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-bold text-primary-850 tabular-nums">
+                        <TradeFairIcon className="w-3.5 h-3.5 text-primary-leaf shrink-0" />
+                        <span>{scheduleText}</span>
+                      </span>
+                      {post.eventLocation && (
+                        <span className="text-neutral-600">
+                          · {post.eventLocation}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="font-bold text-primary-850 text-base sm:text-lg leading-snug group-hover:text-primary-leaf transition-colors">
+                      {post.title}
+                    </h3>
+                    {post.excerpt && (
+                      <p className="text-xs sm:text-sm text-neutral-600 line-clamp-2 leading-relaxed">
+                        {post.excerpt}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="lg:col-span-2 flex items-center justify-end w-full pt-2 lg:pt-0 border-t lg:border-t-0 border-surface-border/70">
+                    <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary-leaf group-hover:text-primary-850 transition-colors shrink-0">
+                      <span>{cleanReadMore}</span>
+                      <ArrowUpRightIcon className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </Container>
     </section>
   );

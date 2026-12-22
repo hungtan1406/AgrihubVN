@@ -129,7 +129,7 @@ function NewsCard({
       className="group bg-white border border-surface-border rounded-xl overflow-hidden hover:border-primary-leaf/60 transition-colors flex flex-col h-full"
     >
       {post.image && (
-        <div className="aspect-[16/10] relative overflow-hidden bg-surface-tint border-b border-surface-border shrink-0">
+        <div className="aspect-[16/9] relative overflow-hidden bg-surface-tint border-b border-surface-border shrink-0">
           <Image
             src={post.image}
             alt={post.title}

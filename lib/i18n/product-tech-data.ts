@@ -11,14 +11,14 @@ export const GUAVA_TECH_DETAILS_VI: Record<string, ProductTechDetail> = {
     englishName: 'SPRAY-DRIED GUAVA POWDER',
     typeBadge: 'Bột sấy phun công nghệ cao',
     italicIntro:
-      'Bột ổi AGRIHUB được chế biến từ những quả ổi tươi lựa chọn kỹ lưỡng, ứng dụng công nghệ sấy phun tạo thành bột khô mịn, mang hương vị ổi đặc trưng. Sản phẩm không sử dụng chất bảo quản, thuận tiện trong bảo quản, vận chuyển và ứng dụng vào sản xuất thực phẩm, đồ uống.',
+      'Bột ổi AGRIHUB được chế biến từ những quả ổi tươi lựa chọn kỹ lưỡng, ứng dụng công nghệ sấy phun tạo thành bột khô mịn, mang hương vị ổi đặc trưng. Sản phẩm không bổ sung chất bảo quản, phù hợp làm nguyên liệu trong sản xuất thực phẩm và đồ uống. Quy cách đóng gói thuận tiện cho việc bảo quản và vận chuyển.',
     image: '/images/products/bot-oi-say-phun.jpg',
     imageAlt: 'Bột ổi sấy phun AGRIHUB mịn đồng đều',
-    highlights: ['Bột mịn phân tán nhanh', 'Thuận tiện phối trộn', 'Không chất bảo quản'],
+    highlights: ['Bột mịn', 'Linh hoạt ứng dụng', 'Không chất bảo quản'],
 
     processTitle: 'Quy trình sản xuất bột ổi sấy phun',
     processIntro:
-      'Quy trình sản xuất bột ổi sấy phun AGRIHUB theo quy trình khép kín, với chất lượng được kiểm soát từ nguyên liệu đầu vào đến thành phẩm. Những quả ổi tươi được lựa chọn kỹ lưỡng, làm sạch và xử lý thành dịch quả. Dịch ổi tiếp tục được chuẩn bị theo công thức trước khi đưa vào hệ thống sấy phun và được phân tán thành các giọt nhỏ tạo thành bột mịn. Bột sau sấy được thu hồi, kiểm tra chất lượng và đóng gói theo quy cách sản phẩm.',
+      'Bột ổi sấy phun AGRIHUB được sản xuất theo quy trình khép kín, chất lượng được kiểm soát từ nguyên liệu đầu vào đến thành phẩm. Những quả ổi tươi được lựa chọn kỹ lưỡng, làm sạch và xử lý thành dịch quả. Dịch ổi tiếp tục được chuẩn bị theo công thức trước khi đưa vào hệ thống sấy phun và được phân tán thành các giọt nhỏ tạo thành bột mịn. Bột sau sấy được thu hồi, kiểm tra chất lượng và đóng gói theo quy cách sản phẩm.',
     processSteps: [
       { step: '01', title: 'Lựa chọn kỹ lưỡng', desc: 'Kiểm tra chất lượng nguyên liệu' },
       { step: '02', title: 'Sơ chế nguyên liệu', desc: 'Làm sạch và chuẩn bị phần quả' },
@@ -103,7 +103,7 @@ export const GUAVA_TECH_DETAILS_VI: Record<string, ProductTechDetail> = {
       {
         question: 'Bột ổi sấy phun có dễ hòa tan khi pha chế không?',
         answer:
-          'Công nghệ sấy phun tạo dạng bột mịn, thuận tiện phối trộn vào đồ uống và thực phẩm. Khả năng hòa tan và độ lắng phụ thuộc từng công thức; AGRIHUB cung cấp mẫu để khách hàng đánh giá trực tiếp trước khi đặt hàng.',
+          'Công nghệ sấy phun tạo dạng bột mịn, linh hoạt ứng dụng vào công thức đồ uống và thực phẩm. Khả năng hòa tan và độ lắng phụ thuộc từng công thức; AGRIHUB cung cấp mẫu để khách hàng đánh giá trực tiếp trước khi đặt hàng.',
       },
       {
         question: 'Bột ổi sấy phun có sử dụng chất mang không?',
@@ -121,7 +121,7 @@ export const GUAVA_TECH_DETAILS_VI: Record<string, ProductTechDetail> = {
     englishName: 'DRIED AND MILLED GUAVA POWDER',
     typeBadge: 'Bột sấy nghiền nguyên cấu trúc hạt',
     italicIntro:
-      'Bột ổi sấy nghiền AGRIHUB được làm từ ổi tươi được lựa chọn kỹ lưỡng, qua sơ chế, sấy khô và nghiền theo cỡ hạt của từng quy cách. Cấu trúc hạt từ phần quả sau sấy là nét đặc trưng của dòng bột này, góp phần tạo cảm giác trái cây rõ nét trong các công thức thực phẩm. Dạng bột khô cũng thuận tiện cho đóng gói, bảo quản và vận chuyển hơn nguyên liệu tươi. Sản phẩm không sử dụng chất bảo quản.',
+      'Bột ổi sấy nghiền AGRIHUB được làm từ ổi tươi được lựa chọn kỹ lưỡng, qua sơ chế, sấy khô và nghiền theo cỡ hạt của từng quy cách. Cấu trúc hạt từ phần quả sau sấy là nét đặc trưng của dòng bột này, góp phần tạo cảm giác trái cây rõ nét trong các công thức thực phẩm. Sản phẩm không bổ sung chất bảo quản, quy cách đóng gói thuận tiện cho việc bảo quản và vận chuyển.',
     image: '/images/products/bot-oi-say-nghien.jpg',
     imageAlt: 'Bột ổi sấy nghiền AGRIHUB giữ cấu trúc hạt tự nhiên',
     highlights: ['Cấu trúc hạt tự nhiên', 'Độ mịn Mesh tùy chỉnh', 'Không chất bảo quản'],
@@ -231,7 +231,7 @@ export const GUAVA_TECH_DETAILS_VI: Record<string, ProductTechDetail> = {
     englishName: 'GUAVA PURÉE',
     typeBadge: 'Puree thịt quả sánh nhuyễn',
     italicIntro:
-      'Puree ổi AGRIHUB được chế biến từ những quả ổi tươi được lựa chọn kỹ lưỡng, qua sơ chế và xay nhuyễn phần quả. Sản phẩm giữ được hương thơm đặc trưng của ổi cùng vị chua ngọt rõ nét; phần thịt quả sánh nhuyễn giúp hương vị trái cây thể hiện nổi bật trong các công thức đồ uống và thực phẩm chế biến. Puree không sử dụng chất bảo quản.',
+      'Puree ổi AGRIHUB được chế biến từ những quả ổi tươi được lựa chọn kỹ lưỡng, qua sơ chế và xay nhuyễn phần quả. Sản phẩm giữ được hương thơm đặc trưng của ổi cùng vị chua ngọt rõ nét; phần thịt quả sánh nhuyễn giúp hương vị trái cây thể hiện nổi bật trong các công thức đồ uống và thực phẩm chế biến. Sản phẩm không bổ sung chất bảo quản.',
     image: '/images/products/puree-oi.jpg',
     imageAlt: 'Puree ổi AGRIHUB thịt quả sánh nhuyễn tự nhiên',
     highlights: ['Thịt quả sánh nhuyễn', 'Vị chua ngọt tự nhiên', 'Không chất bảo quản'],
@@ -340,7 +340,7 @@ export const GUAVA_TECH_DETAILS_VI: Record<string, ProductTechDetail> = {
     englishName: 'GUAVA CONCENTRATE',
     typeBadge: 'Cô đặc chân không chất lượng cao',
     italicIntro:
-      'Ổi cô đặc AGRIHUB được chế biến từ dịch ổi hoặc puree ổi, tùy theo yêu cầu của khách hàng. Nguyên liệu từ những quả ổi tươi được lựa chọn kỹ lưỡng, sau đó cô đặc chân không để giảm bớt lượng nước và tăng hàm lượng chất khô. Thành phẩm mang hương ổi rõ, vị chua ngọt đậm đà; độ sánh và kết cấu được điều chỉnh theo yêu cầu của từng công thức đồ uống và thực phẩm chế biến. Sản phẩm không sử dụng chất bảo quản.',
+      'Ổi cô đặc AGRIHUB được chế biến từ dịch ổi hoặc puree ổi, tùy theo yêu cầu của khách hàng. Nguyên liệu từ những quả ổi tươi được lựa chọn kỹ lưỡng, sau đó cô đặc chân không để giảm bớt lượng nước và tăng hàm lượng chất khô. Thành phẩm mang hương ổi rõ, vị chua ngọt đậm đà; độ sánh và kết cấu được điều chỉnh theo yêu cầu của từng công thức đồ uống và thực phẩm chế biến. Sản phẩm không bổ sung chất bảo quản.',
     image: '/images/products/oi-co-dac.jpg',
     imageAlt: 'Ổi cô đặc AGRIHUB chất khô đậm đà',
     highlights: ['Hàm lượng chất khô cao', 'Cô đặc chân không', 'Tối ưu chi phí vận chuyển'],
@@ -374,7 +374,7 @@ export const GUAVA_TECH_DETAILS_VI: Record<string, ProductTechDetail> = {
       },
       {
         title: 'Giảm khối lượng nước khi vận chuyển',
-        desc: 'Với cùng lượng chất khô, cô đặc chứa ít nước hơn trước khi cô đặc, giúp giảm khối lượng nguyên liệu cần vận chuyển.',
+        desc: 'Sản phẩm cô đặc chứa ít nước hơn nguyên liệu ban đầu, giúp giảm khối lượng cần vận chuyển để cung cấp cùng một lượng chất khô.',
       },
     ],
 
@@ -1927,7 +1927,7 @@ export function resolveProductTechDetail(
       typeBadge: 'Bột sấy nghiền nguyên cấu trúc hạt',
       italicIntro: !isDefaultOrEmpty
         ? rawSpecs
-        : `${powderVi} AGRIHUB được làm từ nguyên liệu tươi được lựa chọn kỹ lưỡng, qua sơ chế, sấy khô và nghiền theo cỡ hạt của từng quy cách. Cấu trúc hạt tự nhiên sau sấy là nét đặc trưng của dòng bột này, góp phần tạo cảm quan rõ nét trong các công thức thực phẩm. Dạng bột khô thuận tiện cho đóng gói, bảo quản và vận chuyển hơn nguyên liệu tươi. Sản phẩm không sử dụng chất bảo quản.`,
+        : `${powderVi} AGRIHUB được làm từ nguyên liệu tươi được lựa chọn kỹ lưỡng, qua sơ chế, sấy khô và nghiền theo cỡ hạt của từng quy cách. Cấu trúc hạt tự nhiên sau sấy là nét đặc trưng của dòng bột này, góp phần tạo cảm quan rõ nét trong các công thức thực phẩm. Sản phẩm không bổ sung chất bảo quản, quy cách đóng gói thuận tiện cho việc bảo quản và vận chuyển.`,
       image: fallbackInfo?.image || '',
       imageAlt: name,
       highlights: ['Cấu trúc hạt tự nhiên', 'Độ mịn Mesh tùy chỉnh', 'Không chất bảo quản'],
@@ -1989,7 +1989,7 @@ export function resolveProductTechDetail(
       typeBadge: 'Puree thịt quả sánh nhuyễn',
       italicIntro: !isDefaultOrEmpty
         ? rawSpecs
-        : `${pureeVi} AGRIHUB được chế biến từ những quả tươi được lựa chọn kỹ lưỡng, qua sơ chế và xay nhuyễn phần quả. Sản phẩm giữ được hương thơm đặc trưng cùng vị chua ngọt rõ nét; phần thịt quả sánh nhuyễn giúp hương vị trái cây thể hiện nổi bật trong các công thức đồ uống và thực phẩm chế biến. Sản phẩm không sử dụng chất bảo quản.`,
+        : `${pureeVi} AGRIHUB được chế biến từ những quả tươi được lựa chọn kỹ lưỡng, qua sơ chế và xay nhuyễn phần quả. Sản phẩm giữ được hương thơm đặc trưng cùng vị chua ngọt rõ nét; phần thịt quả sánh nhuyễn giúp hương vị trái cây thể hiện nổi bật trong các công thức đồ uống và thực phẩm chế biến. Sản phẩm không bổ sung chất bảo quản.`,
       image: fallbackInfo?.image || '',
       imageAlt: name,
       highlights: ['Thịt quả sánh nhuyễn', 'Vị chua ngọt tự nhiên', 'Không chất bảo quản'],
@@ -2051,7 +2051,7 @@ export function resolveProductTechDetail(
       typeBadge: 'Cô đặc chân không chất lượng cao',
       italicIntro: !isDefaultOrEmpty
         ? rawSpecs
-        : `${concentrateVi} AGRIHUB được chế biến từ dịch quả hoặc puree quả, tùy theo yêu cầu của khách hàng. Nguyên liệu từ những quả tươi được lựa chọn kỹ lưỡng, sau đó cô đặc chân không để giảm bớt lượng nước và tăng hàm lượng chất khô. Thành phẩm mang hương vị đậm đà; độ sánh và kết cấu được điều chỉnh theo yêu cầu của từng công thức đồ uống và thực phẩm chế biến. Sản phẩm không sử dụng chất bảo quản.`,
+        : `${concentrateVi} AGRIHUB được chế biến từ dịch quả hoặc puree quả, tùy theo yêu cầu của khách hàng. Nguyên liệu từ những quả tươi được lựa chọn kỹ lưỡng, sau đó cô đặc chân không để giảm bớt lượng nước và tăng hàm lượng chất khô. Thành phẩm mang hương vị đậm đà; độ sánh và kết cấu được điều chỉnh theo yêu cầu của từng công thức đồ uống và thực phẩm chế biến. Sản phẩm không bổ sung chất bảo quản.`,
       image: fallbackInfo?.image || '',
       imageAlt: name,
       highlights: ['Hàm lượng chất khô cao', 'Cô đặc chân không', 'Tối ưu chi phí vận chuyển'],
@@ -2072,7 +2072,7 @@ export function resolveProductTechDetail(
         { title: 'Tăng độ đậm đà của hương vị trong công thức', desc: 'Dạng cô đặc mang đến hương vị rõ nét cho đồ uống, sốt và thực phẩm chế biến mà không bổ sung nhiều nước như nguyên liệu ban đầu.' },
         { title: 'Chủ động lượng nguyên liệu trong công thức', desc: 'Hàm lượng chất khô là cơ sở để tính lượng cô đặc và lượng nước bổ sung theo mục tiêu thành phẩm.' },
         { title: 'Linh hoạt về nền nguyên liệu và kết cấu', desc: 'AGRIHUB tư vấn sản phẩm cô đặc từ dịch hoặc puree tùy yêu cầu về phần thịt quả, độ sánh và cảm quan.' },
-        { title: 'Giảm khối lượng nước khi vận chuyển', desc: 'Với cùng lượng chất khô, cô đặc chứa ít nước hơn trước khi cô đặc, giúp giảm khối lượng nguyên liệu cần vận chuyển.' },
+        { title: 'Giảm khối lượng nước khi vận chuyển', desc: 'Sản phẩm cô đặc chứa ít nước hơn nguyên liệu ban đầu, giúp giảm khối lượng cần vận chuyển để cung cấp cùng một lượng chất khô.' },
       ],
       applicationsTitle: 'Ứng dụng trong sản xuất F&B',
       applicationGroups: [
@@ -2113,13 +2113,13 @@ export function resolveProductTechDetail(
     typeBadge: 'Bột sấy phun công nghệ cao',
     italicIntro: !isDefaultOrEmpty
       ? rawSpecs
-      : `${powderVi} AGRIHUB được chế biến từ những quả tươi lựa chọn kỹ lưỡng, ứng dụng công nghệ sấy phun tạo thành bột khô mịn, mang hương vị đặc trưng. Sản phẩm không sử dụng chất bảo quản, thuận tiện trong bảo quản, vận chuyển và ứng dụng vào sản xuất thực phẩm, đồ uống.`,
+      : `${powderVi} AGRIHUB được chế biến từ những quả tươi lựa chọn kỹ lưỡng, ứng dụng công nghệ sấy phun tạo thành bột khô mịn, mang hương vị đặc trưng. Sản phẩm không bổ sung chất bảo quản, phù hợp làm nguyên liệu trong sản xuất thực phẩm và đồ uống. Quy cách đóng gói thuận tiện cho việc bảo quản và vận chuyển.`,
     image: fallbackInfo?.image || '',
     imageAlt: name,
-    highlights: ['Bột mịn phân tán nhanh', 'Thuận tiện phối trộn', 'Không chất bảo quản'],
+    highlights: ['Bột mịn', 'Linh hoạt ứng dụng', 'Không chất bảo quản'],
     processTitle: `Quy trình sản xuất ${powderVi.toLowerCase()}`,
     processIntro:
-      `Quy trình sản xuất ${powderVi} AGRIHUB theo quy trình khép kín, với chất lượng được kiểm soát từ nguyên liệu đầu vào đến thành phẩm. Nguyên liệu tươi được lựa chọn kỹ lưỡng, làm sạch và xử lý thành dịch quả, tiếp tục chuẩn bị theo công thức trước khi đưa vào hệ thống sấy phun tạo thành bột mịn đồng đều.`,
+      `${powderVi} AGRIHUB được sản xuất theo quy trình khép kín, chất lượng được kiểm soát từ nguyên liệu đầu vào đến thành phẩm. Nguyên liệu tươi được lựa chọn kỹ lưỡng, làm sạch và xử lý thành dịch quả, tiếp tục chuẩn bị theo công thức trước khi đưa vào hệ thống sấy phun tạo thành bột mịn đồng đều.`,
     processSteps: [
       { step: '01', title: 'Lựa chọn kỹ lưỡng', desc: 'Kiểm tra chất lượng nguyên liệu' },
       { step: '02', title: 'Sơ chế nguyên liệu', desc: 'Làm sạch và chuẩn bị phần quả' },
@@ -2159,7 +2159,7 @@ export function resolveProductTechDetail(
     partnerCtaText: 'Liên hệ với chúng tôi để được tư vấn kỹ thuật và nhận báo giá. Khách hàng vui lòng cho biết mục đích sử dụng, quy cách đóng gói và khối lượng dự kiến để AGRIHUB hỗ trợ lựa chọn nguyên liệu.',
     faqTitle: 'Câu hỏi thường gặp kỹ thuật',
     faqs: [
-      { question: `${powderVi} có dễ hòa tan khi pha chế không?`, answer: 'Công nghệ sấy phun tạo dạng bột mịn, thuận tiện phối trộn vào đồ uống và thực phẩm. Khả năng hòa tan và độ lắng phụ thuộc từng công thức; AGRIHUB cung cấp mẫu để khách hàng đánh giá trực tiếp trước khi đặt hàng.' },
+      { question: `${powderVi} có dễ hòa tan khi pha chế không?`, answer: 'Công nghệ sấy phun tạo dạng bột mịn, linh hoạt ứng dụng vào công thức đồ uống và thực phẩm. Khả năng hòa tan và độ lắng phụ thuộc từng công thức; AGRIHUB cung cấp mẫu để khách hàng đánh giá trực tiếp trước khi đặt hàng.' },
       { question: `${powderVi} có sử dụng chất mang không?`, answer: 'Tùy công thức sản phẩm; thông tin thành phần được AGRIHUB cung cấp khi khách hàng liên hệ.' },
     ],
   };
@@ -2197,9 +2197,25 @@ export function resolveProductCardDescription(
     category?: string;
     processingMethod?: string;
     categoryGroup?: string;
+    specs?: string;
     contentHtml?: string;
   },
 ): string {
+  const rawSpecs = (info.specs || '').trim();
+  const isGenericPipeSpecs =
+    !rawSpecs ||
+    rawSpecs.includes('|') ||
+    rawSpecs.toLowerCase().includes('tiêu chuẩn xuất khẩu b2b') ||
+    rawSpecs.toLowerCase().includes('export b2b standard specification') ||
+    rawSpecs.toLowerCase().includes('国际出口 b2b 工业级技术标准');
+  const specsHasVi =
+    /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(
+      rawSpecs,
+    );
+  if (!isGenericPipeSpecs && rawSpecs.length > 25 && (lang === 'vi' || !specsHasVi)) {
+    return extractConciseCompleteSentences(rawSpecs);
+  }
+
   const direct = getProductTechDetail(slug, lang);
   if (direct?.italicIntro) {
     return extractConciseCompleteSentences(direct.italicIntro);

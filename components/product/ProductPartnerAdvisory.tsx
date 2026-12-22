@@ -35,12 +35,12 @@ export default function ProductPartnerAdvisory({
       <div className="max-w-3xl mb-7">
         <span className="inline-block border-l-2 border-primary-leaf pl-2.5 text-xs font-semibold text-primary-leaf mb-2 tracking-wide">
           {currentLang === 'vi'
-            ? 'Đối tác cung ứng B2B'
+            ? 'Năng lực cung ứng & tư vấn B2B'
             : currentLang === 'zh'
               ? 'B2B 供应与技术支持'
               : 'B2B Supply & Advisory'}
         </span>
-        <h2 className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-2.5">
+        <h2 className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-2">
           {title}
         </h2>
         <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
@@ -48,11 +48,17 @@ export default function ProductPartnerAdvisory({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-surface-border rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-surface-border bg-white overflow-hidden mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {points.map((point, index) => (
-          <div key={index} className="p-5 flex flex-col justify-between">
+          <div
+            key={index}
+            className="p-5 rounded-xl bg-surface-tint border border-surface-border border-t-2 border-t-primary-leaf flex flex-col justify-between"
+          >
             <div>
-              <h3 className="text-sm sm:text-base font-bold text-primary-850 mb-2 leading-snug">
+              <div className="text-xs font-bold text-primary-leaf tabular-nums mb-2">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+              <h3 className="text-sm sm:text-base font-bold text-primary-850 mb-1.5 leading-snug">
                 {point.title}
               </h3>
               <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
@@ -63,22 +69,22 @@ export default function ProductPartnerAdvisory({
         ))}
       </div>
 
-      <div className="p-6 sm:p-7 rounded-xl bg-surface-tint border border-surface-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex-1 space-y-2.5">
-          <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+      <div className="p-6 sm:p-8 rounded-2xl bg-primary-900 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="flex-1 space-y-3">
+          <p className="text-xs sm:text-sm text-primary-50/95 leading-relaxed max-w-2xl">
             {ctaText}
           </p>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-primary-850 font-medium">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheckIcon className="w-4 h-4 text-primary-leaf shrink-0" />
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-white">
+            <span className="inline-flex items-center gap-1.5 text-accent-goldLight">
+              <ShieldCheckIcon className="w-4 h-4 shrink-0" />
               <span>{specDossierNote}</span>
             </span>
-            <span aria-hidden="true" className="text-neutral-300">
+            <span aria-hidden="true" className="text-white/30">
               |
             </span>
             <Link
               href={`/${currentLang}/quality-certifications`}
-              className="text-primary-leaf underline hover:text-primary-850 transition-colors"
+              className="text-white underline decoration-white/50 hover:decoration-white transition-colors"
             >
               {certLinkLabel}
             </Link>

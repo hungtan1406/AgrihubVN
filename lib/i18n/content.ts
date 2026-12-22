@@ -34,7 +34,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: 'Natural fruit standard',
         shelfLife: '12 - 24 months',
         packaging: 'PE bag, Carton box, drum',
-        storage: 'Store in cool, dry place, avoid direct sunlight',
+        storage:
+          'Store in cool, dry conditions away from direct sunlight. Reseal tightly after opening.',
         applications: 'Main applications in food & beverage manufacturing',
       },
       {
@@ -49,7 +50,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: 'Natural fruit sugar',
         shelfLife: '12 months from manufacturing date',
         packaging: '10g - 5000g/bag or custom requested',
-        storage: 'Store in a cool, dry place, avoid direct sunlight',
+        storage:
+          'Store in cool, dry conditions away from direct sunlight. Reseal tightly after opening.',
         applications:
           'Confectionery, nutrition beverages, yogurt, clean-label natural coloring.',
       },
@@ -66,7 +68,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: 'Standardized upon request',
         shelfLife: '12 months from manufacturing date',
         packaging: '10g - 5000g/bag or custom requested',
-        storage: 'Store in a cool, dry place, avoid direct sunlight',
+        storage:
+          'Store in cool, dry conditions away from direct sunlight. Reseal tightly after opening.',
         applications:
           'Fruit teas, beverage syrups, bakery fillings, gourmet ice cream.',
       },
@@ -83,7 +86,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: 'Natural',
         shelfLife: '12 months from manufacturing date',
         packaging: '10g - 5000g/bag or custom requested',
-        storage: 'Store in a cool, dry place, avoid direct sunlight',
+        storage:
+          'Store in cool, dry conditions away from direct sunlight. Reseal tightly after opening.',
         applications:
           'Breakfast cereals, baby food, protein smoothies, biscuits.',
       },
@@ -186,7 +190,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: 'Formula trial basis',
         shelfLife: 'According to packaging dossier',
         packaging: 'Industrial multi-layer barrier bag or customized',
-        storage: 'Store in a cool, dry place, avoid direct sunlight',
+        storage:
+          'Store in cool, dry conditions away from direct sunlight. Reseal tightly after opening.',
         applications:
           'Instant beverages, yogurt, fruit tea, confectionery & nutrition blends.',
         image: '/images/products/bot-oi-say-phun.jpg',
@@ -203,7 +208,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: 'Natural fruit content',
         shelfLife: 'According to packaging dossier',
         packaging: 'Industrial multi-layer barrier bag or customized',
-        storage: 'Store in a cool, dry place, avoid direct sunlight',
+        storage:
+          'Store in cool, dry conditions away from direct sunlight. Reseal tightly after opening.',
         applications:
           'Bakery, granola, breakfast cereals, pulpy beverage formulations.',
         image: '/images/products/bot-oi-say-nghien.jpg',
@@ -261,7 +267,7 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: '自然风味标准',
         shelfLife: '12 - 24 个月',
         packaging: 'PE袋，瓦楞纸箱，桶装',
-        storage: '阴凉干燥处存放，避免阳光直射',
+        storage: '置于阴凉干燥处，避免阳光直射；开封后请务必密封保存。',
         applications: '主要应用于食品与饮料生产制造',
       },
       {
@@ -276,7 +282,7 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: '天然原果糖度',
         shelfLife: '自生产之日起12个月',
         packaging: '10g - 5000g/袋或按客户要求定制',
-        storage: '阴凉干燥处存放，避免阳光直射',
+        storage: '置于阴凉干燥处，避免阳光直射；开封后请务必密封保存。',
         applications: '糖果烘焙、营养冲饮、酸奶乳品、清洁标签天然着色。',
       },
       {
@@ -291,7 +297,7 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: '可按需标准化调配',
         shelfLife: '自生产之日起12个月',
         packaging: '10g - 5000g/袋或按客户要求定制',
-        storage: '阴凉干燥处存放，避免阳光直射',
+        storage: '置于阴凉干燥处，避免阳光直射；开封后请务必密封保存。',
         applications: '调饮果茶、风味糖浆、西点烘焙夹心、高端冰淇淋。',
       },
       {
@@ -306,7 +312,7 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: '天然',
         shelfLife: '自生产之日起12个月',
         packaging: '10g - 5000g/袋或按客户要求定制',
-        storage: '阴凉干燥处存放，避免阳光直射',
+        storage: '置于阴凉干燥处，避免阳光直射；开封后请务必密封保存。',
         applications: '早餐饮食麦片、婴幼儿辅食、蛋白营养粉、饼干点心。',
       },
       {
@@ -396,7 +402,7 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: '配方试验基准',
         shelfLife: '以官方产品标贴为准',
         packaging: '工业级防潮多层铝箔袋或依需求定制',
-        storage: '阴凉干燥处，避免阳光直射，开封后密封',
+        storage: '置于阴凉干燥处，避免阳光直射；开封后请务必密封保存。',
         applications:
           '固体冲调饮品、乳酸菌饮品、特调果茶、糖果焙烤及代餐营养粉。',
         image: '/images/products/bot-oi-say-phun.jpg',
@@ -413,7 +419,7 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
         brix: '天然原果固形物',
         shelfLife: '以官方产品标贴为准',
         packaging: '工业级多层防潮袋或按需定制',
-        storage: '阴凉干燥处，避免阳光直射，开封后密封',
+        storage: '置于阴凉干燥处，避免阳光直射；开封后请务必密封保存。',
         applications:
           '烘焙饼干、海绵蛋糕、Granola谷物棒、营养代餐粉及浓郁质感饮品。',
         image: '/images/products/bot-oi-say-nghien.jpg',
@@ -468,8 +474,9 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
       mesh: 'Theo yêu cầu của quý đối tác',
       brix: 'Tiêu chuẩn tự nhiên',
       shelfLife: '12 - 24 tháng',
-      packaging: 'Túi PE, Thùng Carton, phuy',
-      storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+      packaging: 'Túi PE, Thùng Carton, Phuy',
+      storage:
+        'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
       applications: 'Ứng dụng chính trong sản xuất thực phẩm & đồ uống',
     },
     {
@@ -484,7 +491,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
       brix: 'Tự nhiên từ quả',
       shelfLife: '12 tháng tính từ ngày sản xuất',
       packaging: '10g - 5000g/bịch hoặc theo yêu cầu khách hàng',
-      storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+      storage:
+        'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
       applications:
         'Bánh kẹo, đồ uống dinh dưỡng, sữa chua, tạo màu tự nhiên Clean-label.',
     },
@@ -501,7 +509,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
       brix: 'Chuẩn hóa theo yêu cầu',
       shelfLife: '12 tháng tính từ ngày sản xuất',
       packaging: '10g - 5000g/bịch hoặc theo yêu cầu khách hàng',
-      storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+      storage:
+        'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
       applications: 'Trà trái cây, si-rô pha chế, nhân bánh ngọt, kem cao cấp.',
     },
     {
@@ -516,7 +525,8 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
       brix: 'Tự nhiên',
       shelfLife: '12 tháng tính từ ngày sản xuất',
       packaging: '10g - 5000g/bịch hoặc theo yêu cầu khách hàng',
-      storage: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+      storage:
+        'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
       applications:
         'Ngũ cốc ăn sáng, thức ăn dặm trẻ em, sinh tố protein, bánh quy.',
     },
@@ -621,7 +631,7 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
       shelfLife: 'Theo công bố trên bao bì',
       packaging: 'Đa dạng quy cách B2B theo nhu cầu',
       storage:
-        'Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp, đậy kín sau mở',
+        'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
       applications:
         'Bột pha uống hương ổi, trà trái cây, sữa chua, kem, bánh kẹo & ngũ cốc.',
       image: '/images/products/bot-oi-say-phun.jpg',
@@ -640,7 +650,7 @@ export function getIngredients(lang: Locale): ProductIngredient[] {
       shelfLife: 'Theo công bố trên bao bì',
       packaging: 'Đa dạng quy cách B2B theo nhu cầu',
       storage:
-        'Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp, đóng kín sau mở',
+        'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
       applications:
         'Bánh và thực phẩm nướng, granola, thanh ngũ cốc, đồ uống có kết cấu sánh.',
       image: '/images/products/bot-oi-say-nghien.jpg',
@@ -1028,7 +1038,7 @@ export function getHomePageUi(lang: Locale) {
         markets: 'Global Export Markets',
       },
       about: {
-        tag: 'Vietnamese Tropical Fruits',
+        tag: 'Company Profile',
         imageAlt: 'Agrihub Vietnam - Tropical Fruit Processing & Export',
         natural: '100% Natural',
         fruitList:
@@ -1075,7 +1085,8 @@ export function getHomePageUi(lang: Locale) {
         storageTempLabel: 'Storage Temperature:',
         packagingValue: '10g - 5000g/bag or custom requested',
         shelfLifeValue: '12 months from manufacturing date',
-        storageValue: 'Store in cool, dry place, avoid direct sunlight',
+        storageValue:
+          'Store in cool, dry conditions away from direct sunlight. Reseal tightly after opening.',
         driedPackagingValue: '400g',
         driedStorageValue:
           'Store in a cool, dry place and seal tightly after use',
@@ -1256,7 +1267,7 @@ export function getHomePageUi(lang: Locale) {
         markets: '全球主流出口市场',
       },
       about: {
-        tag: '越南核心热带水果',
+        tag: '企业简介',
         imageAlt: 'Agrihub 越南 - 热带农产品深加工与全球出口',
         natural: '100% 天然纯正',
         fruitList: '芒果、红心火龙果、百香果、香蕉、菠萝蜜...',
@@ -1302,7 +1313,7 @@ export function getHomePageUi(lang: Locale) {
         storageTempLabel: '储存温度:',
         packagingValue: '10g - 5000g/袋或按客户要求定制',
         shelfLifeValue: '自生产之日起12个月',
-        storageValue: '阴凉干燥处存放，避免阳光直射',
+        storageValue: '置于阴凉干燥处，避免阳光直射；开封后请务必密封保存。',
         driedPackagingValue: '400g',
         driedStorageValue: '置于阴凉干燥处，使用后密封保存',
         pureePackagingValue:
@@ -1475,7 +1486,7 @@ export function getHomePageUi(lang: Locale) {
       markets: 'Thị trường toàn cầu',
     },
     about: {
-      tag: 'Trái Cây Nhiệt Đới Việt Nam',
+      tag: 'Hồ sơ doanh nghiệp',
       imageAlt:
         'Agrihub Việt Nam - Chế biến và xuất khẩu nguyên liệu nông sản nhiệt đới',
       natural: 'Tự Nhiên',
@@ -1522,7 +1533,8 @@ export function getHomePageUi(lang: Locale) {
       storageTempLabel: 'Nhiệt độ bảo quản:',
       packagingValue: '10g - 5000g/bịch hoặc theo yêu cầu khách hàng',
       shelfLifeValue: '12 tháng tính từ ngày sản xuất',
-      storageValue: 'Nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp',
+      storageValue:
+        'Bảo quản sản phẩm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và đậy kín bao bì sau khi mở.',
       driedPackagingValue: '400g',
       driedStorageValue: 'Nơi khô ráo, thoáng mát và đóng kín sau khi dùng',
       pureePackagingValue:
@@ -2693,7 +2705,7 @@ export function getProductDetailPageTranslations(lang: Locale) {
     defaultMesh: 'Theo yêu cầu của quý đối tác',
     defaultBrix: 'Tiêu chuẩn tự nhiên',
     defaultShelfLife: '12 - 24 tháng',
-    defaultPackaging: 'Túi PE, Thùng Carton, phuy',
+    defaultPackaging: 'Túi PE, Thùng Carton, Phuy',
     defaultApplication: 'Ứng dụng chính trong sản xuất thực phẩm & đồ uống',
     defaultMoq: 'Linh hoạt',
     badgeCleanLabel: 'Tự nhiên',

@@ -102,7 +102,27 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const rawSpecs = matchedIngredient?.specs || product?.specs || '';
+  const wpContentPlain = (product?.content || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const candidateWpSpecs = (product?.specs || '').trim();
+  const isGenericWpSpecs =
+    !candidateWpSpecs ||
+    candidateWpSpecs.includes('|') ||
+    candidateWpSpecs.toLowerCase().includes('tiêu chuẩn xuất khẩu b2b') ||
+    candidateWpSpecs.toLowerCase().includes('export b2b standard specification') ||
+    candidateWpSpecs.toLowerCase().includes('国际出口 b2b 工业级技术标准');
+  const rawSpecs = !isGenericWpSpecs
+    ? candidateWpSpecs
+    : wpContentPlain &&
+        (currentLang === 'vi' || !hasVietnameseChars(wpContentPlain))
+      ? wpContentPlain
+      : matchedIngredient?.specs && !matchedIngredient.specs.includes('|')
+        ? matchedIngredient.specs
+        : '';
   const cleanSpecs = rawSpecs.replace(/Tiêu chuẩn xuất khẩu B2B/gi, '').trim();
 
   const rawDetailName = product?.name || matchedIngredient?.name || slug.replace(/-/g, ' ');

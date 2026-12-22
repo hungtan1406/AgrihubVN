@@ -181,14 +181,16 @@ export default function ProductHeroSection({
             </p>
 
             {highlights && highlights.length > 0 && (
-              <div className="pt-2 border-t border-surface-border">
-                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+              <div className="pt-2">
+                <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {highlights.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 text-xs sm:text-sm font-semibold text-primary-850"
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-surface-tint border border-surface-border text-xs sm:text-sm font-semibold text-primary-850"
                     >
-                      <CheckBadgeIcon className="w-4 h-4 text-primary-leaf shrink-0 mt-0.5" />
+                      <span className="w-5 h-5 rounded-full bg-primary-100 text-primary-leaf flex items-center justify-center shrink-0">
+                        <CheckBadgeIcon className="w-3.5 h-3.5" />
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}

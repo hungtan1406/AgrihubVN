@@ -169,6 +169,7 @@ export default function ProductsFilterGrid({
         category: displayCategory,
         processingMethod: p.processingMethod,
         categoryGroup: catGroup,
+        specs: p.specs,
         contentHtml: p.content,
       });
 

@@ -119,6 +119,7 @@ export default function HomePageContent({
               category: processingBadge,
               processingMethod: p.processingMethod,
               categoryGroup: catKey,
+              specs: p.specs,
               contentHtml: p.content,
             },
           );

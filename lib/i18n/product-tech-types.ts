@@ -16,6 +16,7 @@ export interface BenefitPoint {
 export interface ApplicationGroup {
   group: string;
   items: string;
+  image?: string;
 }
 
 export interface PackagingStorageSpec {

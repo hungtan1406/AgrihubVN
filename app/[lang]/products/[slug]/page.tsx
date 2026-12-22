@@ -288,7 +288,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           uiLabels={uiLabels}
         />
 
-        <div className="pt-8 mt-4 border-t border-surface-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="pt-8 mt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <Button href={`/${currentLang}/products`} variant="pill" size="md">
             {t.btnBackCatalog}
           </Button>

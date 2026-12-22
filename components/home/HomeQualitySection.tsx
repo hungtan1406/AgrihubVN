@@ -17,7 +17,7 @@ export default function HomeQualitySection({
   return (
     <section
       id="chat-luong"
-      className="bg-white py-14 sm:py-16 lg:py-20 border-b border-surface-border scroll-mt-24"
+      className="bg-white py-14 sm:py-16 lg:py-20 scroll-mt-24"
     >
       <Container>
         <SectionTitle

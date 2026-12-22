@@ -17,7 +17,7 @@ export default function HomeHero({ currentLang, dict, ui }: HomeHeroProps) {
     .filter(Boolean);
 
   return (
-    <section className="relative aspect-[4/5] min-h-[470px] sm:aspect-auto sm:min-h-[520px] lg:min-h-[580px] flex items-center overflow-hidden py-12 sm:py-16 lg:py-20 text-white bg-primary-950 border-b border-surface-border">
+    <section className="relative aspect-[4/5] min-h-[470px] sm:aspect-auto sm:min-h-[520px] lg:min-h-[580px] flex items-center overflow-hidden py-12 sm:py-16 lg:py-20 text-white bg-primary-950">
       <HeroBackgroundSlider
         slides={ui.heroSlider.slides}
         controlsLabel={ui.heroSlider.controlsLabel}

@@ -14,7 +14,7 @@ export default function ProductValueGrid({
   benefits,
 }: ProductValueGridProps) {
   return (
-    <section className="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-surface-border">
+    <section className="mb-12 sm:mb-16">
       <div className="max-w-3xl mb-7">
         <h2 className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-2">
           {title}

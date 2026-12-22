@@ -45,7 +45,7 @@ export default function HomeEventsSection({
   return (
     <section
       id="su-kien"
-      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint border-b border-surface-border"
+      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint"
     >
       <div id="nang-luc" className="relative -top-24" />
       <Container>
@@ -119,7 +119,7 @@ export default function HomeEventsSection({
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-surface-border/80 flex items-center justify-between gap-3">
+                  <div className="pt-2 flex items-center justify-between gap-3">
                     <span className="text-xs sm:text-sm font-semibold text-primary-leaf group-hover:text-primary-850 transition-colors">
                       {cleanReadMore}
                     </span>

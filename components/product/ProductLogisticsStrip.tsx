@@ -59,7 +59,7 @@ export default function ProductLogisticsStrip({
   ];
 
   return (
-    <section className="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-surface-border">
+    <section className="mb-12 sm:mb-16">
       <h2 className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-6">
         {title}
       </h2>

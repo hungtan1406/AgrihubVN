@@ -129,7 +129,7 @@ function NewsCard({
       className="group bg-white border border-surface-border rounded-xl overflow-hidden hover:border-primary-leaf/60 transition-colors flex flex-col h-full"
     >
       {post.image && (
-        <div className="aspect-[16/9] relative overflow-hidden bg-surface-tint border-b border-surface-border shrink-0">
+        <div className="aspect-[16/9] relative overflow-hidden bg-surface-tint shrink-0">
           <Image
             src={post.image}
             alt={post.title}
@@ -142,7 +142,7 @@ function NewsCard({
 
       <div className="p-6 flex flex-col flex-1 justify-between">
         <div>
-          <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-surface-border/80 text-xs">
+          <div className="flex items-center justify-between gap-2 mb-3 text-xs">
             <span className="font-semibold text-primary-leaf">
               {post.category}
             </span>
@@ -176,7 +176,7 @@ function NewsCard({
           )}
         </div>
 
-        <span className="pt-3 border-t border-surface-border/70 inline-flex items-center gap-1 text-xs font-semibold text-primary-leaf group-hover:text-primary-850 transition-colors mt-auto">
+        <span className="pt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary-leaf group-hover:text-primary-850 transition-colors mt-auto">
           <span>{cleanReadMore}</span>
           <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
@@ -269,7 +269,7 @@ export default async function NewsPage({ params, searchParams }: PageProps) {
       </Container>
 
       {/* Closing B2B Inquiry Strip */}
-      <div className="mt-14 bg-surface-tint border-t border-surface-border py-12">
+      <div className="mt-14 bg-surface-tint py-12">
         <Container>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl">

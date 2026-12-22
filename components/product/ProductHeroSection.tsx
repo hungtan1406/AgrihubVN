@@ -120,7 +120,7 @@ export default function ProductHeroSection({
         : 'Batch Reference Specimen');
 
   return (
-    <section className="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-surface-border">
+    <section className="mb-12 sm:mb-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Left Column: 1:1 Pure White Studio Product Frame */}
         <div className="lg:col-span-5">
@@ -199,7 +199,7 @@ export default function ProductHeroSection({
             )}
           </div>
 
-          <div className="pt-5 border-t border-surface-border">
+          <div className="pt-2">
             <div className="flex flex-wrap items-center gap-3">
               <Button
                 href={`/${currentLang}/contact?product=${slug}&type=quote`}

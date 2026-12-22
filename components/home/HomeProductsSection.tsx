@@ -24,7 +24,7 @@ export default function HomeProductsSection({
   return (
     <section
       id="nguyen-lieu"
-      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint border-b border-surface-border"
+      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint"
     >
       <Container>
         <HomeProductShowcase

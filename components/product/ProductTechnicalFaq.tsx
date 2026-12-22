@@ -24,24 +24,27 @@ export default function ProductTechnicalFaq({
   };
 
   return (
-    <section className="pb-6">
+    <section className="pb-4">
       <h2 className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-5">
         {title}
       </h2>
 
-      {/* Clean Hairline Engineering Accordion */}
-      <div className="border-t border-surface-border divide-y divide-surface-border">
+      {/* Line-Free Soft Surface Accordion Cards */}
+      <div className="space-y-3">
         {faqs.map((faq, index) => {
           const isOpen = openIndex === index;
           const idxLabel = String(index + 1).padStart(2, '0');
 
           return (
-            <div key={index} className="py-1">
+            <div
+              key={index}
+              className="rounded-xl bg-surface-tint px-5 py-1 transition-colors"
+            >
               <button
                 type="button"
                 onClick={() => toggle(index)}
                 aria-expanded={isOpen}
-                className="w-full flex items-center justify-between py-4 text-left text-primary-850 hover:text-primary-leaf transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf rounded-md cursor-pointer"
+                className="w-full flex items-center justify-between py-3.5 text-left text-primary-850 hover:text-primary-leaf transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-leaf rounded-md cursor-pointer"
               >
                 <div className="flex items-baseline gap-3.5 pr-4">
                   <span className="text-xs font-bold text-primary-leaf tabular-nums shrink-0">
@@ -59,7 +62,7 @@ export default function ProductTechnicalFaq({
               </button>
 
               {isOpen && (
-                <div className="pb-5 pl-7 pr-4 text-xs sm:text-sm text-neutral-700 leading-relaxed max-w-4xl">
+                <div className="pb-4 pl-7 pr-4 text-xs sm:text-sm text-neutral-700 leading-relaxed max-w-4xl">
                   <p>
                     <strong className="font-semibold text-primary-850">
                       {answerPrefix}

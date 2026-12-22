@@ -79,7 +79,7 @@ export default function ProductApplicationsMatrix({
   noticeText = 'Ứng dụng cần được đánh giá trên công thức thực tế của từng sản phẩm. AGRIHUB cung cấp mẫu thử R&D để khách hàng kiểm nghiệm độ ổn định và cảm quan trước khi sản xuất hàng loạt.',
 }: ProductApplicationsMatrixProps) {
   return (
-    <section className="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-surface-border">
+    <section className="mb-12 sm:mb-16">
       <h2 className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-6">
         {title}
       </h2>
@@ -93,7 +93,7 @@ export default function ProductApplicationsMatrix({
               key={index}
               className="group rounded-xl border border-surface-border bg-white overflow-hidden flex flex-col shadow-soft"
             >
-              <div className="relative w-full aspect-[4/3] bg-surface-tint border-b border-surface-border overflow-hidden">
+              <div className="relative w-full aspect-[4/3] bg-surface-tint overflow-hidden">
                 <Image
                   src={imgSrc}
                   alt={group.group}

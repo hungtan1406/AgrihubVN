@@ -31,7 +31,7 @@ export default function ProductPartnerAdvisory({
     'Hệ thống chứng nhận chất lượng (ISO 22000 · HACCP · FSSC 22000)';
 
   return (
-    <section className="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-surface-border">
+    <section className="mb-12 sm:mb-16">
       <div className="max-w-3xl mb-7">
         <span className="inline-block border-l-2 border-primary-leaf pl-2.5 text-xs font-semibold text-primary-leaf mb-2 tracking-wide">
           {currentLang === 'vi'

@@ -14,7 +14,7 @@ export default function HomeOemSection({ dict, ui }: HomeOemSectionProps) {
   return (
     <section
       id="oem-odm"
-      className="bg-white py-14 sm:py-16 lg:py-20 border-b border-surface-border scroll-mt-24"
+      className="bg-white py-14 sm:py-16 lg:py-20 scroll-mt-24"
     >
       <Container>
         <SectionTitle
@@ -39,7 +39,7 @@ export default function HomeOemSection({ dict, ui }: HomeOemSectionProps) {
                   />
                 </div>
 
-                <div className="pt-4 mt-1 border-t border-surface-border/80 flex items-baseline gap-3">
+                <div className="pt-3.5 flex items-baseline gap-3">
                   <span className="text-xs font-bold text-primary-leaf tabular-nums shrink-0">
                     {stageNum}
                   </span>

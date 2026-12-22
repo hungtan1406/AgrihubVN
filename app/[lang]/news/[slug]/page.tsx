@@ -104,7 +104,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
           </nav>
 
           {/* Editorial Article Header (< 75ch measure) */}
-          <header className="pb-8 mb-8 border-b border-surface-border">
+          <header className="mb-8">
             <div className="flex flex-wrap items-center gap-3 mb-4 text-xs">
               <span className="font-semibold text-primary-leaf border-l-2 border-primary-leaf pl-2.5">
                 {post.category}
@@ -207,7 +207,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-surface-border">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4">
             <Button href={`/${currentLang}/news`} variant="pill" size="sm">
               {dict.news.backToNews.replace(/^\s*←\s*/, '')}
             </Button>

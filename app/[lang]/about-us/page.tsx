@@ -100,7 +100,7 @@ export default async function AboutUsPage({ params }: PageProps) {
   return (
     <div className="flex flex-col bg-white">
       {/* Band 1: Tinted Split Hero — Company Profile + Studio Ingredient Visual */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-surface-tint border-b border-surface-border">
+      <section className="py-12 sm:py-16 lg:py-20 bg-surface-tint">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
@@ -165,9 +165,9 @@ export default async function AboutUsPage({ params }: PageProps) {
       </section>
 
       {/* Band 2: Vision, Core Pillars & F&B Solution Visuals */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-white border-b border-surface-border">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-10 sm:pb-12 border-b border-surface-border">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-8 sm:pb-10">
             <div className="lg:col-span-5">
               <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-primary-850 tracking-tight leading-snug mb-3">
                 {content.visionTitle}
@@ -192,7 +192,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <figcaption className="px-3.5 py-2.5 text-xs font-semibold text-primary-850 bg-white border-t border-surface-border">
+                  <figcaption className="px-3.5 py-2.5 text-xs font-semibold text-primary-850 bg-white">
                     {item.label}
                   </figcaption>
                 </figure>
@@ -231,7 +231,7 @@ export default async function AboutUsPage({ params }: PageProps) {
       </section>
 
       {/* Band 3: Linked Growing Regions & Processing Infrastructure (Tinted Surface) */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-surface-tint border-b border-surface-border">
+      <section className="py-12 sm:py-16 lg:py-20 bg-surface-tint">
         <Container>
           <SectionTitle
             badge={supply.badge}
@@ -293,7 +293,7 @@ export default async function AboutUsPage({ params }: PageProps) {
       </section>
 
       {/* Band 4: Strategic Partners & Verified Export Footprint */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-white border-b border-surface-border">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <Container>
           <SectionTitle
             badge={content.networkBadge}
@@ -359,7 +359,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                 className="p-6 sm:p-7 rounded-xl border border-surface-border flex flex-col justify-between bg-white shadow-soft"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-surface-border/70">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="w-9 h-9 rounded-lg bg-surface-tint border border-surface-border flex items-center justify-center text-primary-leaf shrink-0">
                       <WhyChooseIcon iconKey={p.iconKey} className="w-5 h-5" />
                     </span>

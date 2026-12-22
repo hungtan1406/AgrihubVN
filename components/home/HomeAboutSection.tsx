@@ -16,7 +16,7 @@ export default function HomeAboutSection({
   return (
     <section
       id="ve-agrihub"
-      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-white border-b border-surface-border"
+      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-white"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -48,7 +48,7 @@ export default function HomeAboutSection({
               {ui.about.desc}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 pb-2 border-t border-surface-border">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 pb-2">
               <div className="border-l-2 border-primary-200 pl-3.5">
                 <div className="text-sm font-bold text-primary-850">
                   {ui.about.qualityStat}

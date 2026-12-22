@@ -169,7 +169,7 @@ export default function HomeNewsSection({
   return (
     <section
       id="tin-tuc"
-      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint border-b border-surface-border"
+      className="scroll-mt-24 py-14 sm:py-16 lg:py-20 bg-surface-tint"
     >
       <div id="xuat-khau" className="relative -top-24" />
       <Container>
@@ -280,7 +280,7 @@ export default function HomeNewsSection({
                         )}
                       </div>
 
-                      <div className="pt-4 mt-5 border-t border-surface-border/80 flex items-center justify-between gap-2">
+                      <div className="pt-2 mt-4 flex items-center justify-between gap-2">
                         <span className="text-xs sm:text-[13px] font-semibold text-primary-850 group-hover:text-primary-leaf transition-colors">
                           {cleanReadMore}
                         </span>

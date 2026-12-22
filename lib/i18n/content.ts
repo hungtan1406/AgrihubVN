@@ -2732,7 +2732,7 @@ export function getProductsPageTranslations(lang: Locale) {
       moistureLabel: 'Moisture',
       meshLabel: 'Mesh Size',
       shelfLifeLabel: 'Shelf Life',
-      viewTds: 'View Spec & TDS',
+      viewTds: 'View Details',
       sampleBtn: 'Request Sample',
       cmsTitle: 'Content Management System (WordPress CMS)',
       cmsDesc:
@@ -2747,7 +2747,7 @@ export function getProductsPageTranslations(lang: Locale) {
       moistureLabel: '水分含量',
       meshLabel: '细度目数',
       shelfLifeLabel: '保质期限',
-      viewTds: '查看规格书 & TDS',
+      viewTds: '查看详情',
       sampleBtn: '索取样品',
       cmsTitle: '内容管理系统 (WordPress CMS)',
       cmsDesc:
@@ -2761,7 +2761,7 @@ export function getProductsPageTranslations(lang: Locale) {
     moistureLabel: 'Độ ẩm',
     meshLabel: 'Độ mịn',
     shelfLifeLabel: 'Hạn dùng',
-    viewTds: 'Xem Spec & TDS',
+    viewTds: 'Xem chi tiết',
     sampleBtn: 'Xin mẫu thử',
     cmsTitle: 'Hệ thống Quản trị Nội dung (WordPress CMS)',
     cmsDesc:

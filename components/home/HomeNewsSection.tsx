@@ -274,7 +274,7 @@ export default function HomeNewsSection({
                         </h3>
 
                         {post.excerpt && (
-                          <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed line-clamp-3">
+                          <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed line-clamp-3 text-justify">
                             {post.excerpt}
                           </p>
                         )}

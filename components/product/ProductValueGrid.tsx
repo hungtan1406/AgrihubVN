@@ -19,7 +19,7 @@ export default function ProductValueGrid({
         <h2 className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-2">
           {title}
         </h2>
-        <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+        <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
           {intro}
         </p>
       </div>
@@ -44,7 +44,7 @@ export default function ProductValueGrid({
                   {String(index + 1).padStart(2, '0')}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                 {item.desc}
               </p>
             </div>

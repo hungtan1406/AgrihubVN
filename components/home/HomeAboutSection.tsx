@@ -44,7 +44,7 @@ export default function HomeAboutSection({
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-[65ch]">
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-[65ch] text-justify">
               {ui.about.desc}
             </p>
 

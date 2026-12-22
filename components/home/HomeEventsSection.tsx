@@ -113,7 +113,7 @@ export default function HomeEventsSection({
                     </h3>
 
                     {post.excerpt && (
-                      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed line-clamp-3 max-w-[65ch]">
+                      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed line-clamp-3 max-w-[65ch] text-justify">
                         {post.excerpt}
                       </p>
                     )}
@@ -184,7 +184,7 @@ export default function HomeEventsSection({
                       {post.title}
                     </h3>
                     {post.excerpt && (
-                      <p className="text-xs sm:text-sm text-neutral-600 line-clamp-2 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-neutral-600 line-clamp-2 leading-relaxed text-justify">
                         {post.excerpt}
                       </p>
                     )}

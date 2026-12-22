@@ -176,7 +176,7 @@ export default function ProductHeroSection({
               {resolvedTitle}
             </h1>
 
-            <p className="text-sm sm:text-base text-neutral-700 leading-relaxed max-w-[65ch]">
+            <p className="text-sm sm:text-base text-neutral-700 leading-relaxed max-w-[65ch] text-justify">
               {italicIntro}
             </p>
 

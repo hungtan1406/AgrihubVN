@@ -33,7 +33,7 @@ export default function HomeQuoteSection({
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-primary-850 tracking-tight leading-[1.3] text-balance">
                 {dict.pages.home.contactTitle}
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                 {dict.pages.home.contactSubtitle}
               </p>
             </div>
@@ -49,7 +49,7 @@ export default function HomeQuoteSection({
                       {item.metric}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                     {item.desc}
                   </p>
                 </div>

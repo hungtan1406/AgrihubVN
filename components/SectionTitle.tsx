@@ -58,6 +58,8 @@ export default function SectionTitle({
       {subtitle && (
         <p
           className={`mt-2.5 text-sm sm:text-base leading-relaxed ${
+            isCenter ? 'text-center' : 'text-justify'
+          } ${
             light ? 'text-primary-50/90' : 'text-neutral-600'
           } ${subtitleClassName}`.trim()}
         >

@@ -137,7 +137,7 @@ export default function SpecSheetModal({
             <span className="text-xs text-primary-leaf font-semibold block mb-3">
               {productName}
             </span>
-            <p className="text-xs sm:text-sm text-neutral-600 mb-5 leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-600 mb-5 leading-relaxed text-justify">
               {t.specModalSubtitle}
             </p>
 

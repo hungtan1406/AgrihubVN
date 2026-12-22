@@ -38,7 +38,7 @@ export default function Footer({ lang, dict }: FooterProps) {
                 />
               </Link>
             </div>
-            <p className="text-sm text-primary-100/85 leading-relaxed text-left">
+            <p className="text-sm text-primary-100/85 leading-relaxed text-justify">
               {dict.footer.companyDescription}
             </p>
           </div>
@@ -124,11 +124,11 @@ export default function Footer({ lang, dict }: FooterProps) {
               {dict.footer.contactTitle}
             </h3>
             <div className="space-y-2.5 text-xs sm:text-sm text-primary-100/85">
-              <p className="leading-relaxed text-left">
+              <p className="leading-relaxed text-justify">
                 <strong className="text-white">{f.lblHeadquarters}</strong>{' '}
                 {COMPANY_CONFIG.addresses[lang].headquarters}
               </p>
-              <p className="leading-relaxed text-left">
+              <p className="leading-relaxed text-justify">
                 <strong className="text-white">{f.lblFactory}</strong>{' '}
                 {COMPANY_CONFIG.addresses[lang].factory}
               </p>

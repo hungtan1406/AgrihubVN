@@ -277,7 +277,7 @@ export default function SampleRequestModal({
               >
                 {s.title}
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-600 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-600 mt-1 leading-relaxed text-justify">
                 {s.subtitle}
               </p>
             </div>

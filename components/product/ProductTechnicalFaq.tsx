@@ -63,7 +63,7 @@ export default function ProductTechnicalFaq({
 
               {isOpen && (
                 <div className="pb-4 pl-7 pr-4 text-xs sm:text-sm text-neutral-700 leading-relaxed max-w-4xl">
-                  <p>
+                  <p className="text-justify">
                     <strong className="font-semibold text-primary-850">
                       {answerPrefix}
                     </strong>{' '}

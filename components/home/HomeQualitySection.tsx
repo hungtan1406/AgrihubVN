@@ -64,7 +64,7 @@ export default function HomeQualitySection({
                   </h3>
                 </div>
 
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                   {c.desc}
                 </p>
               </div>

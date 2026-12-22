@@ -89,7 +89,7 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
                     <strong className="block text-primary-850 font-bold mb-0.5">
                       {content.addressTitle}
                     </strong>
-                    <p className="text-neutral-600 leading-relaxed">
+                    <p className="text-neutral-600 leading-relaxed text-justify">
                       {content.addressVal}
                     </p>
                   </div>
@@ -103,7 +103,7 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
                     <strong className="block text-primary-850 font-bold mb-0.5">
                       {content.factoryTitle}
                     </strong>
-                    <p className="text-neutral-600 leading-relaxed">
+                    <p className="text-neutral-600 leading-relaxed text-justify">
                       {content.factoryVal}
                     </p>
                   </div>
@@ -198,7 +198,7 @@ export default async function ContactPage({ params, searchParams }: PageProps) {
                   {content.commitmentTitle}
                 </h3>
               </div>
-              <div className="space-y-2 text-xs text-neutral-700 leading-relaxed">
+              <div className="space-y-2 text-xs text-neutral-700 leading-relaxed text-justify">
                 <p>{content.commitment1.replace(/^•\s*/, '')}</p>
                 <p>{content.commitment2.replace(/^•\s*/, '')}</p>
                 <p>{content.commitment3.replace(/^•\s*/, '')}</p>

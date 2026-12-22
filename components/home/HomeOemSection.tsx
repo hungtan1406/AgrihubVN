@@ -61,7 +61,7 @@ export default function HomeOemSection({ dict, ui }: HomeOemSectionProps) {
             <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-primary-850">
               {dict.pages.home.oemTitle}
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
               {dict.pages.home.oemSubtitle}
             </p>
           </div>

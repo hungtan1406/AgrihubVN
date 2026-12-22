@@ -170,7 +170,7 @@ function NewsCard({
           </h2>
 
           {post.excerpt && (
-            <p className="text-xs sm:text-sm text-neutral-600 line-clamp-3 mb-5 leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-600 line-clamp-3 mb-5 leading-relaxed text-justify">
               {post.excerpt}
             </p>
           )}
@@ -276,7 +276,7 @@ export default async function NewsPage({ params, searchParams }: PageProps) {
               <h2 className="text-xl sm:text-2xl font-bold text-primary-850 mb-1.5">
                 {dict.news.ctaTitle}
               </h2>
-              <p className="text-sm sm:text-base text-neutral-600">
+              <p className="text-sm sm:text-base text-neutral-600 text-justify">
                 {dict.news.ctaSubtitle}
               </p>
             </div>

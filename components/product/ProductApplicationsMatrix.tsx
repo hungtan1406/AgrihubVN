@@ -113,7 +113,7 @@ export default function ProductApplicationsMatrix({
                 <h3 className="text-base font-bold text-primary-850 mb-1.5 leading-snug">
                   {group.group}
                 </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                   {group.items}
                 </p>
               </div>
@@ -124,7 +124,7 @@ export default function ProductApplicationsMatrix({
 
       <div className="px-4 py-3.5 rounded-xl bg-surface-tint border border-surface-border flex items-start gap-2.5 text-xs sm:text-sm text-neutral-700">
         <InfoCircleIcon className="w-4 h-4 text-primary-leaf shrink-0 mt-0.5" />
-        <p className="leading-relaxed">
+        <p className="leading-relaxed text-justify">
           <strong className="text-primary-850 font-semibold">
             {noticeLabel}
           </strong>{' '}

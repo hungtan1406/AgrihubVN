@@ -157,7 +157,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
               role="note"
               className="mb-8 p-4 sm:p-5 rounded-xl bg-surface-tint border border-primary-leaf/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
-              <p className="text-xs sm:text-sm text-primary-900 leading-relaxed">
+              <p className="text-xs sm:text-sm text-primary-900 leading-relaxed text-justify">
                 {currentLang === 'zh'
                   ? '本文目前仅提供越南语原版内容，中文译文正在补充中。'
                   : 'This article is currently published in Vietnamese only. An English translation is in progress.'}

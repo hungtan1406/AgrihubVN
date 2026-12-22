@@ -43,7 +43,7 @@ export default function ProductPartnerAdvisory({
         <h2 className="text-xl sm:text-2xl font-bold text-primary-850 tracking-tight mb-2">
           {title}
         </h2>
-        <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+        <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
           {intro}
         </p>
       </div>
@@ -61,7 +61,7 @@ export default function ProductPartnerAdvisory({
               <h3 className="text-sm sm:text-base font-bold text-primary-850 mb-1.5 leading-snug">
                 {point.title}
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                 {point.desc}
               </p>
             </div>
@@ -71,7 +71,7 @@ export default function ProductPartnerAdvisory({
 
       <div className="p-6 sm:p-8 rounded-2xl bg-primary-900 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex-1 space-y-3">
-          <p className="text-xs sm:text-sm text-primary-50/95 leading-relaxed max-w-2xl">
+          <p className="text-xs sm:text-sm text-primary-50/95 leading-relaxed max-w-2xl text-justify">
             {ctaText}
           </p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-white">

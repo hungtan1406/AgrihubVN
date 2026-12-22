@@ -112,7 +112,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                 {dict.pages.aboutUs.title}
               </h1>
 
-              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed max-w-[65ch]">
+              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed max-w-[65ch] text-justify">
                 {dict.pages.aboutUs.subtitle}
               </p>
 
@@ -172,7 +172,7 @@ export default async function AboutUsPage({ params }: PageProps) {
               <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold text-primary-850 tracking-tight leading-snug mb-3">
                 {content.visionTitle}
               </h2>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                 {content.visionDesc}
               </p>
             </div>
@@ -220,7 +220,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                   <h3 className="font-bold text-primary-850 text-base mb-2 leading-snug">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                     {pillar.desc}
                   </p>
                 </div>
@@ -269,7 +269,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                 <h3 className="text-lg sm:text-xl font-bold text-primary-850 mb-2.5 leading-snug">
                   {supply.block1Title}
                 </h3>
-                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                   {supply.block1Desc}
                 </p>
               </div>
@@ -283,7 +283,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                 <h3 className="text-lg sm:text-xl font-bold text-primary-850 mb-2.5 leading-snug">
                   {supply.block2Title}
                 </h3>
-                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
                   {supply.block2Desc}
                 </p>
               </div>
@@ -371,7 +371,7 @@ export default async function AboutUsPage({ params }: PageProps) {
                   <h3 className="font-bold text-primary-850 text-base sm:text-lg mb-2 leading-snug">
                     {p.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed text-justify">
                     {p.desc}
                   </p>
                 </div>

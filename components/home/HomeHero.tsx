@@ -48,7 +48,7 @@ export default function HomeHero({ currentLang, dict, ui }: HomeHeroProps) {
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-lg text-white/90 leading-relaxed max-w-lg drop-shadow-sm">
+          <p className="text-sm sm:text-base md:text-lg text-white/90 leading-relaxed max-w-lg drop-shadow-sm text-justify">
             {dict.pages.home.heroSubtitle}
           </p>
 
